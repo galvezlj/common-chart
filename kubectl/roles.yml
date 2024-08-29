@@ -1,0 +1,21 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: kubectl-clusterrole
+rules:
+- apiGroups: ["*"]
+  resources: ["*"]
+  verbs: ["get", "list", "watch"]
+---
+kind: ClusterRoleBinding
+apiVersion: rbac.authorization.k8s.io/v1
+metadata:
+  name: kubectl-rolebinding
+subjects:
+- kind: ServiceAccount
+  name: t-kubectl-sa
+  namespace: t-kubectl
+roleRef:
+  kind: ClusterRole
+  name: kubectl-clusterrole
+  apiGroup: rbac.authorization.k8s.io
