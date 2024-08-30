@@ -13,6 +13,12 @@ spec:
         app: kubectl
     spec:
       serviceAccountName: t-kubectl-sa
+      initContainers:
+      - name: istio-validation
+        image: auto
+        securityContext:
+          seccompProfile:
+              type: RuntimeDefault
       containers:
       - name: kubectl
         imagePullPolicy: IfNotPresent
@@ -37,6 +43,11 @@ spec:
         ports:
         - name: kubectl
           containerPort: 3000
+      - name: istio-proxy
+        image: auto
+        securityContext:
+          seccompProfile:
+              type: RuntimeDefault
       affinity:
         podAntiAffinity:
           requiredDuringSchedulingIgnoredDuringExecution:
@@ -44,8 +55,3 @@ spec:
               matchLabels:
                 app: kubectl
             topologyKey: kubernetes.io/hostname
-    securityContext:
-      capabilities:
-        drop: ["ALL"]
-      seccompProfile:
-          type: RuntimeDefault
