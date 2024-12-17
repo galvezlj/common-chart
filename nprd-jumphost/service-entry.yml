@@ -1,7 +1,7 @@
 apiVersion: networking.istio.io/v1beta1
 kind: ServiceEntry
 metadata:
-  name: my-whitelist-aws-rds-workload
+  name: nprd-jumphost
 spec:
   hosts:
     - "*.cpacmmgwsybp.ap-southeast-1.rds.amazonaws.com"
