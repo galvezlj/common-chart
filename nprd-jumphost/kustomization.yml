@@ -5,6 +5,7 @@ resources:
   - deployment.yml
   - service.yml
   - ingress.yml
+  - service-entry.yml
   # - secretstore-service-account.yml
   # - param-store-secretstore.yml
   # - secrets-manager-secretstore.yml
