@@ -33,7 +33,7 @@ spec:
           privileged: false
           readOnlyRootFilesystem: false
         volumeMounts:
-          - name: efs-storage
+          - name: dev-sample-web
             mountPath: /etc/opt
       securityContext:
         runAsUser: 999
@@ -41,6 +41,6 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       volumes:
-        - name: efs-storage
+        - name: dev-sample-web
           persistentVolumeClaim:
-            claimName: efs-claim
+            claimName: dev-sample-web

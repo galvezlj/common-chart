@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dev-moonshot
+spec:
+  revisionHistoryLimit: 1
+  selector:
+    matchLabels:
+      app: dev-moonshot
+  template:
+    metadata:
+      labels:
+        app: dev-moonshot
+    spec:
+      containers:
+      - name: dev-moonshot
+        image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiverify/moonshot:v0.0.1
+        imagePullPolicy: IfNotPresent
+        resources:
+          requests:
+            cpu: "500m"
+            memory: "1Gi"
+          limits:
+            cpu: "2000m"
+            memory: "4Gi"
+        ports:
+        - containerPort: 5000
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          privileged: false
+          readOnlyRootFilesystem: false
+        volumeMounts:
+          - name: dev-moonshot
+            mountPath: /app/moonshot/data/generated-outputs/results
+      securityContext:
+        runAsUser: 1001
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      volumes:
+        - name: dev-moonshot
+          persistentVolumeClaim:
+            claimName: dev-moonshot
