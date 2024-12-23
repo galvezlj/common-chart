@@ -1,23 +1,11 @@
-# apiVersion: v1
-# kind: PersistentVolumeClaim
-# metadata:
-#   name: efs-claim
-# spec:
-#   accessModes:
-#     - ReadWriteMany
-#   storageClassName: efs-sc
-#   resources:
-#     requests:
-#       storage: 2Gi
-
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: dev-sample-web
+  name: efs-claim
 spec:
   accessModes:
     - ReadWriteMany
+  storageClassName: efs-sc
   resources:
     requests:
       storage: 2Gi
-  storageClassName: efs-sc
