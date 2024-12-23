@@ -34,7 +34,7 @@ spec:
           readOnlyRootFilesystem: false
         volumeMounts:
           - name: efs-storage
-            mountPath: /example
+            mountPath: /etc/opt
       securityContext:
         runAsUser: 999
         runAsNonRoot: true
