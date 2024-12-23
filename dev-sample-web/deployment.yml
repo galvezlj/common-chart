@@ -32,8 +32,15 @@ spec:
             - ALL
           privileged: false
           readOnlyRootFilesystem: false
+        volumeMounts:
+          - name: efs-storage
+            mountPath: /example
       securityContext:
         runAsUser: 999
         runAsNonRoot: true
         seccompProfile:
           type: RuntimeDefault
+      volumes:
+        - name: efs-storage
+          persistentVolumeClaim:
+            claimName: efs-claim
