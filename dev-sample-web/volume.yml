@@ -8,4 +8,4 @@ spec:
   storageClassName: efs-sc
   resources:
     requests:
-      storage: 4Gi
+      storage: 2Gi
