@@ -43,4 +43,4 @@ spec:
       volumes:
         - name: dev-sample-web
           persistentVolumeClaim:
-            claimName: efs-pvc
+            claimName: dev-sample-web
