@@ -36,7 +36,7 @@ spec:
           - name: dev-moonshot
             mountPath: /app/moonshot/data/generated-outputs/results
       securityContext:
-        runAsUser: 1001
+        runAsUser: 999
         runAsNonRoot: true
         seccompProfile:
           type: RuntimeDefault
