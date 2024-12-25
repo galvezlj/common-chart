@@ -39,8 +39,15 @@ spec:
             - ALL
           privileged: false
           readOnlyRootFilesystem: false
+        volumeMounts:
+          - name: dev-sample-web
+            mountPath: /tmp
       securityContext:
         runAsUser: 999
         runAsNonRoot: true
         seccompProfile:
           type: RuntimeDefault
+      volumes:
+        - name: dev-promptguard
+          persistentVolumeClaim:
+            claimName: dev-promptguard
