@@ -34,7 +34,7 @@ spec:
           readOnlyRootFilesystem: false
         volumeMounts:
           - name: dev-sample-web
-            mountPath: /etc/opt
+            mountPath: /tmp
       securityContext:
         runAsUser: 999
         runAsNonRoot: true
