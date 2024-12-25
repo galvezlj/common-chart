@@ -40,7 +40,7 @@ spec:
           privileged: false
           readOnlyRootFilesystem: false
         volumeMounts:
-          - name: dev-sample-web
+          - name: dev-promptguard
             mountPath: /tmp
       securityContext:
         runAsUser: 999
