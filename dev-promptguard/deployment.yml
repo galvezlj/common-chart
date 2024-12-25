@@ -51,3 +51,4 @@ spec:
         - name: dev-promptguard
           persistentVolumeClaim:
             claimName: dev-promptguard
+

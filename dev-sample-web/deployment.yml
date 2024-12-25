@@ -33,7 +33,7 @@ spec:
           privileged: false
           readOnlyRootFilesystem: false
         volumeMounts:
-          - name: dev-sample-web
+          - name: dev-sample-web-2
             mountPath: /tmp
       securityContext:
         runAsUser: 999
@@ -44,3 +44,6 @@ spec:
         - name: dev-sample-web
           persistentVolumeClaim:
             claimName: dev-sample-web
+        - name: dev-sample-web-2
+          persistentVolumeClaim:
+            claimName: efs-claim-sample-web
