@@ -5,21 +5,21 @@ metadata:
 spec:
   accessModes:
     - ReadWriteMany
-  storageClassName: ''
+  storageClassName: dev-efs-sc
   resources:
     requests:
       storage: 5Gi
 
----
+# ---
 
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: efs-claim-sample-web
-spec:
-  accessModes:
-    - ReadWriteMany
-  storageClassName: efs-sc
-  resources:
-    requests:
-      storage: 5Gi
+# apiVersion: v1
+# kind: PersistentVolumeClaim
+# metadata:
+#   name: efs-claim-sample-web
+# spec:
+#   accessModes:
+#     - ReadWriteMany
+#   storageClassName: efs-sc
+#   resources:
+#     requests:
+#       storage: 5Gi
