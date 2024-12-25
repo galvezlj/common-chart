@@ -50,5 +50,5 @@ spec:
       volumes:
         - name: dev-promptguard
           persistentVolumeClaim:
-            claimName: dev-promptguard
+            claimName: dev-efs-pvc
 
