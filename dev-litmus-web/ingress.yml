@@ -13,5 +13,5 @@ spec:
             name: dev-litmus-web
             port:
               number: 3000
-        path: /validate
+        path: /
         pathType: Prefix
