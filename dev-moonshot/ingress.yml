@@ -13,5 +13,5 @@ spec:
             name: dev-moonshot
             port:
               number: 5000
-        path: /
+        path: /moonshot
         pathType: Prefix
