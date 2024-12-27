@@ -54,3 +54,5 @@ spec:
         runAsNonRoot: true
         seccompProfile:
           type: RuntimeDefault
+      serviceAccountName: dev-litmus-web
+

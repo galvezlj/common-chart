@@ -6,6 +6,7 @@ resources:
   - service.yml
   - ingress.yml
   - egress.yml
+  - service-account.yml
   # - secretstore-service-account.yml
   # - param-store-secretstore.yml
   # - secrets-manager-secretstore.yml
