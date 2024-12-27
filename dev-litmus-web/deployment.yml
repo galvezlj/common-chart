@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dev-litmus-web
+spec:
+  revisionHistoryLimit: 1
+  selector:
+    matchLabels:
+      app: dev-litmus-web
+  template:
+    metadata:
+      labels:
+        app: dev-litmus-web
+    spec:
+      containers:
+      - name: dev-litmus-web
+        image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:v0.0.1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: UAM_DATABASE_URL
+          value: ""
+        - name: LITMUS_DATABASE_URL
+          value: "postgres://devroot:K)1|nn|Y.GP-D[Ggx$.K4PE1vjfz@dsaid-aig-dev-common-pg.cluster-cpacmmgwsybp.ap-southeast-1.rds.amazonaws.com:5432/aiguardian_litmus?connection_limit=5"
+        - name: NEXT_PUBLIC_LITMUS_WEB_URL
+          value: "https://litmus.dev.aiguardian.gov.sg:3000"
+        - name: NEXT_PUBLIC_LITMUS_WEB_API_URL
+          value: "https://litmus.dev.aiguardian.gov.sg:3000/api"
+        - name: UAM_DB_SECRET
+          value: "rds!cluster-6de80456-e5cc-488c-9c51-183602b43c9d"
+        - name: UAM_DB_ENDPOINT
+          value: "dsaid-aig-dev-common-pg.cluster-cpacmmgwsybp.ap-southeast-1.rds.amazonaws.com:5432/aiguardian_uam?connection_limit=5"
+        - name: NODE_ENV
+          value: "production"
+        - name: AWS_REGION
+          value: "ap-southeast-1"
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "200Mi"
+          limits:
+            cpu: "300m"
+            memory: "500Mi"
+        ports:
+        - containerPort: 3000
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          privileged: false
+          readOnlyRootFilesystem: false
+      securityContext:
+        runAsUser: 999
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
