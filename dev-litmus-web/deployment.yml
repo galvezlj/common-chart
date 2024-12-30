@@ -17,18 +17,10 @@ spec:
         image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:v0.0.6
         imagePullPolicy: IfNotPresent
         env:
-        - name: UAM_DATABASE_URL
-          value: ""
-        - name: LITMUS_DATABASE_URL
-          value: "postgres://devroot:K)1|nn|Y.GP-D[Ggx$.K4PE1vjfz@dsaid-aig-dev-common-pg.cluster-cpacmmgwsybp.ap-southeast-1.rds.amazonaws.com:5432/aiguardian_litmus?connection_limit=5"
-        - name: NEXT_PUBLIC_LITMUS_WEB_URL
-          value: "https://litmus.dev.aiguardian.gov.sg:3000"
-        - name: NEXT_PUBLIC_LITMUS_WEB_API_URL
-          value: "https://litmus.dev.aiguardian.gov.sg:3000/api"
         - name: UAM_DB_SECRET
-          value: "/dsaid/aig/dev/litmus-web/uam"
-        - name: UAM_DB_ENDPOINT
-          value: "dsaid-aig-dev-common-pg.cluster-cpacmmgwsybp.ap-southeast-1.rds.amazonaws.com:5432/aiguardian_uam?connection_limit=5"
+          value: "/dsaid/aig/dev/litmus-web/db/uam"
+        - name: LITMUS_DB_SECRET
+          value: "/dsaid/aig/dev/litmus-web/db/litmus"
         - name: NODE_ENV
           value: "production"
         - name: AWS_REGION
