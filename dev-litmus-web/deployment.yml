@@ -17,8 +17,6 @@ spec:
         image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:v0.0.7
         imagePullPolicy: IfNotPresent
         env:
-        - name: ENV_SECRET
-          value: "/dsaid/aig/dev/litmus-web/.env"
         - name: UAM_DB_SECRET
           value: "/dsaid/aig/dev/litmus-web/db/uam"
         - name: LITMUS_DB_SECRET
