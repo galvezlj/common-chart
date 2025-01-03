@@ -43,7 +43,7 @@ spec:
           readOnlyRootFilesystem: false
         volumeMounts:
           - name: dev-moonshot
-            mountPath: /app/moonshot/data/generated-outputs/results
+            mountPath: /tmp
       securityContext:
         runAsUser: 999
         runAsNonRoot: true
