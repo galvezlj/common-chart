@@ -4,7 +4,7 @@ metadata:
   name: dev-moonshot
 spec:
   accessModes:
-    - ReadWriteMany
+    - ReadWriteOnce
   storageClassName: dev-efs-sc
   resources:
     requests:
