@@ -32,15 +32,15 @@ spec:
             - ALL
           privileged: false
           readOnlyRootFilesystem: false
-        volumeMounts:
-          - name: dev-moonshot
-            mountPath: /app/moonshot/data/generated-outputs/results
+        # volumeMounts:
+        #   - name: dev-moonshot
+        #     mountPath: /app/moonshot/data/generated-outputs/results
       securityContext:
         runAsUser: 999
         runAsNonRoot: true
         seccompProfile:
           type: RuntimeDefault
-      volumes:
-        - name: dev-moonshot
-          persistentVolumeClaim:
-            claimName: dev-moonshot
+      # volumes:
+      #   - name: dev-moonshot
+      #     persistentVolumeClaim:
+      #       claimName: dev-moonshot
