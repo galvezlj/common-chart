@@ -42,7 +42,7 @@ spec:
           privileged: false
           readOnlyRootFilesystem: false
         volumeMounts:
-          - name: dev-moonshot
+          - name: dev-litmus-web
             mountPath: /tmp
       securityContext:
         runAsUser: 999
