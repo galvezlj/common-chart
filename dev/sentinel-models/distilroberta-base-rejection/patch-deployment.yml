@@ -14,7 +14,8 @@ spec:
         app.kubernetes.io/version: v0.1.0
     spec:
       # disable GPU, use CPU
-      nodeSelector: {}
+      nodeSelector:
+        type: null
         # type: tenant_gpu
       tolerations: []
         # - key: nvidia.com/gpu
