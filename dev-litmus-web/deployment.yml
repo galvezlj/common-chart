@@ -45,7 +45,7 @@ spec:
           - name: dev-litmus-web
             mountPath: /tmp
       securityContext:
-        runAsUser: 999
+        runAsUser: 1001
         runAsNonRoot: true
         seccompProfile:
           type: RuntimeDefault
