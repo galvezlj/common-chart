@@ -41,9 +41,6 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       volumes:
-        - name: dev-sample-web
-          persistentVolumeClaim:
-            claimName: dev-efs-pvc
         - name: dev-aws-sample-web
           persistentVolumeClaim:
             claimName: dev-aws-sample-web

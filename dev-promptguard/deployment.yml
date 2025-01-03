@@ -48,9 +48,6 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       volumes:
-        - name: dev-promptguard
-          persistentVolumeClaim:
-            claimName: dev-efs-pvc
         - name: dev-aws-promptguard
           persistentVolumeClaim:
             claimName: dev-aws-promptguard
