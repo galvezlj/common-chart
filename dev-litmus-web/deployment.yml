@@ -41,10 +41,16 @@ spec:
             - ALL
           privileged: false
           readOnlyRootFilesystem: false
+        volumeMounts:
+          - name: dev-moonshot
+            mountPath: /app/moonshot/data/generated-outputs/results
       securityContext:
         runAsUser: 999
         runAsNonRoot: true
         seccompProfile:
           type: RuntimeDefault
       serviceAccountName: dev-litmus-web
-
+      volumes:
+        - name: dev-litmus-web
+          persistentVolumeClaim:
+            claimName: dev-litmus-web
