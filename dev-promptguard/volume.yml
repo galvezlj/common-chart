@@ -10,16 +10,16 @@ spec:
     requests:
       storage: 5Gi
 
-# ---
+---
 
-# apiVersion: v1
-# kind: PersistentVolumeClaim
-# metadata:
-#   name: efs-claim-promptguard
-# spec:
-#   accessModes:
-#     - ReadWriteMany
-#   storageClassName: efs-sc
-#   resources:
-#     requests:
-#       storage: 5Gi
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: dev-aws-promptguard
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: dev-aws-efs-sc
+  resources:
+    requests:
+      storage: 5Gi

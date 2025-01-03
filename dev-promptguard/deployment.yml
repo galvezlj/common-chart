@@ -40,7 +40,7 @@ spec:
           privileged: false
           readOnlyRootFilesystem: false
         volumeMounts:
-          - name: dev-promptguard
+          - name: dev-aws-promptguard
             mountPath: /tmp
       securityContext:
         runAsUser: 999
@@ -51,4 +51,7 @@ spec:
         - name: dev-promptguard
           persistentVolumeClaim:
             claimName: dev-efs-pvc
+        - name: dev-aws-promptguard
+          persistentVolumeClaim:
+            claimName: dev-aws-promptguard
 
