@@ -10,7 +10,6 @@ spec:
       - backend:
           service:
             name: svc
-            port:
-              number: 3000
+            port: {}
         path: /
         pathType: Prefix
