@@ -4,8 +4,6 @@ resources:
 - ../base
 
 patches:
-- path: exclude-volume.yml
-
 # patch-ingress
 - target:
     group: networking.k8s.io
