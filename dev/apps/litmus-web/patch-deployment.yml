@@ -21,6 +21,16 @@ spec:
               value: "production"
             - name: AWS_REGION
               value: "ap-southeast-1"
+            - name: LITMUS_ENDPOINT_PARAMETER_PREFIX
+              value: "/dsaid/aig/dev/litmus-web/endpoint/"
+            - name: MOONSHOT_URL
+              value: "http://dev-moonshot-s.dev-moonshot.svc.cluster.local:5000"
+            - name: MOONSHOT_RUN_TIMEOUT
+              value: "600"
+            - name: MOONSHOT_CONNECTORS_ENDPOINTS_DIR
+              value: "/common-efs/moonshot/data/connectors-endpoints"
+            - name: MOONSHOT_RESULTS_DIR
+              value: "/common-efs/moonshot/data/generated-outputs/results"
           resources:
             requests:
               cpu: "100m"
