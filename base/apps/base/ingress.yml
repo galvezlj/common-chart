@@ -5,11 +5,13 @@ metadata:
 spec:
   ingressClassName: kong-alb-default
   rules:
-  - http:
+  - host: "to-be-patched"
+    http:
       paths:
       - backend:
           service:
             name: svc
-            port: {}
+            port:
+              number: -1 # to-be-patched
         path: /
         pathType: Prefix

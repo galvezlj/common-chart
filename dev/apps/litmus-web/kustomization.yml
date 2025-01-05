@@ -12,7 +12,6 @@ resources:
 - ../../../base/apps/litmus-web
 
 patches:
-- path: exclude-volume.yml  # TODO: Remove this once EFS is properly set up
 - path: patch-deployment.yml
 
 # patch-ingress
@@ -22,11 +21,11 @@ patches:
     kind: Ingress
     name: ingrs
   patch: |-
-    - op: add
+    - op: replace
       path: /spec/rules/0/host
       value: litmus.dev.aiguardian.gov.sg
 
-  # patch-egress
+# patch-egress
 - target:
     group: networking.istio.io
     version: v1beta1

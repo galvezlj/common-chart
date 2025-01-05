@@ -11,10 +11,9 @@ patches:
     kind: Ingress
     name: ingrs
   patch: |-
-    - op: add
-      path: /spec/rules/0/http/paths/0/backend/service/port
-      value:
-        number: 3000
+    - op: replace
+      path: /spec/rules/0/http/paths/0/backend/service/port/number
+      value: 3000
 
 # patch-service
 - target:
@@ -22,8 +21,9 @@ patches:
     kind: Service
     name: svc
   patch: |-
-    - op: add
-      path: /spec/ports/-
-      value:
-        port: 3000
-        targetPort: 3000
+    - op: replace
+      path: /spec/ports/0/port
+      value: 3000
+    - op: replace
+      path: /spec/ports/0/targetPort
+      value: 3000

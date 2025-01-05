@@ -5,7 +5,7 @@ metadata:
 spec:
   accessModes:
     - ReadWriteOnce
-  storageClassName: efs-sc
+  storageClassName: "to-be-patched"
   resources:
     requests:
-      storage: 1Gi
+      storage: 2Gi

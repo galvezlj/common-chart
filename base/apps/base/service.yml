@@ -3,6 +3,8 @@ kind: Service
 metadata:
   name: svc
 spec:
-  ports: []
+  ports:
+    - port: -1 # to-be-patched
+      targetPort: -1 # to-be-patched
   selector:
     app.kubernetes.io/name: app_name

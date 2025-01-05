@@ -6,4 +6,4 @@ resources:
   - ingress.yml
   - service.yml
   - service-account.yml
-  - volume.yml
+  - volume-claim.yml
