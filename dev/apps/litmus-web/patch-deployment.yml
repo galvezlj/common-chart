@@ -6,11 +6,11 @@ spec:
   template:
     metadata:
       labels:
-        app.kubernetes.io/version: v0.0.10
+        app.kubernetes.io/version: 83dcde1
     spec:
       containers:
         - name: dev-litmus-web
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:v0.0.10
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:83dcde1
           imagePullPolicy: IfNotPresent
           env:
             - name: UAM_DB_SECRET
