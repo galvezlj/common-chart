@@ -1,7 +1,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: dplm
+  name: d
 spec:
   template:
     metadata:
@@ -41,4 +41,4 @@ spec:
       volumes:
         - name: common-efs
           persistentVolumeClaim:
-            claimName: dev-moonshot-common-efs
+            claimName: dev-moonshot-efs

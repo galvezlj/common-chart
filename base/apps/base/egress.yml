@@ -2,7 +2,7 @@
 apiVersion: networking.istio.io/v1beta1
 kind: ServiceEntry
 metadata:
-  name: whitelist
+  name: wl
 spec:
   hosts: 
     - www.google.com

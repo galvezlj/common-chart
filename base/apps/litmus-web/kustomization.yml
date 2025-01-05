@@ -9,7 +9,7 @@ patches:
     group: networking.k8s.io
     version: v1
     kind: Ingress
-    name: ingrs
+    name: i
   patch: |-
     - op: replace
       path: /spec/rules/0/http/paths/0/backend/service/port/number
@@ -19,7 +19,7 @@ patches:
 - target:
     version: v1
     kind: Service
-    name: svc
+    name: s
   patch: |-
     - op: replace
       path: /spec/ports/0/port

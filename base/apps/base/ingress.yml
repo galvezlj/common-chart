@@ -1,7 +1,7 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: ingrs
+  name: i
 spec:
   ingressClassName: kong-alb-default
   rules:
@@ -10,7 +10,7 @@ spec:
       paths:
       - backend:
           service:
-            name: svc
+            name: s
             port:
               number: -1 # to-be-patched
         path: /

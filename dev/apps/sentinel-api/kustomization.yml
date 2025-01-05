@@ -19,7 +19,7 @@ patches:
     group: networking.k8s.io
     version: v1
     kind: Ingress
-    name: ingrs
+    name: i
   patch: |-
     - op: replace
       path: /spec/rules/0/host
@@ -30,7 +30,7 @@ patches:
     group: networking.istio.io
     version: v1beta1
     kind: ServiceEntry
-    name: whitelist
+    name: wl
   patch: |-
     - op: add
       path: /spec/hosts/-
@@ -40,7 +40,7 @@ patches:
 - target:
     version: v1
     kind: ServiceAccount
-    name: svc-acct
+    name: sa
   patch: |-
     - op: add
       path: /metadata/annotations

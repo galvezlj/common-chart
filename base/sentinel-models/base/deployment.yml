@@ -1,17 +1,17 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: dplm
+  name: d
 spec:
   revisionHistoryLimit: 1
   selector:
     matchLabels:
-      app.kubernetes.io/name: app_name
+      app.kubernetes.io/name: "to_be_patched"
   template:
     metadata:
       labels: # https://kubernetes.io/docs/concepts/overview/working-with-objects/common-labels/
-        app.kubernetes.io/name: app_name
-        app.kubernetes.io/version: version
+        app.kubernetes.io/name: "to_be_patched"
+        app.kubernetes.io/version: "to_be_patched"
         app.kubernetes.io/component: model
     spec:
       nodeSelector:
@@ -22,7 +22,7 @@ spec:
         effect: NoSchedule
       containers:
       - name: container1
-        image: image_name:image_tag
+        image: "to_be_patched"
         imagePullPolicy: IfNotPresent
         resources:
           requests:
