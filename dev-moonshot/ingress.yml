@@ -5,7 +5,7 @@ metadata:
 spec:
   ingressClassName: kong-alb-default
   rules:
-  - host: litmus.dev.aiguardian.gov.sg
+  - host: litmusalb.dev.aiguardian.gov.sg
     http:
       paths:
       - backend:
