@@ -23,7 +23,7 @@ patches:
   patch: |-
     - op: replace
       path: /spec/rules/0/host
-      value: litmus.dev.aiguardian.gov.sg
+      value: litmusalb.dev.aiguardian.gov.sg
 
 # patch-egress
 - target:
