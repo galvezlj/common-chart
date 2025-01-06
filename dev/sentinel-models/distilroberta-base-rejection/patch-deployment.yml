@@ -22,7 +22,7 @@ spec:
           imagePullPolicy: IfNotPresent
           env:
             - name: PREDICTOR_CLASS
-              value: "redictors.distilroberta_base_rejection.DistilRobertaBaseRejection"
+              value: "predictors.distilroberta_base_rejection.DistilRobertaBaseRejection"
           resources:
             requests:
               cpu: 500m
