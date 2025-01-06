@@ -10,3 +10,5 @@
 # - ../../../base/sentinel-models/base
 # patches:
 # - path: patch-deployment.yml
+
+# detect
