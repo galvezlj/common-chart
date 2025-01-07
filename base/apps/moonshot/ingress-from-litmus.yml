@@ -4,9 +4,9 @@ metadata:
   name: litmus
 spec:
   hosts:
-  - moonshot-s.moonshot.svc.cluster.local
+  - "to-be-patched"
   exportTo:
-  - litmus
+  - "to-be-patched"
   location: MESH_INTERNAL
   ports:
   - name: http-5000
@@ -21,9 +21,9 @@ kind: DestinationRule
 metadata:
   name: from-litmus
 spec:
-  host: moonshot-s.moonshot.svc.cluster.local
+  host: "to-be-patched"
   exportTo:
-  - litmus
+  - "to-be-patched"
   trafficPolicy:
     tls:
       mode: DISABLE  # TODO: Change to ISTIO_MUTUAL once mtls is set up
@@ -40,7 +40,7 @@ spec:
   - from:
     - namespaceSelector:
         matchLabels:
-          kubernetes.io/metadata.name: litmus
+          kubernetes.io/metadata.name: "to-be-patched"
     ports:
     - protocol: TCP
       port: 5000
