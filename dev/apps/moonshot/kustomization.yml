@@ -13,6 +13,7 @@ resources:
 
 patches:
 - path: patch-deployment.yml
+- path: patch-ingress-from-litmus.yml
 
 # patch-ingress
 - target:

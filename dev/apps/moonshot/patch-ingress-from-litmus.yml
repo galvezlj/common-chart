@@ -1,0 +1,20 @@
+apiVersion: networking.istio.io/v1beta1
+kind: ServiceEntry
+metadata:
+  name: litmus
+spec:
+  hosts:
+  - dev-moonshot-s.dev-moonshot.svc.cluster.local
+  exportTo:
+  - dev-litmus
+
+---
+
+apiVersion: networking.istio.io/v1beta1
+kind: DestinationRule
+metadata:
+  name: litmus-to-moonshot
+spec:
+  host: dev-moonshot-s.dev-moonshot.svc.cluster.local
+  exportTo:
+  - dev-litmus

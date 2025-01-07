@@ -1,0 +1,29 @@
+apiVersion: networking.istio.io/v1beta1
+kind: ServiceEntry
+metadata:
+  name: litmus
+spec:
+  hosts:
+  - moonshot-s.moonshot.svc.cluster.local
+  exportTo:
+  - litmus
+  location: MESH_INTERNAL
+  ports:
+  - name: http-5000
+    number: 5000
+    protocol: http
+  resolution: DNS
+
+---
+
+apiVersion: networking.istio.io/v1beta1
+kind: DestinationRule
+metadata:
+  name: litmus-to-moonshot
+spec:
+  host: moonshot-s.moonshot.svc.cluster.local
+  exportTo:
+  - litmus
+  trafficPolicy:
+    tls:
+      mode: DISABLE  # TODO: Change to ISTIO_MUTUAL once mtls is set up
