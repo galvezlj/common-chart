@@ -13,7 +13,6 @@ resources:
 
 patches:
 - path: patch-deployment.yml
-- path: patch-ingress-from-litmus.yml
 
 # patch-ingress
 - target:
@@ -25,6 +24,32 @@ patches:
     - op: replace
       path: /spec/rules/0/host
       value: litmus.dev.aiguardian.gov.sg
+
+# patch-ingress-from-litmus
+- target:
+    group: networking.istio.io
+    version: v1beta1
+    kind: ServiceEntry
+    name: litmus
+  patch: |-
+    - op: replace
+      path: /spec/hosts/0
+      value: dev-moonshot-s.dev-moonshot.svc.cluster.local
+    - op: replace
+      path: /spec/exportTo/0
+      value: dev-litmus
+- target:
+    group: networking.istio.io
+    version: v1beta1
+    kind: DestinationRule
+    name: litmus-to-moonshot
+  patch: |-
+    - op: replace
+      path: /spec/host
+      value: dev-moonshot-s.dev-moonshot.svc.cluster.local
+    - op: replace
+      path: /spec/exportTo/0
+      value: dev-litmus
 
 # patch-egress
 - target:
