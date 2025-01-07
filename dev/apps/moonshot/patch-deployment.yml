@@ -6,11 +6,11 @@ spec:
   template:
     metadata:
       labels:
-        app.kubernetes.io/version: 101b095
+        app.kubernetes.io/version: 101b095_a
     spec:
       containers:
         - name: dev-moonshot
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiverify/moonshot:101b095
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiverify/moonshot:101b095_a
           imagePullPolicy: IfNotPresent
           env:
             - name: CONNECTORS_ENDPOINTS
