@@ -57,8 +57,9 @@ patches:
     name: ingress-from-litmus
   patch: |-
     - op: replace
-      path: /spec/ingress/0/from/0/namespaceSelector/matchLabels/name
-      value: dev-litmus-web
+      path: /spec/ingress/0/from/0/namespaceSelector/matchLabels
+      value:
+          kubernetes.io/metadata.name: dev-litmus-web
 
 # patch-egress
 - target:

@@ -50,7 +50,7 @@ spec:
   - from:
     - namespaceSelector:
         matchLabels:
-          name: litmus
+          kubernetes.io/metadata.name: litmus
     ports:
     - protocol: TCP
       port: 5000
