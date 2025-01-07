@@ -37,7 +37,7 @@ patches:
       value: dev-moonshot-s.dev-moonshot.svc.cluster.local
     - op: replace
       path: /spec/exportTo/0
-      value: dev-litmus
+      value: dev-litmus-web
 - target:
     group: networking.istio.io
     version: v1beta1
@@ -49,7 +49,7 @@ patches:
       value: dev-moonshot-s.dev-moonshot.svc.cluster.local
     - op: replace
       path: /spec/exportTo/0
-      value: dev-litmus
+      value: dev-litmus-web
 - target:
     group: networking.k8s.io
     version: v1
@@ -58,7 +58,7 @@ patches:
   patch: |-
     - op: replace
       path: /spec/ingress/0/from/0/namespaceSelector/matchLabels/name
-      value: dev-litmus
+      value: dev-litmus-web
 
 # patch-egress
 - target:
