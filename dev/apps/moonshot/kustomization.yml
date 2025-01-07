@@ -42,13 +42,22 @@ patches:
     group: networking.istio.io
     version: v1beta1
     kind: DestinationRule
-    name: litmus-to-moonshot
+    name: from-litmus
   patch: |-
     - op: replace
       path: /spec/host
       value: dev-moonshot-s.dev-moonshot.svc.cluster.local
     - op: replace
       path: /spec/exportTo/0
+      value: dev-litmus
+- target:
+    group: networking.k8s.io
+    version: v1
+    kind: NetworkPolicy
+    name: ingress-from-litmus
+  patch: |-
+    - op: replace
+      path: /spec/ingress/0/from/0/namespaceSelector/matchLabels/name
       value: dev-litmus
 
 # patch-egress

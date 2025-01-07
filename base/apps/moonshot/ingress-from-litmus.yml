@@ -19,7 +19,7 @@ spec:
 apiVersion: networking.istio.io/v1beta1
 kind: DestinationRule
 metadata:
-  name: litmus-to-moonshot
+  name: from-litmus
 spec:
   host: moonshot-s.moonshot.svc.cluster.local
   exportTo:
@@ -27,3 +27,20 @@ spec:
   trafficPolicy:
     tls:
       mode: DISABLE  # TODO: Change to ISTIO_MUTUAL once mtls is set up
+
+---
+
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: ingress-from-litmus
+spec:
+  podSelector: {} # Apply to all pods in this namespace
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          name: litmus
+    ports:
+    - protocol: TCP
+      port: 5000
