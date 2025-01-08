@@ -3,7 +3,7 @@
 apiVersion: networking.istio.io/v1beta1
 kind: ServiceEntry
 metadata:
-  name: dev-litmus-web
+  name: <env>-litmus-web
 spec:
   hosts:
     - www.example.com
