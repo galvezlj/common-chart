@@ -5,7 +5,7 @@ metadata:
 spec:
   ingressClassName: kong-alb-default
   rules:
-  - host: sentinel.stg.aiguardian.gov.sg
+  - host: sentinelalb.stg.aiguardian.gov.sg
     http:
       paths:
       - backend:
