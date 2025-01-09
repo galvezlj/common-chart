@@ -10,3 +10,17 @@ resources:
 - ../../../base/sentinel-models/base
 patches:
 - path: patch-deployment.yml
+
+# patch-service-account
+- target:
+    version: v1
+    kind: ServiceAccount
+    name: sa
+  patch: |-
+    - op: replace
+      path: /metadata/annotations
+      value:
+        eks.amazonaws.com/role-arn: arn:aws:iam::183295447653:role/dsaid-aig-dev-litmus-web  # TODO: Change to Models role
+        serving.kserve.io/s3-endpoint: s3.amazonaws.com
+        serving.kserve.io/s3-usehttps: "1"
+        serving.kserve.io/s3-region: "ap-southeast-1"
