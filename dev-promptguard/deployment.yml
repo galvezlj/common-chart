@@ -39,16 +39,16 @@ spec:
             - ALL
           privileged: false
           readOnlyRootFilesystem: false
-        volumeMounts:
-          - name: dev-aws-promptguard
-            mountPath: /tmp
+        # volumeMounts:
+        #   - name: dev-aws-promptguard
+        #     mountPath: /tmp
       securityContext:
         runAsUser: 999
         runAsNonRoot: true
         seccompProfile:
           type: RuntimeDefault
-      volumes:
-        - name: dev-aws-promptguard
-          persistentVolumeClaim:
-            claimName: dev-aws-promptguard
+      # volumes:
+      #   - name: dev-aws-promptguard
+      #     persistentVolumeClaim:
+      #       claimName: dev-aws-promptguard
 
