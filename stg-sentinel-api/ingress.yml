@@ -6,8 +6,6 @@ spec:
   ingressClassName: kong-alb-default
   rules:
   - host: sentinelalb.stg.aiguardian.gov.sg
-    headers:
-      x-origin: "someneededvalue"
     http:
       paths:
       - backend:
