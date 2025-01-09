@@ -45,7 +45,7 @@ patches:
     - op: add
       path: /metadata/annotations
       value:
-        eks.amazonaws.com/role-arn: arn:aws:iam::183295447653:role/dsaid-aig-dev-litmus-web  # TODO: Change to Moonshot role
+        eks.amazonaws.com/role-arn: arn:aws:iam::183295447653:role/dsaid-aig-dev-litmus-web
 
 # patch-volume-claim
 - target:
