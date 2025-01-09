@@ -7,7 +7,7 @@ spec:
   hosts: 
     - www.google.com
     - www.microsoft.com
-    - sentinel.stg.aiguardian.gov.sg
+    - sentinelalb.stg.aiguardian.gov.sg
   exportTo:
     - "."
   ports:
