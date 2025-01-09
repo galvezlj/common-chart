@@ -46,13 +46,3 @@ patches:
       path: /metadata/annotations
       value:
         eks.amazonaws.com/role-arn: arn:aws:iam::183295447653:role/dsaid-aig-dev-litmus-web  # TODO: Change to Sentinel role
-
-# patch-volume-claim
-- target:
-    version: v1
-    kind: PersistentVolumeClaim
-    name: efs
-  patch: |-
-    - op: add
-      path: /spec/storageClassName
-      value: dev-efs-sc
