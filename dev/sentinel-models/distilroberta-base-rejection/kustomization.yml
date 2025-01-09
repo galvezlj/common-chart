@@ -8,7 +8,7 @@ labels:
       app.kubernetes.io/name: dev-sentinel-m-drb-rejection
 resources:
 - ../../../base/sentinel-models/base
-- inference-service.yml
+# - inference-service.yml
 patches:
 - path: patch-deployment.yml
 
