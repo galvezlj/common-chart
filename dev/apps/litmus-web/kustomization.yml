@@ -12,7 +12,6 @@ resources:
 - ../../../base/apps/litmus-web
 
 patches:
-- path: exclude-volume.yml
 - path: patch-deployment.yml
 
 # patch-ingress
