@@ -41,10 +41,3 @@ spec:
             - ALL
           privileged: false
           readOnlyRootFilesystem: false
-          volumeMounts:
-            - name: common-efs
-              mountPath: /common-efs
-      volumes:
-        - name: common-efs
-          persistentVolumeClaim:
-            claimName: dev-sentinel-api-efs
