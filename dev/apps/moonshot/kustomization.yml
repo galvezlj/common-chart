@@ -10,10 +10,10 @@ labels:
 
 resources:
 - ../../../base/apps/moonshot
+- exclude-volume.yml
 
 patches:
 - path: patch-deployment.yml
-- exclude-volume.yml
 
 # patch-ingress
 - target:
