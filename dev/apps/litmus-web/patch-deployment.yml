@@ -31,6 +31,8 @@ spec:
               value: "/common-efs/moonshot/data/connectors-endpoints"
             - name: MOONSHOT_RESULTS_DIR
               value: "/common-efs/moonshot/data/generated-outputs/results"
+            - name: TEST_API_KEY
+              value: "D55C03BBF1364DC6B0F347D67DCD84CF"  # Temporary. TODO: Load from secret manager
           resources:
             requests:
               cpu: "100m"
