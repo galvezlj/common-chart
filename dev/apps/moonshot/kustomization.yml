@@ -13,6 +13,7 @@ resources:
 
 patches:
 - path: patch-deployment.yml
+- exclude-volume.yml
 
 # patch-ingress
 - target:

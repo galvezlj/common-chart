@@ -10,6 +10,7 @@ labels:
 
 resources:
 - ../../../base/apps/litmus-web
+- exclude-volume.yml
 
 patches:
 - path: patch-deployment.yml
