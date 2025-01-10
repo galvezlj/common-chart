@@ -1,3 +1,5 @@
+image: $NEXUSREPO_DOCKER_PROXY_HOSTNAME/alpine:latest
+
 stages:
   - build
   - publish
@@ -25,6 +27,7 @@ build_chart:
 
 publish_chart:
   stage: publish
+  image: $NEXUSREPO_DOCKER_PROXY_HOSTNAME/alpine/curl:3.14
   dependencies:
     - build_chart
   script:
