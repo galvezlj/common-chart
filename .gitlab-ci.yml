@@ -33,6 +33,10 @@ publish_chart:
   image: $NEXUSREPO_DOCKER_PROXY_HOSTNAME/alpine/curl:8.9.1
   script:
     # Publish the chart to GitLab Package Registry
+    - echo curl --fail-with-body --request POST \
+           --user gitlab-ci-token:***** \
+           --form "chart=@common-chart-$PACKAGE_VERSION.tgz" \
+           "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/helm/api/devel/charts"
     - curl --fail-with-body --request POST \
            --user gitlab-ci-token:$CI_JOB_TOKEN \
            --form "chart=@common-chart-$PACKAGE_VERSION.tgz" \
