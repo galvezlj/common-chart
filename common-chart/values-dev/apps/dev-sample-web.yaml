@@ -1,0 +1,23 @@
+name: "dev-sample-web"
+port: 3000
+path: "/sample-web"
+image: "183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiguardian/sample-web:v0.0.3"
+host: "sentinel.dev.aiguardian.gov.sg"
+role_arn: "arn:aws:iam::183295447653:role/dsaid-aig-dev-litmus-web"
+ingrs_cls: "kong-alb-default"
+resources:
+  requests:
+    cpu: "100m"
+    memory: "200Mi"
+  limits:
+    cpu: "200m"
+    memory: "400Mi"
+allowed_dests:
+  - "www.example.com"
+  - "www.microsoft.com"
+envs:
+  REGION: "ap-southeast-1"
+  ENV: "dev"
+  LOG_LEVEL: "error"
+# liveness_path: "/healthz"
+# readiness_path: "/readiness"
