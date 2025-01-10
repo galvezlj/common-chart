@@ -12,6 +12,78 @@ resources:
 patches:
 - path: patch-deployment.yml
 
+# patch-ingress-from-moonshot
+- target:
+    group: networking.istio.io
+    version: v1beta1
+    kind: ServiceEntry
+    name: moonshot
+  patch: |-
+    - op: replace
+      path: /spec/hosts/0
+      value: dev-sentinel-m-drb-rejection-s.dev-sentinel-m-drb-rejection.svc.cluster.local
+    - op: replace
+      path: /spec/exportTo/0
+      value: dev-moonshot-web
+- target:
+    group: networking.istio.io
+    version: v1beta1
+    kind: DestinationRule
+    name: from-moonshot
+  patch: |-
+    - op: replace
+      path: /spec/host
+      value: dev-sentinel-m-drb-rejection-s.dev-sentinel-m-drb-rejection.svc.cluster.local
+    - op: replace
+      path: /spec/exportTo/0
+      value: dev-moonshot-web
+- target:
+    group: networking.k8s.io
+    version: v1
+    kind: NetworkPolicy
+    name: ingress-from-moonshot
+  patch: |-
+    - op: replace
+      path: /spec/ingress/0/from/0/namespaceSelector/matchLabels
+      value:
+          kubernetes.io/metadata.name: dev-moonshot-web
+
+# patch-ingress-from-sentinel
+- target:
+    group: networking.istio.io
+    version: v1beta1
+    kind: ServiceEntry
+    name: sentinel-api
+  patch: |-
+    - op: replace
+      path: /spec/hosts/0
+      value: dev-sentinel-m-drb-rejection-s.dev-sentinel-m-drb-rejection.svc.cluster.local
+    - op: replace
+      path: /spec/exportTo/0
+      value: dev-sentinel-api-web
+- target:
+    group: networking.istio.io
+    version: v1beta1
+    kind: DestinationRule
+    name: from-sentinel-api
+  patch: |-
+    - op: replace
+      path: /spec/host
+      value: dev-sentinel-m-drb-rejection-s.dev-sentinel-m-drb-rejection.svc.cluster.local
+    - op: replace
+      path: /spec/exportTo/0
+      value: dev-sentinel-api-web
+- target:
+    group: networking.k8s.io
+    version: v1
+    kind: NetworkPolicy
+    name: ingress-from-sentinel-api
+  patch: |-
+    - op: replace
+      path: /spec/ingress/0/from/0/namespaceSelector/matchLabels
+      value:
+          kubernetes.io/metadata.name: dev-sentinel-api-web
+
 # patch-service-account
 - target:
     version: v1
