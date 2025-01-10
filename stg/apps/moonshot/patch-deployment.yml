@@ -45,4 +45,4 @@ spec:
       volumes:
         - name: common-efs
           persistentVolumeClaim:
-            claimName: stg-moonshot-efs
+            claimName: moonshot-efs
