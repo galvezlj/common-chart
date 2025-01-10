@@ -13,7 +13,6 @@ resources:
 
 patches:
 - path: patch-deployment.yml
-- path: exclude-volume.yml
 
 # patch-ingress
 - target:
@@ -90,6 +89,9 @@ patches:
     kind: PersistentVolumeClaim
     name: efs
   patch: |-
-    - op: add
+    - op: replace
       path: /spec/storageClassName
       value: dev-efs-sc
+    - op: replace
+      path: /spec/volumeName
+      value: dev-moonshot
