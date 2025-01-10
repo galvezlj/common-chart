@@ -32,15 +32,15 @@ spec:
             - ALL
           privileged: false
           readOnlyRootFilesystem: false
-        volumeMounts:
-          - name: dev-aws-sample-web
-            mountPath: /tmp
+        # volumeMounts:
+        #   - name: dev-aws-sample-web
+        #     mountPath: /tmp
       securityContext:
         runAsUser: 999
         runAsNonRoot: true
         seccompProfile:
           type: RuntimeDefault
-      volumes:
-        - name: dev-aws-sample-web
-          persistentVolumeClaim:
-            claimName: dev-aws-sample-web
+      # volumes:
+      #   - name: dev-aws-sample-web
+      #     persistentVolumeClaim:
+      #       claimName: dev-aws-sample-web
