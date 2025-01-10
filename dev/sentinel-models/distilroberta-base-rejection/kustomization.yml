@@ -24,7 +24,7 @@ patches:
       value: dev-sentinel-m-drb-rejection-s.dev-sentinel-m-drb-rejection.svc.cluster.local
     - op: replace
       path: /spec/exportTo/0
-      value: dev-moonshot-web
+      value: dev-moonshot
 - target:
     group: networking.istio.io
     version: v1beta1
@@ -36,7 +36,7 @@ patches:
       value: dev-sentinel-m-drb-rejection-s.dev-sentinel-m-drb-rejection.svc.cluster.local
     - op: replace
       path: /spec/exportTo/0
-      value: dev-moonshot-web
+      value: dev-moonshot
 - target:
     group: networking.k8s.io
     version: v1
@@ -46,7 +46,7 @@ patches:
     - op: replace
       path: /spec/ingress/0/from/0/namespaceSelector/matchLabels
       value:
-          kubernetes.io/metadata.name: dev-moonshot-web
+          kubernetes.io/metadata.name: dev-moonshot
 
 # patch-ingress-from-sentinel
 - target:
@@ -60,7 +60,7 @@ patches:
       value: dev-sentinel-m-drb-rejection-s.dev-sentinel-m-drb-rejection.svc.cluster.local
     - op: replace
       path: /spec/exportTo/0
-      value: dev-sentinel-api-web
+      value: dev-sentinel-api
 - target:
     group: networking.istio.io
     version: v1beta1
@@ -72,7 +72,7 @@ patches:
       value: dev-sentinel-m-drb-rejection-s.dev-sentinel-m-drb-rejection.svc.cluster.local
     - op: replace
       path: /spec/exportTo/0
-      value: dev-sentinel-api-web
+      value: dev-sentinel-api
 - target:
     group: networking.k8s.io
     version: v1
@@ -82,7 +82,7 @@ patches:
     - op: replace
       path: /spec/ingress/0/from/0/namespaceSelector/matchLabels
       value:
-          kubernetes.io/metadata.name: dev-sentinel-api-web
+          kubernetes.io/metadata.name: dev-sentinel-api
 
 # patch-service-account
 - target:
