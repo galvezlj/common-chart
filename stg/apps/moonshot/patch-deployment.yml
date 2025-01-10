@@ -21,7 +21,7 @@ spec:
         app.kubernetes.io/version: 101b095_a
     spec:
       containers:
-        - name: dev-moonshot
+        - name: moonshot
           image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiverify/moonshot:101b095_a
           imagePullPolicy: IfNotPresent
           env:
@@ -53,4 +53,4 @@ spec:
       volumes:
         - name: common-efs
           persistentVolumeClaim:
-            claimName: dev-moonshot-efs
+            claimName: stg-moonshot-efs
