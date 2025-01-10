@@ -1,3 +1,9 @@
+include:
+  - project: "innersource/sgts/ship-hats/ship-hats-templates"
+    ref: "v1.1.6"  # https://sgts.gitlab-dedicated.com/innersource/sgts/ship-hats/ship-hats-templates/-/tree/v1.1.6
+    file:
+      - /templates/vars/.gitlab-ci-sonatype-vars.yml
+
 image: $NEXUSREPO_DOCKER_PROXY_HOSTNAME/alpine:latest
 
 stages:
