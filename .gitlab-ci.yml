@@ -4,7 +4,7 @@ include:
     file:
       - /templates/vars/.gitlab-ci-sonatype-vars.yml
 
-image: $NEXUSREPO_DOCKER_PROXY_HOSTNAME/alpine/curl:3.14
+image: $NEXUSREPO_DOCKER_PROXY_HOSTNAME/alpine:latest
 
 stages:
   - build
@@ -14,14 +14,9 @@ variables:
   HELM_VERSION: "v3.16.2" # Update to the desired Helm version
   PACKAGE_VERSION: "$CI_COMMIT_TAG"
 
-# Install Helm
-before_script:
-  - curl -fsSL -o get_helm.sh https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3
-  - chmod 700 get_helm.sh
-  - ./get_helm.sh --version $HELM_VERSION
-
 build_chart:
   stage: build
+  image: $NEXUSREPO_DOCKER_PROXY_HOSTNAME/alpine/helm:latest
   script:
     # Package the Helm chart
     - helm package common-chart --version $PACKAGE_VERSION
@@ -35,6 +30,7 @@ publish_chart:
   stage: publish
   dependencies:
     - build_chart
+  image: $NEXUSREPO_DOCKER_PROXY_HOSTNAME/alpine/curl:8.9.1
   script:
     # Publish the chart to GitLab Package Registry
     - curl --fail-with-body --request POST \
