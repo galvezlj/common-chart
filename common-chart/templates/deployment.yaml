@@ -1,0 +1,66 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Values.name }}
+spec:
+  revisionHistoryLimit: 1
+  selector:
+    matchLabels:
+      app: {{ .Values.name }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.name }}
+    spec:
+      containers:
+        - name: {{ .Values.name }}
+          image: {{ .Values.image }}
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: APP_NAME
+              value: {{ .Values.name }}
+            - name: APP_PORT
+              value: {{ .Values.port | quote }}
+            - name: BASE_PATH
+              value: {{ .Values.path | quote }}  # Set BASE_PATH based on the input path
+            {{- range $key, $value := .Values.envs }}
+            - name: {{ $key }}
+              value: {{ $value }}
+            {{- end }}
+          resources:
+            requests:
+              cpu: {{ .Values.resources.requests.cpu }}
+              memory: {{ .Values.resources.requests.memory }}
+            limits:
+              cpu: {{ .Values.resources.limits.cpu }}
+              memory: {{ .Values.resources.limits.memory }}
+          ports:
+            - containerPort: {{ .Values.port }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            privileged: false
+            readOnlyRootFilesystem: false
+          {{- if .Values.liveness_path }}
+          livenessProbe:
+            httpGet:
+              path: {{ .Values.liveness_path }}
+              port: {{ .Values.port }}
+            initialDelaySeconds: 10
+            periodSeconds: 5
+          {{- end }}
+          {{- if .Values.readiness_path }}
+          readinessProbe:
+            httpGet:
+              path: {{ .Values.readiness_path }}
+              port: {{ .Values.port }}
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          {{- end }}
+      securityContext:
+        runAsUser: 1001  # Changed to 1001 as per request
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault

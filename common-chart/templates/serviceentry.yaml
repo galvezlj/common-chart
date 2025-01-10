@@ -1,0 +1,15 @@
+{{- if .Values.allowed_dests }}
+apiVersion: networking.istio.io/v1beta1
+kind: ServiceEntry
+metadata:
+  name: {{ .Values.name }}
+spec:
+  hosts:
+    {{- range .Values.allowed_dests }}
+    - {{ . }}
+    {{- end }}
+  resolution: DNS
+  location: MESH_EXTERNAL
+  exportTo:
+    - "."
+{{- end }}

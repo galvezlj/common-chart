@@ -1,0 +1,25 @@
+# Default values for common-chart
+
+name: "myapp"                        # The name for the app (e.g., dev-sample-web, dev-litmus-web)
+port: 8080                            # Port for the app
+image: "nginx:latest"                 # Container image for the app
+path: "/"                             # Path for Ingress routing
+host: "example.com"                   # Host for Ingress rule
+role_arn: "arn:aws:iam::123456789012:role/myapp"  # Full IAM role ARN (overrides dynamic ARN construction)
+ingrs_cls: "kong-alb-default"         # Ingress class name
+resources:
+  requests:
+    cpu: "100m"
+    memory: "200Mi"
+  limits:
+    cpu: "200m"
+    memory: "400Mi"
+allowed_dests:                        # Allowed destinations for the ServiceEntry resource
+  - "api.example.com"
+  - "services.example.com"
+envs:
+  REGION: "ap-southeast-1"
+  ENV: "dev"
+  LOG_LEVEL: "warning"
+liveness_path: "/healthz"             # Optional path for liveness probe
+readiness_path: "/readiness"          # Optional path for readiness probe
