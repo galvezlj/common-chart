@@ -13,11 +13,9 @@ resources:
     cpu: "200m"
     memory: "400Mi"
 allowed_dests:
-  - "www.example.com"
-  - "www.microsoft.com"
+- "www.example.com"
+- "www.microsoft.com"
 envs:
   REGION: "ap-southeast-1"
   ENV: "dev"
   LOG_LEVEL: "error"
-# liveness_path: "/healthz"
-# readiness_path: "/readiness"
