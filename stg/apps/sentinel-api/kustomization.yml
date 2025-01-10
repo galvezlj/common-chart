@@ -8,6 +8,7 @@ resources:
 
 patches:
 - path: patch-deployment.yml
+- path: patch-service.yml
 
 # patch-ingress
 - target:
