@@ -9,7 +9,6 @@ resources:
 patches:
 - path: patch-deployment.yml
 - path: patch-service.yml
-- path: exclude-volume-claim.yml
 
 # patch-ingress
 - target:

@@ -39,10 +39,10 @@ spec:
             - ALL
           privileged: false
           readOnlyRootFilesystem: false
-      #   volumeMounts:
-      #     - name: common-efs
-      #       mountPath: /common-efs
-      # volumes:
-      #   - name: common-efs
-      #     persistentVolumeClaim:
-      #       claimName: moonshot-efs
+        volumeMounts:
+          - name: common-efs
+            mountPath: /common-efs
+      volumes:
+        - name: common-efs
+          persistentVolumeClaim:
+            claimName: moonshot-efs
