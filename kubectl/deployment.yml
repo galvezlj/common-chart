@@ -26,7 +26,15 @@ spec:
         command: ["/bin/sh", "-c"]
         args:
           - |
-            echo 'alias k=kubectl' >> ~/.bashrc;
+            cat << 'EOF' >> ~/.bashrc
+            alias k=kubectl
+            alias kg='kubectl get'
+            alias kgp='kubectl get pods -o wide'
+            alias kgs='kubectl get services -o wide'
+            alias kd='kubectl describe'
+            alias kl='kubectl logs -f'
+            EOF
+
             sleep infinity;
         env:
           - name: HOME
