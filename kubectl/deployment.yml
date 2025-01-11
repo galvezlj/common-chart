@@ -28,14 +28,23 @@ spec:
           - |
             echo 'alias k=kubectl' >> ~/.bashrc;
             sleep infinity;
+        env:
+          - name: HOME
+            value: "/home/kubectl"
+        volumeMounts:
+          - mountPath: /home/kubectl
+            name: kubectl-home-volume
         securityContext:
           allowPrivilegeEscalation: false
           capabilities:
             drop: ["ALL"]
           runAsNonRoot: true
+          runAsUser: 1000
+          runAsGroup: 1000
+          fsGroup: 1000
           seccompProfile:
               type: RuntimeDefault
-          readOnlyRootFilesystem: false
+          readOnlyRootFilesystem: true
         resources:
           limits:
             cpu: "500m"   # CPU limit set to 500 milliCPU units. This means the container will run at max with half a core's processing capability.
@@ -58,3 +67,6 @@ spec:
               matchLabels:
                 app: kubectl
             topologyKey: kubernetes.io/hostname
+      volumes:
+        - name: kubectl-home-volume
+          emptyDir: {}
