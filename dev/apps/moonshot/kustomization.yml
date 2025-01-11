@@ -10,7 +10,6 @@ labels:
 
 resources:
 - ../../../base/apps/moonshot
-- ingress-from-litmus.yml  # Allow litmus to access moonshot
 
 patches:
 - path: patch-deployment.yml
