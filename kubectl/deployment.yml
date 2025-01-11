@@ -26,7 +26,7 @@ spec:
         command: ["/bin/sh", "-c"]
         args:
           - |
-            alias k=kubectl;
+            echo 'alias k=kubectl' >> ~/.bashrc;
             sleep infinity;
         securityContext:
           allowPrivilegeEscalation: false
@@ -35,7 +35,7 @@ spec:
           runAsNonRoot: true
           seccompProfile:
               type: RuntimeDefault
-          readOnlyRootFilesystem: true
+          readOnlyRootFilesystem: false
         resources:
           limits:
             cpu: "500m"   # CPU limit set to 500 milliCPU units. This means the container will run at max with half a core's processing capability.
