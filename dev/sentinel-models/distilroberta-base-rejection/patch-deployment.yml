@@ -17,7 +17,7 @@ spec:
         #   operator: Exists
         #   effect: NoSchedule
       containers:
-        - name: container1
+        - name: model
           image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/distilroberta-base-rejection:b7df5cb6b5eb2c85028a062b54ff77fdb2346227
           imagePullPolicy: IfNotPresent
           env:
