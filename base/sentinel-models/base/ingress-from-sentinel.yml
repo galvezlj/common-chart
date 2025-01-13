@@ -26,7 +26,7 @@ spec:
   - "to-be-patched"
   trafficPolicy:
     tls:
-      mode: DISABLE  # TODO: Change to ISTIO_MUTUAL once mtls is set up
+      mode: ISTIO_MUTUAL  # TODO: Change to ISTIO_MUTUAL once mtls is set up
 
 ---
 
