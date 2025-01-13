@@ -13,7 +13,7 @@ spec:
         app.kubernetes.io/name: "to_be_patched"
         app.kubernetes.io/version: "to_be_patched"
         app.kubernetes.io/component: model
-        security.istio.io/tlsMode: istio
+        # security.istio.io/tlsMode: istio
     spec:
       nodeSelector:
         type: tenant_gpu
