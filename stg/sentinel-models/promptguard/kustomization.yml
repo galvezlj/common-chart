@@ -4,6 +4,7 @@ namePrefix: promptguard-
 
 resources:
 - ../../../base/sentinel-models/base
+- ingress.yml  # temporarily exposed this to Internet due to internal svc-svc via Istio not working
 
 patches:
 - path: patch-deployment.yml

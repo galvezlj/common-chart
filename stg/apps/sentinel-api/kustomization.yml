@@ -20,7 +20,7 @@ patches:
       path: /spec/rules/0/host
       value: sentinelalb.stg.aiguardian.gov.sg
 
-  # patch-egress
+# patch-egress
 - target:
     group: networking.istio.io
     version: v1beta1
@@ -29,7 +29,7 @@ patches:
   patch: |-
     - op: add
       path: /spec/hosts/-
-      value: sentinel.stg.aiguardian.gov.sg
+      value: sentinelalb.stg.aiguardian.gov.sg
 
 # patch-service-account
 - target:
