@@ -10,7 +10,7 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: drb-rejection
-        app.kubernetes.io/version: b7df5cb6b5eb2c85028a062b54ff77fdb2346227
+        app.kubernetes.io/version: 83dcde1
     spec:
       # disable GPU, use CPU
       nodeSelector:
@@ -22,7 +22,8 @@ spec:
         #   effect: NoSchedule
       containers:
       - name: model
-        image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/distilroberta-base-rejection:b7df5cb6b5eb2c85028a062b54ff77fdb2346227
+        image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/distilroberta-base-rejection:83dcde1
+
         imagePullPolicy: IfNotPresent
         env:
           - name: PREDICTOR_CLASS
