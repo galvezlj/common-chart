@@ -26,11 +26,11 @@ spec:
         imagePullPolicy: IfNotPresent
         resources:
           requests:
-            cpu: "100m"
-            memory: "200Mi"
+            cpu: 200m
+            memory: 512Mi
           limits:
-            cpu: "300m"
-            memory: "500Mi"
+            cpu: 500m
+            memory: 2Gi
             nvidia.com/gpu: 0
         ports:
         - containerPort: 8000

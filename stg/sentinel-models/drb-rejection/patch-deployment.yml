@@ -30,10 +30,10 @@ spec:
             value: "predictors.distilroberta_base_rejection.DistilRobertaBaseRejection"
         resources:
           requests:
-            cpu: 500m
-            memory: 1Gi
+            cpu: 200m
+            memory: 512Mi
           limits:
-            cpu: 1000m
+            cpu: 500m
             memory: 2Gi
             nvidia.com/gpu: 0
         ports:
