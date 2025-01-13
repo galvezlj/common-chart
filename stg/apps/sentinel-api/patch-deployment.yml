@@ -10,11 +10,11 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: sentinel-api
-        app.kubernetes.io/version: 101b095_0113_1752
+        app.kubernetes.io/version: 101b095_0113_1808
     spec:
       containers:
       - name: sentinel-api
-        image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:101b095_0113_1752
+        image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:101b095_0113_1808
         imagePullPolicy: IfNotPresent
         env:
         - name: PRODUCT
