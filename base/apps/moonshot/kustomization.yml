@@ -16,7 +16,7 @@ patches:
   patch: |-
     - op: replace
       path: /spec/rules/0/http/paths/0/path
-      value: /moonshot
+      value: /api/v1
     - op: replace
       path: /spec/rules/0/http/paths/0/backend/service/port/number
       value: 5000

@@ -2,6 +2,8 @@ apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: i
+  annotations:
+    konghq.com/strip-path: "false"
 spec:
   ingressClassName: kong-alb-default
   rules:
