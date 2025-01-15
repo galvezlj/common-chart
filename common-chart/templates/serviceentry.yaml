@@ -8,6 +8,13 @@ spec:
   {{- range .Values.allowed_dests }}
   - {{ . }}
   {{- end }}
+  ports:
+  - name: http-port
+    number: 80
+    protocol: HTTP
+  - name: https
+    number: 443
+    protocol: HTTPS
   resolution: DNS
   location: MESH_EXTERNAL
   exportTo:
