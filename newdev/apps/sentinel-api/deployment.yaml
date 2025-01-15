@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: sentinel-api
-        image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:05f3e867
+        image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:eac5c120
         imagePullPolicy: IfNotPresent
         env:
         - name: APP_NAME
@@ -35,8 +35,6 @@ spec:
           value: some_value
         - name: SOME_SCRT
           value: /dsaid/aig/dev/sample-web/uam
-        - name: VERSION
-          value: 05f3e867
         resources:
           requests:
             cpu: 100m
