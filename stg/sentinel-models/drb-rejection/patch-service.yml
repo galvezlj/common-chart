@@ -4,4 +4,4 @@ metadata:
   name: s
 spec:
   selector:
-    app.kubernetes.io/name: promptguard
+    app.kubernetes.io/name: drb-rejection
