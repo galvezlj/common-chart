@@ -3,24 +3,24 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: sentinel-api
+  name: dev-sentinel-api
 spec:
   revisionHistoryLimit: 1
   selector:
     matchLabels:
-      app: sentinel-api
+      app: dev-sentinel-api
   template:
     metadata:
       labels:
-        app: sentinel-api
+        app: dev-sentinel-api
     spec:
       containers:
-      - name: sentinel-api
-        image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:e0296865
+      - name: dev-sentinel-api
+        image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:0d99d194
         imagePullPolicy: IfNotPresent
         env:
         - name: APP_NAME
-          value: sentinel-api
+          value: dev-sentinel-api
         - name: APP_PORT
           value: "8000"
         - name: BASE_PATH

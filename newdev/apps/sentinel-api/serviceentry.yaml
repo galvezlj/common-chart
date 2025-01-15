@@ -3,7 +3,7 @@
 apiVersion: networking.istio.io/v1beta1
 kind: ServiceEntry
 metadata:
-  name: sentinel-api
+  name: dev-sentinel-api
 spec:
   hosts:
   - sentinel.dev.aiguardian.gov.sg
