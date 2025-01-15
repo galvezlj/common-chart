@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: litmus-web
-        image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:9d48a715
+        image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:0c5dd3ba
         imagePullPolicy: IfNotPresent
         env:
         - name: APP_NAME
