@@ -1,0 +1,13 @@
+---
+# Source: common-chart/templates/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: sentinel-api
+spec:
+  selector:
+    app: sentinel-api
+  ports:
+  - protocol: TCP
+    port: 8080
+    targetPort: 8080

@@ -1,0 +1,21 @@
+---
+# Source: common-chart/templates/ingress.yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: sentinel-api
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+spec:
+  ingressClassName: kong-alb-default
+  rules:
+  - host: sendtinelalb.dev.aiguardian.gov.sg
+    http:
+      paths:
+      - path: /sentinel-api
+        pathType: Prefix
+        backend:
+          service:
+            name: sentinel-api
+            port:
+              number: 8080
