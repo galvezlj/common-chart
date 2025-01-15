@@ -6,7 +6,9 @@ resources:
   - deployment.yaml
   - service.yaml
   - ingress.yaml
+{{- if .Values.allowed_dests }}
   - serviceentry.yaml
+{{- end }}
   - serviceaccount.yaml
 {{- if .Values.efs_volume }}
   - persistentvolume.yaml
