@@ -16,6 +16,11 @@ spec:
       - name: {{ .Values.name }}
         image: {{ .Values.image }}
         imagePullPolicy: IfNotPresent
+        {{- if .Values.volume }}
+        volumeMounts:
+        - mountPath: {{ .Values.volume.path }}
+          name: {{ .Values.name }}
+        {{- end }}
         env:
         - name: APP_NAME
           value: {{ .Values.name }}
