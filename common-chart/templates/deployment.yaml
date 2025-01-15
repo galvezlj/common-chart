@@ -23,6 +23,8 @@ spec:
           value: {{ .Values.port | quote }}
         - name: BASE_PATH
           value: {{ .Values.path | quote }}  # Set BASE_PATH based on the input path
+        - name: ENV
+          value: {{ .Values.env }}
         {{- range $key, $value := .Values.envs }}
         - name: {{ $key }}
           value: {{ $value }}

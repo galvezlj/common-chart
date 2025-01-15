@@ -7,6 +7,7 @@ path: "/"                             # Path for Ingress routing
 host: "example.com"                   # Host for Ingress rule
 role_arn: "arn:aws:iam::123456789012:role/myapp"  # Full IAM role ARN (overrides dynamic ARN construction)
 ingrs_cls: "kong-alb-default"         # Ingress class name
+env: "dev"
 resources:
   requests:
     cpu: "100m"
@@ -19,7 +20,6 @@ allowed_dests:                        # Allowed destinations for the ServiceEntr
   - "services.example.com"
 envs:
   REGION: "ap-southeast-1"
-  ENV: "dev"
   LOG_LEVEL: "warning"
 liveness_path: "/healthz"             # Optional path for liveness probe
 readiness_path: "/readiness"          # Optional path for readiness probe

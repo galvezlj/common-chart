@@ -1,6 +1,6 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
-namespace: {{ .Values.name }}
+namespace: "{{ .Values.env }}-{{ .Values.name }}"
 resources:
   - deployment.yaml
   - service.yaml
