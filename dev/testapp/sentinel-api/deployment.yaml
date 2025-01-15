@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: sentinel-api
-        image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/:7da3db58
+        image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/:da9ab57c
         imagePullPolicy: IfNotPresent
         env:
         - name: APP_NAME
@@ -24,7 +24,7 @@ spec:
         - name: APP_PORT
           value: "8080"
         - name: BASE_PATH
-          value: "/sentinel-api2"  # Set BASE_PATH based on the input path
+          value: "/sentinel-api"  # Set BASE_PATH based on the input path
         - name: ENV
           value: dev
         - name: LOG_LEVEL
