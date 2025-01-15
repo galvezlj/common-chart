@@ -3,10 +3,10 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: litmus-web
+  name: dev-litmus-web
 spec:
   selector:
-    app: litmus-web
+    app: dev-litmus-web
   ports:
   - protocol: TCP
     port: 8080

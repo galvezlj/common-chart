@@ -3,24 +3,24 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: litmus-web
+  name: dev-litmus-web
 spec:
   revisionHistoryLimit: 1
   selector:
     matchLabels:
-      app: litmus-web
+      app: dev-litmus-web
   template:
     metadata:
       labels:
-        app: litmus-web
+        app: dev-litmus-web
     spec:
       containers:
-      - name: litmus-web
-        image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:0d99d194
+      - name: dev-litmus-web
+        image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:b561e0c1
         imagePullPolicy: IfNotPresent
         env:
         - name: APP_NAME
-          value: litmus-web
+          value: dev-litmus-web
         - name: APP_PORT
           value: "8080"
         - name: BASE_PATH
