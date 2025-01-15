@@ -1,0 +1,15 @@
+---
+# Source: common-chart/templates/serviceentry.yaml
+apiVersion: networking.istio.io/v1beta1
+kind: ServiceEntry
+metadata:
+  name: sentinel-api2
+spec:
+  hosts:
+    - www.example.com
+    - www.microsoft.com
+    - litmus.dev.aiguardian.gov.sg
+  resolution: DNS
+  location: MESH_EXTERNAL
+  exportTo:
+    - "."
