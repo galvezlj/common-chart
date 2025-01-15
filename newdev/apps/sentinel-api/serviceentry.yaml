@@ -7,6 +7,7 @@ metadata:
 spec:
   hosts:
   - sentinel.dev.aiguardian.gov.sg
+  - sentinelalb.dev.aiguardian.gov.sg
   ports:
   - name: http-port
     number: 80
