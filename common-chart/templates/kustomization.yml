@@ -8,5 +8,7 @@ resources:
   - ingress.yaml
   - serviceentry.yaml
   - serviceaccount.yaml
+{{- if .Values.efs_volume }}
   - persistentvolume.yaml
   - persistentvolumeclaim.yaml
+{{- end }}
