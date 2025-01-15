@@ -1,4 +1,4 @@
-{{- if .Values.volume }}
+{{- if .Values.efs_volume }}
 apiVersion: v1
 kind: PersistentVolume
 metadata:
@@ -13,5 +13,5 @@ spec:
   persistentVolumeReclaimPolicy: Retain
   csi:
     driver: efs.csi.aws.com
-    volumeHandle: {{ .Values.volume.handle }}
+    volumeHandle: {{ .Values.efs_volume.handle }}
 {{- end }}
