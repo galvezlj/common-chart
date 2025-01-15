@@ -12,7 +12,7 @@ spec:
   - host: sendtinelalb.dev.aiguardian.gov.sg
     http:
       paths:
-      - path: /sentinel-api
+      - path: /
         pathType: Prefix
         backend:
           service:

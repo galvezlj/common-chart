@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: sentinel-api
-        image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:eac5c120
+        image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:3ba2390d
         imagePullPolicy: IfNotPresent
         env:
         - name: APP_NAME
@@ -24,17 +24,13 @@ spec:
         - name: APP_PORT
           value: "8080"
         - name: BASE_PATH
-          value: "/sentinel-api"  # Set BASE_PATH based on the input path
+          value: "/"  # Set BASE_PATH based on the input path
         - name: ENV
           value: dev
         - name: LOG_LEVEL
           value: error
         - name: REGION
           value: ap-southeast-1
-        - name: SOME_ENV
-          value: some_value
-        - name: SOME_SCRT
-          value: /dsaid/aig/dev/sample-web/uam
         resources:
           requests:
             cpu: 100m
@@ -51,18 +47,6 @@ spec:
             - ALL
           privileged: false
           readOnlyRootFilesystem: false
-        livenessProbe:
-          httpGet:
-            path: /healthz
-            port: 8080
-          initialDelaySeconds: 10
-          periodSeconds: 5
-        readinessProbe:
-          httpGet:
-            path: /readiness
-            port: 8080
-          initialDelaySeconds: 5
-          periodSeconds: 5
       securityContext:
         runAsUser: 1001  # Changed to 1001 as per request
         runAsNonRoot: true

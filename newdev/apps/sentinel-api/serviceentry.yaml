@@ -6,9 +6,14 @@ metadata:
   name: sentinel-api
 spec:
   hosts:
-  - www.example.com
-  - www.microsoft.com
   - sentinel.dev.aiguardian.gov.sg
+  ports:
+  - name: http-port
+    number: 80
+    protocol: HTTP
+  - name: https
+    number: 443
+    protocol: HTTPS
   resolution: DNS
   location: MESH_EXTERNAL
   exportTo:
