@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: sentinel-api
-        image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/:8453bedc
+        image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/:a8c24ac4
         imagePullPolicy: IfNotPresent
         env:
         - name: APP_NAME
