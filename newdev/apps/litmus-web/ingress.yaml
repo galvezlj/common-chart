@@ -9,13 +9,13 @@ metadata:
 spec:
   ingressClassName: kong-alb-default
   rules:
-  - host: sendtinelalb.dev.aiguardian.gov.sg
+  - host: litmusalb.dev.aiguardian.gov.sg
     http:
       paths:
-      - path: /litmus-web
+      - path: /
         pathType: Prefix
         backend:
           service:
             name: dev-litmus-web
             port:
-              number: 8080
+              number: 3000

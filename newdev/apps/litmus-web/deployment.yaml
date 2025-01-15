@@ -16,25 +16,39 @@ spec:
     spec:
       containers:
       - name: dev-litmus-web
-        image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:b561e0c1
+        image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:39117103
         imagePullPolicy: IfNotPresent
         env:
         - name: APP_NAME
           value: dev-litmus-web
         - name: APP_PORT
-          value: "8080"
+          value: "3000"
         - name: BASE_PATH
-          value: "/litmus-web"  # Set BASE_PATH based on the input path
+          value: "/"  # Set BASE_PATH based on the input path
         - name: ENV
           value: dev
-        - name: LOG_LEVEL
-          value: error
-        - name: REGION
+        - name: AWS_REGION
           value: ap-southeast-1
-        - name: SOME_ENV
-          value: some_value
-        - name: SOME_SCRT
-          value: /dsaid/aig/dev/sample-web/uam
+        - name: LITMUS_DB_SECRET
+          value: /dsaid/aig/dev/litmus-web/db/litmus
+        - name: LITMUS_ENDPOINT_PARAMETER_PREFIX
+          value: /dsaid/aig/dev/litmus-web/endpoint/
+        - name: LOG_LEVEL
+          value: DEBUG
+        - name: MOONSHOT_CONNECTORS_ENDPOINTS_DIR
+          value: /common-efs/moonshot/data/connectors-endpoints
+        - name: MOONSHOT_RESULTS_DIR
+          value: /common-efs/moonshot/data/generated-outputs/results
+        - name: MOONSHOT_RUN_TIMEOUT
+          value: 600
+        - name: MOONSHOT_URL
+          value: http://dev-moonshot-s.dev-moonshot.svc.cluster.local:5000
+        - name: NODE_ENV
+          value: production
+        - name: TEST_API_KEY
+          value: D55C03BBF1364DC6B0F347D67DCD84CF
+        - name: UAM_DB_SECRET
+          value: /dsaid/aig/dev/litmus-web/db/uam
         resources:
           requests:
             cpu: 100m
@@ -43,7 +57,7 @@ spec:
             cpu: 200m
             memory: 400Mi
         ports:
-        - containerPort: 8080
+        - containerPort: 3000
         securityContext:
           allowPrivilegeEscalation: false
           capabilities:
@@ -51,18 +65,6 @@ spec:
             - ALL
           privileged: false
           readOnlyRootFilesystem: false
-        livenessProbe:
-          httpGet:
-            path: /healthz
-            port: 8080
-          initialDelaySeconds: 10
-          periodSeconds: 5
-        readinessProbe:
-          httpGet:
-            path: /readiness
-            port: 8080
-          initialDelaySeconds: 5
-          periodSeconds: 5
       securityContext:
         runAsUser: 1001  # Changed to 1001 as per request
         runAsNonRoot: true
