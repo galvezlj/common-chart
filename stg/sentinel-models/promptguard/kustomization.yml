@@ -19,7 +19,7 @@ patches:
   patch: |-
     - op: replace
       path: /spec/hosts/0
-      value: promptguard-s.stg-promptguard.svc.cluster.local
+      value: promptguard-s.stg-promptguard-q-test.svc.cluster.local
     - op: replace
       path: /spec/exportTo/0
       value: stg-moonshot
@@ -31,7 +31,7 @@ patches:
   patch: |-
     - op: replace
       path: /spec/host
-      value: promptguard-s.stg-promptguard.svc.cluster.local
+      value: promptguard-s.stg-promptguard-q-test.svc.cluster.local
     - op: replace
       path: /spec/exportTo/0
       value: stg-moonshot
@@ -55,7 +55,7 @@ patches:
   patch: |-
     - op: replace
       path: /spec/hosts/0
-      value: promptguard-s.stg-promptguard.svc.cluster.local
+      value: promptguard-s.stg-promptguard-q-test.svc.cluster.local
     - op: replace
       path: /spec/exportTo/0
       value: stg-sentinel-api
@@ -67,7 +67,7 @@ patches:
   patch: |-
     - op: replace
       path: /spec/host
-      value: promptguard-s.stg-promptguard.svc.cluster.local
+      value: promptguard-s.stg-promptguard-q-test.svc.cluster.local
     - op: replace
       path: /spec/exportTo/0
       value: stg-sentinel-api
