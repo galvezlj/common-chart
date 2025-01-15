@@ -7,7 +7,8 @@ metadata:
 spec:
   hosts:
   - www.example.com
-  -  litmus.dev.aiguardian.gov.sg
+  - www.microsoft.com
+  - sentinel.dev.aiguardian.gov.sg
   resolution: DNS
   location: MESH_EXTERNAL
   exportTo:
