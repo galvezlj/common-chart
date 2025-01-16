@@ -17,6 +17,12 @@ spec:
   resolution: DNS
   location: {{ $entry.location | default MESH_INTERNAL }}
   exportTo:
+  {{- if $entry.allow }}
+  {{- range $entry.allow }}
+  - {{ . }}
+  {{- end }}
+  {{- else }}
   - "."
+  {{- end }}
 {{- end }}
 {{- end }}
