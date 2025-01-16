@@ -17,3 +17,19 @@ spec:
   location: MESH_EXTERNAL
   exportTo:
   - "."
+apiVersion: networking.istio.io/v1beta1
+kind: ServiceEntry
+metadata:
+  name: dev-litmus-web-moonshot
+spec:
+  hosts:
+  - "dev-moonshot.dev-moonshot.svc.cluster.local"
+  - "dev-moonshot-s.dev-moonshot.svc.cluster.local"
+  ports:
+  - name: postgresql
+    number: 5000
+    protocol: http
+  resolution: DNS
+  location: MESH_INTERNAL
+  exportTo:
+  - "."
