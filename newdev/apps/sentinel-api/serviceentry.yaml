@@ -1,0 +1,18 @@
+---
+# Source: common-chart/templates/serviceentry.yaml
+apiVersion: networking.istio.io/v1beta1
+kind: ServiceEntry
+metadata:
+  name: dev-sentinel-api-external
+spec:
+  hosts:
+  - sentinel.dev.aiguardian.gov.sg
+  - sentinelalb.dev.aiguardian.gov.sg
+  ports:
+  - name: https
+    number: 443
+    protocol: TCP
+  resolution: DNS
+  location: MESH_EXTERNAL
+  exportTo:
+  - "."

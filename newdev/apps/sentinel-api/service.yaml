@@ -1,0 +1,13 @@
+---
+# Source: common-chart/templates/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: dev-sentinel-api
+spec:
+  selector:
+    app: dev-sentinel-api
+  ports:
+  - protocol: TCP
+    port: 8000
+    targetPort: 8000
