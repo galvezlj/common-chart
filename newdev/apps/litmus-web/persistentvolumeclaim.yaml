@@ -6,7 +6,7 @@ metadata:
   name: dev-litmus-web
 spec:
   accessModes:
-    - ReadWriteOnce
+    - ReadWriteMany
   storageClassName: efs-sc
   volumeName: dev-litmus-web
   resources:
