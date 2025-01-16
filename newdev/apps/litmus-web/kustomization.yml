@@ -11,3 +11,4 @@ resources:
   - serviceaccount.yaml
   - persistentvolume.yaml
   - persistentvolumeclaim.yaml
+  - serviceentry.yaml
