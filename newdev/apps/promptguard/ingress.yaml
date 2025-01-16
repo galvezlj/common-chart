@@ -38,3 +38,19 @@ spec:
       protocol: TCP
   podSelector: {}
 
+---
+
+apiVersion: networking.istio.io/v1beta1
+kind: DestinationRule
+metadata:
+  labels:
+    app.kubernetes.io/name: dev-promptguard
+  name: dev-promptguard-sentinel-api
+  namespace: dev-promptguard
+spec:
+  exportTo:
+  - dev-sentinel-api
+  host: dev-promptguard.dev-promptguard.svc.cluster.local
+  trafficPolicy:
+    tls:
+      mode: DISABLE
