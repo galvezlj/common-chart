@@ -11,7 +11,8 @@ spec:
   {{- end }}
   ports:
   {{- range $entry.ports }}
-  - number: {{ .number | default 443 }}
+  - name: {{ .name | default https }}
+    number: {{ .number | default 443 }}
     protocol: {{ .protocol | default HTTPS }}
   {{- end }}
   resolution: DNS
