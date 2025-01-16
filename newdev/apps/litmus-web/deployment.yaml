@@ -18,6 +18,9 @@ spec:
       - name: dev-litmus-web
         image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:39117103
         imagePullPolicy: IfNotPresent
+        volumeMounts:
+        - mountPath: /common-efs
+          name: dev-litmus-web
         env:
         - name: APP_NAME
           value: dev-litmus-web
