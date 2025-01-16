@@ -1,0 +1,17 @@
+---
+# Source: common-chart/templates/serviceentry.yaml
+apiVersion: networking.istio.io/v1beta1
+kind: ServiceEntry
+metadata:
+  name: stg-moonshot-moonshot
+spec:
+  hosts:
+  - "stg-moonshot.stg-moonshot.svc.cluster.local"
+  ports:
+  - name: http
+    number: 5000
+    protocol: http
+  resolution: DNS
+  location: MESH_INTERNAL
+  exportTo:
+  - stg-litmus-web
