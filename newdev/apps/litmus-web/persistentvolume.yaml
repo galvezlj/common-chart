@@ -9,7 +9,7 @@ spec:
     storage: 2Gi
   volumeMode: Filesystem
   accessModes:
-    - ReadWriteMany
+    - ReadWriteOnce
   storageClassName: efs-sc
   persistentVolumeReclaimPolicy: Retain
   csi:
