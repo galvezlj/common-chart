@@ -9,3 +9,4 @@ resources:
   - service.yaml
   - ingress.yaml
   - serviceaccount.yaml
+  - serviceentry.yaml
