@@ -1,22 +1,22 @@
-{{- if .Values.allowed_dests }}
+{{- if .Values.egress }}
+{{- range $index, $entry := .Values.egress }}
 apiVersion: networking.istio.io/v1beta1
 kind: ServiceEntry
 metadata:
-  name: {{ .Values.name }}
+  name: {{ $.Values.name }}-{{ $entry.name }}
 spec:
   hosts:
-  {{- range .Values.allowed_dests }}
+  {{- range $entry.hosts }}
   - {{ . }}
   {{- end }}
   ports:
-  - name: http-port
-    number: 80
-    protocol: HTTP
-  - name: https
-    number: 443
-    protocol: HTTPS
+  {{- range $entry.ports }}
+  - number: {{ .number | default 443 }}
+    protocol: {{ .protocol | default HTTPS }}
+  {{- end }}
   resolution: DNS
-  location: MESH_EXTERNAL
+  location: {{ $entry.location | default MESH_INTERNAL }}
   exportTo:
   - "."
+{{- end }}
 {{- end }}
