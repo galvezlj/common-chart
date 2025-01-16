@@ -1,0 +1,58 @@
+---
+# Source: common-chart/templates/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: stg-sentinel-api
+spec:
+  revisionHistoryLimit: 1
+  selector:
+    matchLabels:
+      app: stg-sentinel-api
+  template:
+    metadata:
+      labels:
+        app: stg-sentinel-api
+    spec:
+      containers:
+      - name: stg-sentinel-api
+        image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:7ab821f8
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: APP_NAME
+          value: stg-sentinel-api
+        - name: APP_PORT
+          value: "8000"
+        - name: BASE_PATH
+          value: "/"  # Set BASE_PATH based on the input path
+        - name: ENV
+          value: stg
+        - name: AIP_SENTINEL_ENDPOINT
+          value: "https://gso6ohg3ek.execute-api.ap-southeast-1.amazonaws.com/prod/invoke"
+        - name: LOG_LEVEL
+          value: "DEBUG"
+        - name: REGION
+          value: "ap-southeast-1"
+        - name: SENTINEL_ENDPOINT
+          value: "http://stg-promptguard.stg-promptguard.svc.cluster.local:8000"
+        resources:
+          requests:
+            cpu: 100m
+            memory: 200Mi
+          limits:
+            cpu: 200m
+            memory: 400Mi
+        ports:
+        - containerPort: 8000
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          privileged: false
+          readOnlyRootFilesystem: false
+      securityContext:
+        runAsUser: 1001  # Changed to 1001 as per request
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
