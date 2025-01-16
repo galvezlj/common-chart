@@ -32,3 +32,20 @@ spec:
   location: MESH_EXTERNAL
   exportTo:
   - "."
+---
+# Source: common-chart/templates/serviceentry.yaml
+apiVersion: networking.istio.io/v1beta1
+kind: ServiceEntry
+metadata:
+  name: dev-sentinel-api-aip
+spec:
+  hosts:
+  - "hty0gc1ok3.execute-api.us-east-1.amazonaws.com"
+  ports:
+  - name: https
+    number: 443
+    protocol: https
+  resolution: DNS
+  location: MESH_EXTERNAL
+  exportTo:
+  - "."
