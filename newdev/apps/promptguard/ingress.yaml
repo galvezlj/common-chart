@@ -19,3 +19,22 @@ spec:
             name: dev-promptguard
             port:
               number: 8000
+
+---
+
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: dev-promptguard-sentinel-api
+  namespace: dev-promptguard
+spec:
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: dev-sentinel-api
+    ports:
+    - port: 8000
+      protocol: TCP
+  podSelector: {}
+
