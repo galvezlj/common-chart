@@ -11,12 +11,12 @@ spec:
   {{- end }}
   ports:
   {{- range $entry.ports }}
-  - name: {{ .name | default https }}
-    number: {{ .number | default 443 }}
-    protocol: {{ .protocol | default HTTPS }}
+  - name: {{ .name | default "https" }}
+    number: {{ .number | default "443" }}
+    protocol: {{ .protocol | default "HTTPS" }}
   {{- end }}
-  resolution: {{ .resolution | default DNS }}
-  location: {{ $entry.location | default MESH_INTERNAL }}
+  resolution: {{ .resolution | default "DNS" }}
+  location: {{ $entry.location | default "MESH_INTERNAL" }}
   exportTo:
   {{- if $entry.allow }}
   {{- range $entry.allow }}
