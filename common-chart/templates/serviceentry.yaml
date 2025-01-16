@@ -15,7 +15,7 @@ spec:
     number: {{ .number | default 443 }}
     protocol: {{ .protocol | default HTTPS }}
   {{- end }}
-  resolution: DNS
+  resolution: {{ .resolution | default DNS }}
   location: {{ $entry.location | default MESH_INTERNAL }}
   exportTo:
   {{- if $entry.allow }}
