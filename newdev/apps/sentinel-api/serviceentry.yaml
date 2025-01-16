@@ -6,8 +6,8 @@ metadata:
   name: dev-sentinel-api-external
 spec:
   hosts:
-  - sentinel.dev.aiguardian.gov.sg
-  - sentinelalb.dev.aiguardian.gov.sg
+  - "sentinel.dev.aiguardian.gov.sg"
+  - "sentinelalb.dev.aiguardian.gov.sg"
   ports:
   - name: https
     number: 443
