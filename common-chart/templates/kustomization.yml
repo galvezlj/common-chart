@@ -17,3 +17,6 @@ resources:
 {{- if .Values.discovery }}
   - serviceentry.yaml
 {{- end }}
+{{- if .Values.callers }}
+  - istio.yaml
+{{- end }}

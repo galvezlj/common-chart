@@ -1,0 +1,36 @@
+{{- if .Values.callers }}
+{{- range $index, $caller := .Values.callers }}
+
+---
+
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name:" {{ .Values.name }}-from-{{ $caller }}"
+spec:
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: {{ $caller }}
+    ports:
+    - port: {{ .Values.port }}
+      protocol: TCP
+  podSelector: {}
+
+---
+
+apiVersion: networking.istio.io/v1beta1
+kind: DestinationRule
+metadata:
+  name: "{{ .Values.name }}-from-{{ $caller }}"
+spec:
+  exportTo:
+  - {{ $caller }}
+  host: "{{ .Values.name }}.{{ .Values.name }}.svc.cluster.local"
+  trafficPolicy:
+    tls:
+      mode: DISABLE
+
+{{- end }}
+{{- end }}

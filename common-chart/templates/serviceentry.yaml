@@ -14,7 +14,7 @@ spec:
   ports:
   {{- range $entry.ports }}
   - name: {{ .name | default "https" }}
-    number: {{ .number | default "443" }}
+    number: {{ .number | default {{ .Values.port }} }}
     protocol: {{ .protocol | default "HTTPS" }}
   {{- end }}
   resolution: {{ .resolution | default "DNS" }}
