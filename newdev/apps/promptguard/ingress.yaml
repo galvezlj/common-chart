@@ -1,21 +1,21 @@
----
-# Source: common-chart/templates/ingress.yaml
-apiVersion: networking.k8s.io/v1
-kind: Ingress
-metadata:
-  name: dev-promptguard
-  annotations:
-    nginx.ingress.kubernetes.io/rewrite-target: /
-spec:
-  ingressClassName: kong-alb-default
-  rules:
-  - host: sentinelalb.dev.aiguardian.gov.sg
-    http:
-      paths:
-      - path: /predict
-        pathType: Prefix
-        backend:
-          service:
-            name: dev-promptguard
-            port:
-              number: 8000
+# ---
+# # Source: common-chart/templates/ingress.yaml
+# apiVersion: networking.k8s.io/v1
+# kind: Ingress
+# metadata:
+#   name: dev-promptguard
+#   annotations:
+#     nginx.ingress.kubernetes.io/rewrite-target: /
+# spec:
+#   ingressClassName: kong-alb-default
+#   rules:
+#   - host: sentinelalb.dev.aiguardian.gov.sg
+#     http:
+#       paths:
+#       - path: /predict
+#         pathType: Prefix
+#         backend:
+#           service:
+#             name: dev-promptguard
+#             port:
+#               number: 8000
