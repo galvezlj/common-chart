@@ -6,7 +6,7 @@ metadata:
   name: dev-promptguard-promptguard
 spec:
   hosts:
-  - "dev-promptguard.svc.cluster.local"
+  - "dev-promptguard.dev-promptguard.svc.cluster.local"
   ports:
   - name: http
     number: 8000
