@@ -16,7 +16,7 @@ spec:
       - name: {{ .Values.name }}
         image: {{ .Values.image }}
         imagePullPolicy: IfNotPresent
-        {{- if .Values.volume }}
+        {{- if .Values.efs_volume }}
         volumeMounts:
         - mountPath: {{ .Values.efs_volume.path }}
           name: {{ .Values.name }}
