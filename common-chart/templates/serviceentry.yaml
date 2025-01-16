@@ -1,5 +1,7 @@
 {{- if .Values.discovery }}
 {{- range $index, $entry := .Values.discovery }}
+---
+
 apiVersion: networking.istio.io/v1beta1
 kind: ServiceEntry
 metadata:
