@@ -1,0 +1,21 @@
+---
+# Source: common-chart/templates/ingress.yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: stg-litmus-web
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+spec:
+  ingressClassName: kong-alb-default
+  rules:
+  - host: litmusalb.stg.aiguardian.gov.sg
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: stg-litmus-web
+            port:
+              number: 3000
