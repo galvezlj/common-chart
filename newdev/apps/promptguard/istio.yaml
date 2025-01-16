@@ -15,15 +15,15 @@
 #       protocol: TCP
 #   podSelector: {}
 ---
-# Source: common-chart/templates/istio.yaml
-apiVersion: networking.istio.io/v1beta1
-kind: DestinationRule
-metadata:
-  name: "dev-promptguard-from-dev-sentinel-api"
-spec:
-  exportTo:
-  - dev-sentinel-api
-  host: "dev-promptguard.dev-promptguard.svc.cluster.local"
-  trafficPolicy:
-    tls:
-      mode: DISABLE
+# # Source: common-chart/templates/istio.yaml
+# apiVersion: networking.istio.io/v1beta1
+# kind: DestinationRule
+# metadata:
+#   name: "dev-promptguard-from-dev-sentinel-api"
+# spec:
+#   exportTo:
+#   - dev-sentinel-api
+#   host: "dev-promptguard.dev-promptguard.svc.cluster.local"
+#   trafficPolicy:
+#     tls:
+#       mode: DISABLE
