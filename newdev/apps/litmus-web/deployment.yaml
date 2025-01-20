@@ -45,7 +45,7 @@ spec:
         - name: MOONSHOT_RUN_TIMEOUT
           value: "600"
         - name: MOONSHOT_URL
-          value: "http://dev-moonshot-s.dev-moonshot.svc.cluster.local:5000"
+          value: "http://dev-moonshot.dev-moonshot.svc.cluster.local:5000"
         - name: NODE_ENV
           value: "production"
         - name: TEST_API_KEY
