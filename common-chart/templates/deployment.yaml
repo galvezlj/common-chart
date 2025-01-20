@@ -71,6 +71,7 @@ spec:
         runAsNonRoot: true
         seccompProfile:
           type: RuntimeDefault
+      serviceAccountName: {{ .Values.name }}
       {{- if .Values.efs_volume }}
       volumes:
         - name: {{ .Values.name }}
