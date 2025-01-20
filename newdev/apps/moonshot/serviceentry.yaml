@@ -15,19 +15,3 @@ spec:
   location: MESH_INTERNAL
   exportTo:
   - dev-litmus-web
----
-apiVersion: networking.istio.io/v1beta1
-kind: ServiceEntry
-metadata:
-  name: dev-moonshot-internet
-spec:
-  hosts:
-  - "*.sg"
-  ports:
-  - name: https
-    number: 443
-    protocol: https
-  resolution: NONE
-  location: MESH_EXTERNAL
-  exportTo:
-    - "."
