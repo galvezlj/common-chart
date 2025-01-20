@@ -73,6 +73,7 @@ spec:
         runAsNonRoot: true
         seccompProfile:
           type: RuntimeDefault
+      serviceAccountName: dev-litmus-web
       volumes:
         - name: dev-litmus-web
           persistentVolumeClaim:
