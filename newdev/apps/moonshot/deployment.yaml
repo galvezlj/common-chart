@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: dev-moonshot
-        image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiverify/moonshot:8d5e3327
+        image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiverify/moonshot:8d5e3327_2
         imagePullPolicy: IfNotPresent
         volumeMounts:
         - mountPath: /common-efs
