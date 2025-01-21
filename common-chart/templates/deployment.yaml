@@ -12,7 +12,7 @@ spec:
       labels:
         app: {{ .Values.name }}
     spec:
-      {{- if .Values.resources.requests.gpu || .Values.resources.limits.gpu }}
+      {{- if or .Values.resources.requests.gpu .Values.resources.limits.gpu }}
       nodeSelector:
         type: tenant_gpu
       tolerations:
