@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: stg-litmus-web
-        image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:7ab821f8
+        image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:b8b52f5b
         imagePullPolicy: IfNotPresent
         volumeMounts:
         - mountPath: /common-efs
@@ -45,7 +45,7 @@ spec:
         - name: MOONSHOT_RUN_TIMEOUT
           value: "600"
         - name: MOONSHOT_URL
-          value: "http://stg-moonshot-s.stg-moonshot.svc.cluster.local:5000"
+          value: "http://stg-moonshot.stg-moonshot.svc.cluster.local:5000"
         - name: NODE_ENV
           value: "production"
         - name: TEST_API_KEY
@@ -73,6 +73,7 @@ spec:
         runAsNonRoot: true
         seccompProfile:
           type: RuntimeDefault
+      serviceAccountName: stg-litmus-web
       volumes:
         - name: stg-litmus-web
           persistentVolumeClaim:
