@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: stg-sentinel-api
-        image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:7ab821f8
+        image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:b8b52f5b
         imagePullPolicy: IfNotPresent
         env:
         - name: APP_NAME
@@ -56,3 +56,4 @@ spec:
         runAsNonRoot: true
         seccompProfile:
           type: RuntimeDefault
+      serviceAccountName: stg-sentinel-api
