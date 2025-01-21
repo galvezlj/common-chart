@@ -37,7 +37,6 @@ spec:
           requests:
             cpu: 500m
             memory: 1Gi
-            nvidia.com/gpu: 
           limits:
             cpu: 1000m
             memory: 2Gi
