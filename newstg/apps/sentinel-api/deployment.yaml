@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: stg-sentinel-api
-        image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:b8b52f5b
+        image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:6b30c3b1
         imagePullPolicy: IfNotPresent
         env:
         - name: APP_NAME
@@ -39,11 +39,9 @@ spec:
           requests:
             cpu: 100m
             memory: 200Mi
-            nvidia.com/gpu: 
           limits:
             cpu: 200m
             memory: 400Mi
-            nvidia.com/gpu: 
         ports:
         - containerPort: 8000
         securityContext:
