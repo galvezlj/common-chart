@@ -12,7 +12,7 @@ spec:
       labels:
         app: {{ .Values.name }}
     spec:
-      {{- if or .Values.resources.requests.gpu .Values.resources.limits.gpu }}
+      {{- if .Values.resources.limits.gpu }}
       nodeSelector:
         type: tenant_gpu
       tolerations:
@@ -46,11 +46,12 @@ spec:
           requests:
             cpu: {{ .Values.resources.requests.cpu }}
             memory: {{ .Values.resources.requests.memory }}
-            nvidia.com/gpu: {{ .Values.resources.requests.gpu }}
           limits:
             cpu: {{ .Values.resources.limits.cpu }}
             memory: {{ .Values.resources.limits.memory }}
+            {{- if .Values.resources.limits.gpu }}
             nvidia.com/gpu: {{ .Values.resources.limits.gpu }}
+            {{- end }}
         ports:
         - containerPort: {{ .Values.port }}
         securityContext:
