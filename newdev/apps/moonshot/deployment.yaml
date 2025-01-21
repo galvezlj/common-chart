@@ -46,6 +46,8 @@ spec:
           value: "/common-efs/moonshot/data/generated-outputs/results"
         - name: SENTINEL_BASE_URL
           value: "http://dev-drb-rejection.dev-drb-rejection.svc.cluster.local:8000"
+        - name: SENTINEL_API_KEY
+          value: dummy
         resources:
           requests:
             cpu: 500m
