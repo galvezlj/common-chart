@@ -12,6 +12,14 @@ spec:
       labels:
         app: {{ .Values.name }}
     spec:
+      {{- if .Values.resources.gpu }}
+      nodeSelector:
+        type: tenant_gpu
+      tolerations:
+        - key: nvidia.com/gpu
+          operator: Exists
+          effect: NoSchedule
+      {{- end }}
       containers:
       - name: {{ .Values.name }}
         image: {{ .Values.image }}
@@ -41,6 +49,9 @@ spec:
           limits:
             cpu: {{ .Values.resources.limits.cpu }}
             memory: {{ .Values.resources.limits.memory }}
+            {{- if .Values.resources.gpu }}
+            nvidia.com/gpu: 1
+            {{- end }}
         ports:
         - containerPort: {{ .Values.port }}
         securityContext:
