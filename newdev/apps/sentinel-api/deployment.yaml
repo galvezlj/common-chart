@@ -1,0 +1,61 @@
+---
+# Source: common-chart/templates/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dev-sentinel-api
+spec:
+  revisionHistoryLimit: 1
+  selector:
+    matchLabels:
+      app: dev-sentinel-api
+  template:
+    metadata:
+      labels:
+        app: dev-sentinel-api
+    spec:
+      containers:
+      - name: dev-sentinel-api
+        image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:b8b52f5b
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: APP_NAME
+          value: dev-sentinel-api
+        - name: APP_PORT
+          value: "8000"
+        - name: BASE_PATH
+          value: "/"  # Set BASE_PATH based on the input path
+        - name: ENV
+          value: dev
+        - name: AIP_SENTINEL_ENDPOINT
+          value: "https://gso6ohg3ek.execute-api.ap-southeast-1.amazonaws.com/prod/invoke"
+        - name: LOG_LEVEL
+          value: "DEBUG"
+        - name: REGION
+          value: "ap-southeast-1"
+        - name: SENTINEL_ENDPOINT
+          value: "http://dev-promptguard.dev-promptguard.svc.cluster.local:8000"
+        resources:
+          requests:
+            cpu: 100m
+            memory: 200Mi
+            nvidia.com/gpu: 
+          limits:
+            cpu: 200m
+            memory: 400Mi
+            nvidia.com/gpu: 
+        ports:
+        - containerPort: 8000
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          privileged: false
+          readOnlyRootFilesystem: false
+      securityContext:
+        runAsUser: 1001  # Changed to 1001 as per request
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: dev-sentinel-api
