@@ -31,11 +31,9 @@ spec:
           requests:
             cpu: 500m
             memory: 1Gi
-            nvidia.com/gpu: 
           limits:
             cpu: 1000m
             memory: 2Gi
-            nvidia.com/gpu: 
         ports:
         - containerPort: 8000
         securityContext:
