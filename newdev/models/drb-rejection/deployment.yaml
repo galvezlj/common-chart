@@ -27,6 +27,8 @@ spec:
           value: "/predict"  # Set BASE_PATH based on the input path
         - name: ENV
           value: dev
+        - name: MAX_WORKERS
+          value: 1
         resources:
           requests:
             cpu: 200m
