@@ -24,7 +24,7 @@ spec:
         - name: APP_PORT
           value: "8000"
         - name: BASE_PATH
-          value: "/predict"  # Set BASE_PATH based on the input path
+          value: ""
         - name: ENV
           value: dev
         - name: MAX_WORKERS
