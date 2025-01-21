@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: stg-moonshot
-        image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiverify/moonshot:101b095_a
+        image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiverify/moonshot:latest
         imagePullPolicy: IfNotPresent
         volumeMounts:
         - mountPath: /common-efs
@@ -34,8 +34,12 @@ spec:
           value: "/common-efs/moonshot/data/connectors-endpoints"
         - name: HTML_RESULTS
           value: "/common-efs/moonshot/data/generated-outputs/results/html"
+        - name: LITMUS_ENDPOINT_PARAMETER_PREFIX
+          value: "/dsaid/aig/stg/litmus-web/endpoint/"
         - name: LOG_LEVEL
           value: "DEBUG"
+        - name: OPENAI_API_KEY
+          value: "dummy"
         - name: REGION
           value: "ap-southeast-1"
         - name: RESULTS
@@ -61,6 +65,7 @@ spec:
         runAsNonRoot: true
         seccompProfile:
           type: RuntimeDefault
+      serviceAccountName: stg-moonshot
       volumes:
         - name: stg-moonshot
           persistentVolumeClaim:

@@ -15,3 +15,20 @@ spec:
   location: MESH_INTERNAL
   exportTo:
   - stg-litmus-web
+---
+# Source: common-chart/templates/serviceentry.yaml
+apiVersion: networking.istio.io/v1beta1
+kind: ServiceEntry
+metadata:
+  name: stg-moonshot-endpoints
+spec:
+  hosts:
+  - "*.sg"
+  ports:
+  - name: https
+    number: 443
+    protocol: https
+  resolution: NONE
+  location: MESH_EXTERNAL
+  exportTo:
+  - "."
