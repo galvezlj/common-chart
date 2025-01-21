@@ -28,7 +28,7 @@ spec:
         - name: ENV
           value: dev
         - name: MAX_WORKERS
-          value: 1
+          value: "1"
         resources:
           requests:
             cpu: 200m
