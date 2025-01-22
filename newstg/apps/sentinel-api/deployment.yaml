@@ -31,7 +31,7 @@ spec:
           value: |
             {"HATE": {"id": "abhs558kocmt", "version": "1"}, "INSULTS": {"id": "p2ma0i2qv3cn", "version": "1"}, "SEXUAL": {"id": "dae89b8h1p01", "version": "1"}, "VIOLENCE": {"id": "j2d2gwov48o1", "version": "1"}, "MISCONDUCT": {"id": "049nj3wqa79t", "version": "1"}}
         - name: BASE_PATH
-          value: "/"  # Set BASE_PATH based on the input path
+          value: ""  # Set BASE_PATH based on the input path
         - name: ENV
           value: stg
         - name: AIP_SENTINEL_ENDPOINT
