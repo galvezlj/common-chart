@@ -16,13 +16,20 @@ spec:
     spec:
       containers:
       - name: stg-sentinel-api
-        image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:6b30c3b1
-        imagePullPolicy: IfNotPresent
+        image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:latest
+        imagePullPolicy: Always
         env:
         - name: APP_NAME
           value: stg-sentinel-api
         - name: APP_PORT
           value: "8000"
+        - name: AWS_REGION
+          value: "ap-southeast-1"
+        - name: AWS_ACCOUNT_ID
+          value: "183295447653"
+        - name: AWS_GUARDRAIL_ARNS
+          value: |
+            {"HATE": {"id": "abhs558kocmt", "version": "1"}, "INSULTS": {"id": "p2ma0i2qv3cn", "version": "1"}, "SEXUAL": {"id": "dae89b8h1p01", "version": "1"}, "VIOLENCE": {"id": "j2d2gwov48o1", "version": "1"}, "MISCONDUCT": {"id": "049nj3wqa79t", "version": "1"}}
         - name: BASE_PATH
           value: "/"  # Set BASE_PATH based on the input path
         - name: ENV
