@@ -17,7 +17,7 @@ spec:
       containers:
       - name: dev-moonshot
         image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiverify/moonshot:latest
-        imagePullPolicy: IfNotPresent
+        imagePullPolicy: Always
         volumeMounts:
         - mountPath: /common-efs
           name: dev-moonshot
@@ -44,6 +44,10 @@ spec:
           value: "ap-southeast-1"
         - name: RESULTS
           value: "/common-efs/moonshot/data/generated-outputs/results"
+        - name: SENTINEL_API_KEY
+          value: "dummy"
+        - name: SENTINEL_BASE_URL
+          value: "http://dev-drb-rejection.dev-drb-rejection.svc.cluster.local:8000"
         resources:
           requests:
             cpu: 500m

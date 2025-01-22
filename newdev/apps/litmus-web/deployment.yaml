@@ -16,8 +16,8 @@ spec:
     spec:
       containers:
       - name: dev-litmus-web
-        image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:0b849390
-        imagePullPolicy: IfNotPresent
+        image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:latest
+        imagePullPolicy: Always
         volumeMounts:
         - mountPath: /common-efs
           name: dev-litmus-web
@@ -28,12 +28,12 @@ spec:
           value: "3000"
         - name: BASE_PATH
           value: "/"  # Set BASE_PATH based on the input path
+        - name: BASE_URL
+          value: "https://litmus.dev.aiguardian.gov.sg"
         - name: ENV
           value: dev
         - name: AWS_REGION
           value: "ap-southeast-1"
-        - name: BASE_URL
-          value: "https://litmus.dev.aiguardian.gov.sg"
         - name: LITMUS_DB_SECRET
           value: "/dsaid/aig/dev/litmus-web/db/litmus"
         - name: LITMUS_ENDPOINT_PARAMETER_PREFIX
