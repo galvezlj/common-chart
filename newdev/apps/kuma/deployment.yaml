@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: dev-kuma
-        image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/external/kuma:v0.0.1
+        image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/external/kuma:v0.0.2
         imagePullPolicy: Always
         # volumeMounts:
         # - mountPath: /app
