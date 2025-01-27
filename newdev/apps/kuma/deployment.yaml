@@ -18,6 +18,9 @@ spec:
       - name: dev-kuma
         image: ghcr.io/statping-ng/statping-ng:0.92
         imagePullPolicy: IfNotPresent
+        volumeMounts:
+        - mountPath: /app
+          name: dev-kuma
         env:
         - name: APP_NAME
           value: dev-kuma
@@ -49,3 +52,7 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       serviceAccountName: dev-kuma
+      volumes:
+        - name: dev-kuma
+          persistentVolumeClaim:
+            claimName: dev-kuma
