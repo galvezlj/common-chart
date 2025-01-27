@@ -10,4 +10,5 @@ resources:
   - ingress.yaml
   - serviceaccount.yaml
   - serviceentry.yaml
+  - persistentvolume.yaml
   - persistentvolumeclaim.yaml
