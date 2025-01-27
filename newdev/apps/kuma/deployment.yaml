@@ -16,15 +16,15 @@ spec:
     spec:
       containers:
       - name: dev-kuma
-        image: louislam/uptime-kuma:1
+        image: ghcr.io/statping-ng/statping-ng:0.92
         imagePullPolicy: IfNotPresent
         env:
         - name: APP_NAME
           value: dev-kuma
         - name: APP_PORT
-          value: "3001"
+          value: "8080"
         - name: BASE_PATH
-          value: "/kuma"  # Set BASE_PATH based on the input path
+          value: "/"  # Set BASE_PATH based on the input path
         - name: ENV
           value: dev
         resources:
@@ -35,7 +35,7 @@ spec:
             cpu: 100m
             memory: 400Mi
         ports:
-        - containerPort: 3001
+        - containerPort: 8080
         securityContext:
           allowPrivilegeEscalation: false
           capabilities:

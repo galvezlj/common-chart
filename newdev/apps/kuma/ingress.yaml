@@ -12,10 +12,10 @@ spec:
   - host: litmusalb.dev.aiguardian.gov.sg
     http:
       paths:
-      - path: /kuma
+      - path: /
         pathType: Prefix
         backend:
           service:
             name: dev-kuma
             port:
-              number: 3001
+              number: 8080
