@@ -47,7 +47,7 @@ spec:
           privileged: false
           readOnlyRootFilesystem: false
       securityContext:
-        runAsUser: 1001  # Changed to 1001 as per request
+        runAsUser: 1000  # Changed to 1001 as per request
         runAsNonRoot: true
         seccompProfile:
           type: RuntimeDefault
