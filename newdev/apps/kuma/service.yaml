@@ -1,0 +1,13 @@
+---
+# Source: common-chart/templates/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: dev-kuma
+spec:
+  selector:
+    app: dev-kuma
+  ports:
+  - protocol: TCP
+    port: 3001
+    targetPort: 3001

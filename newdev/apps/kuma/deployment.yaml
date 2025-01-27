@@ -1,0 +1,58 @@
+---
+# Source: common-chart/templates/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dev-kuma
+spec:
+  revisionHistoryLimit: 1
+  selector:
+    matchLabels:
+      app: dev-kuma
+  template:
+    metadata:
+      labels:
+        app: dev-kuma
+    spec:
+      containers:
+      - name: dev-kuma
+        image: louislam/uptime-kuma:1
+        imagePullPolicy: IfNotPresent
+        volumeMounts:
+        - mountPath: /app/data
+          name: dev-kuma
+        env:
+        - name: APP_NAME
+          value: dev-kuma
+        - name: APP_PORT
+          value: "3001"
+        - name: BASE_PATH
+          value: "/"  # Set BASE_PATH based on the input path
+        - name: ENV
+          value: dev
+        resources:
+          requests:
+            cpu: 50m
+            memory: 200Mi
+          limits:
+            cpu: 100m
+            memory: 400Mi
+        ports:
+        - containerPort: 3001
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          privileged: false
+          readOnlyRootFilesystem: false
+      securityContext:
+        runAsUser: 1001  # Changed to 1001 as per request
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: dev-kuma
+      volumes:
+        - name: dev-kuma
+          persistentVolumeClaim:
+            claimName: dev-kuma
