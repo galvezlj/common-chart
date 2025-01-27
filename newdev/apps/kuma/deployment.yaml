@@ -29,11 +29,11 @@ spec:
           value: dev
         resources:
           requests:
-            cpu: 50m
-            memory: 200Mi
+            cpu: 500m
+            memory: 1000Mi
           limits:
-            cpu: 100m
-            memory: 400Mi
+            cpu: 1000m
+            memory: 2000Mi
         ports:
         - containerPort: 8080
         securityContext:

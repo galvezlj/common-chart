@@ -6,7 +6,7 @@ metadata:
   name: dev-kuma-kuma
 spec:
   hosts:
-  - "kuma.dev.aiguardian.gov.sg"
+  - "sentinelalb.dev.aiguardian.gov.sg"
   ports:
   - name: https
     number: 443
