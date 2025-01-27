@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: dev-kuma
-        image: louislam/uptime-kuma:1
+        image: louislam/uptime-kuma:nightly2-rootless
         imagePullPolicy: IfNotPresent
         env:
         - name: APP_NAME
@@ -37,12 +37,15 @@ spec:
         ports:
         - containerPort: 3001
         securityContext:
-          allowPrivilegeEscalation: true
-          privileged: true
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          privileged: false
           readOnlyRootFilesystem: false
       securityContext:
         runAsUser: 1001  # Changed to 1001 as per request
-        runAsNonRoot: false
+        runAsNonRoot: true
         seccompProfile:
           type: RuntimeDefault
       serviceAccountName: dev-kuma
