@@ -18,4 +18,4 @@ spec:
           service:
             name: dev-kuma
             port:
-              number: 8080
+              number: 3001

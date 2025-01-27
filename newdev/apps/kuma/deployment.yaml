@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: dev-kuma
-        image: twinproduction/gatus
+        image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/external/kuma:v0.0.1
         imagePullPolicy: IfNotPresent
         volumeMounts:
         - mountPath: /app
@@ -25,7 +25,7 @@ spec:
         - name: APP_NAME
           value: dev-kuma
         - name: APP_PORT
-          value: "8080"
+          value: "3001"
         - name: BASE_PATH
           value: "/"  # Set BASE_PATH based on the input path
         - name: ENV
@@ -38,7 +38,7 @@ spec:
             cpu: 1000m
             memory: 2000Mi
         ports:
-        - containerPort: 8080
+        - containerPort: 3001
         securityContext:
           allowPrivilegeEscalation: false
           capabilities:
