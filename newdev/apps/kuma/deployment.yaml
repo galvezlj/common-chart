@@ -18,9 +18,6 @@ spec:
       - name: dev-kuma
         image: louislam/uptime-kuma:1
         imagePullPolicy: IfNotPresent
-        volumeMounts:
-        - mountPath: /app/data
-          name: dev-kuma
         env:
         - name: APP_NAME
           value: dev-kuma
@@ -52,7 +49,3 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       serviceAccountName: dev-kuma
-      volumes:
-        - name: dev-kuma
-          persistentVolumeClaim:
-            claimName: dev-kuma
