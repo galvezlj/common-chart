@@ -3,9 +3,10 @@ kind: PersistentVolumeClaim
 metadata:
   name: dev-kuma
 spec:
+  storageClassName: "" # Empty string must be explicitly set otherwise default StorageClass will be set
+  volumeName: dev-kuma
   accessModes:
     - ReadWriteOnce
-  storageClassName: ebs-dyn-sc
   resources:
     requests:
-      storage: 100Gi
+      storage: 5Gi
