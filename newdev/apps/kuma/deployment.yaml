@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: dev-kuma
-        image: statping/statping:v0.90.47
+        image: twinproduction/gatus
         imagePullPolicy: IfNotPresent
         volumeMounts:
         - mountPath: /app
