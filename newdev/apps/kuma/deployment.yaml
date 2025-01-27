@@ -36,7 +36,12 @@ spec:
             memory: 400Mi
         ports:
         - containerPort: 3001
+        securityContext:
+          allowPrivilegeEscalation: true
+          privileged: true
+          readOnlyRootFilesystem: false
       securityContext:
+        runAsUser: 1001  # Changed to 1001 as per request
         runAsNonRoot: false
         seccompProfile:
           type: RuntimeDefault
