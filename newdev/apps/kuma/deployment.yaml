@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: dev-kuma
-        image: ghcr.io/statping-ng/statping-ng:0.92
+        image: statping/statping:v0.90.47
         imagePullPolicy: IfNotPresent
         volumeMounts:
         - mountPath: /app
