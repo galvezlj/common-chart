@@ -9,10 +9,10 @@ metadata:
 spec:
   ingressClassName: kong-alb-default
   rules:
-  - host: litmusalb.dev.aiguardian.gov.sg
+  - host: sentinelalb.dev.aiguardian.gov.sg
     http:
       paths:
-      - path: /kuma
+      - path: /
         pathType: Prefix
         backend:
           service:
