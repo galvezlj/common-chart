@@ -27,7 +27,7 @@ spec:
         - name: APP_PORT
           value: "3001"
         - name: BASE_PATH
-          value: "/"  # Set BASE_PATH based on the input path
+          value: "/kuma"  # Set BASE_PATH based on the input path
         - name: ENV
           value: dev
         resources:
