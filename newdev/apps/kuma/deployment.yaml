@@ -18,9 +18,9 @@ spec:
       - name: dev-kuma
         image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/external/kuma:v0.0.1
         imagePullPolicy: IfNotPresent
-        volumeMounts:
-        - mountPath: /app
-          name: dev-kuma
+        # volumeMounts:
+        # - mountPath: /app
+        #   name: dev-kuma
         env:
         - name: APP_NAME
           value: dev-kuma
@@ -52,7 +52,7 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       serviceAccountName: dev-kuma
-      volumes:
-        - name: dev-kuma
-          persistentVolumeClaim:
-            claimName: dev-kuma
+      # volumes:
+      #   - name: dev-kuma
+      #     persistentVolumeClaim:
+      #       claimName: dev-kuma
