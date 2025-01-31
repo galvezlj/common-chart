@@ -6,6 +6,7 @@ metadata:
   name: dev-kuma
 spec:
   revisionHistoryLimit: 1
+  replicas: 0  
   selector:
     matchLabels:
       app: dev-kuma
