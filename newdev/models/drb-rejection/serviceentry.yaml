@@ -14,5 +14,5 @@ spec:
   resolution: DNS
   location: MESH_INTERNAL
   exportTo:
-  - dev-sentinel-api
   - dev-moonshot
+  - dev-sentinel-api

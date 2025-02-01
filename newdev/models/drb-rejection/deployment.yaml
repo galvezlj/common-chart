@@ -24,7 +24,7 @@ spec:
         - name: APP_PORT
           value: "8000"
         - name: BASE_PATH
-          value: ""
+          value: "/protectai/distilroberta-base-rejection-v1"  # Set BASE_PATH based on the input path
         - name: ENV
           value: dev
         - name: MAX_WORKERS
@@ -50,3 +50,4 @@ spec:
         runAsNonRoot: true
         seccompProfile:
           type: RuntimeDefault
+      serviceAccountName: dev-drb-rejection

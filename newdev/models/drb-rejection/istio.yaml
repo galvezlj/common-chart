@@ -3,6 +3,22 @@
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
+  name: "dev-drb-rejection-from-dev-moonshot"
+spec:
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: dev-moonshot
+    ports:
+    - port: 8000
+      protocol: TCP
+  podSelector: {}
+---
+# Source: common-chart/templates/istio.yaml
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
   name: "dev-drb-rejection-from-dev-sentinel-api"
 spec:
   ingress:
@@ -19,39 +35,23 @@ spec:
 apiVersion: networking.istio.io/v1beta1
 kind: DestinationRule
 metadata:
-  name: "dev-drb-rejection-from-dev-sentinel-api"
+  name: "dev-drb-rejection-from-dev-moonshot"
 spec:
   exportTo:
-  - dev-sentinel-api
+  - dev-moonshot
   host: "dev-drb-rejection.dev-drb-rejection.svc.cluster.local"
   trafficPolicy:
     tls:
       mode: DISABLE
 ---
 # Source: common-chart/templates/istio.yaml
-apiVersion: networking.k8s.io/v1
-kind: NetworkPolicy
-metadata:
-  name: "dev-drb-rejection-from-dev-moonshot"
-spec:
-  ingress:
-  - from:
-    - namespaceSelector:
-        matchLabels:
-          kubernetes.io/metadata.name: dev-moonshot
-    ports:
-    - port: 8000
-      protocol: TCP
-  podSelector: {}
----
-# Source: common-chart/templates/istio.yaml
 apiVersion: networking.istio.io/v1beta1
 kind: DestinationRule
 metadata:
-  name: "dev-drb-rejection-from-dev-moonshot"
+  name: "dev-drb-rejection-from-dev-sentinel-api"
 spec:
   exportTo:
-  - dev-moonshot
+  - dev-sentinel-api
   host: "dev-drb-rejection.dev-drb-rejection.svc.cluster.local"
   trafficPolicy:
     tls:
