@@ -46,12 +46,12 @@ spec:
           privileged: false
           readOnlyRootFilesystem: false
         startupProbe: 
-          failureThreshold: 10
+          failureThreshold: 6
           httpGet:
             path: /
             port: 8000
           initialDelaySeconds: 15
-          periodSeconds: 15
+          periodSeconds: 10
           timeoutSeconds: 5
       securityContext:
         runAsUser: 1001  # Changed to 1001 as per request
