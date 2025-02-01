@@ -23,7 +23,7 @@ spec:
       containers:
       - name: {{ .Values.name }}
         image: {{ .Values.image }}
-        imagePullPolicy: IfNotPresent
+        imagePullPolicy: {{ .Values.imagePullPolicy | default "IfNotPresent" }}
         {{- if .Values.efs_volume }}
         volumeMounts:
         - mountPath: {{ .Values.efs_volume.path }}
