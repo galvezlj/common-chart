@@ -45,8 +45,14 @@ spec:
             - ALL
           privileged: false
           readOnlyRootFilesystem: false
-        startupProbe:
-          map[failureThreshold:6 httpGet:map[path:/ port:8000] initialDelaySeconds:15 periodSeconds:10 timeoutSeconds:5]
+        startupProbe: 
+          failureThreshold: 6
+          httpGet:
+            path: /
+            port: 8000
+          initialDelaySeconds: 15
+          periodSeconds: 10
+          timeoutSeconds: 5
       securityContext:
         runAsUser: 1001  # Changed to 1001 as per request
         runAsNonRoot: true
