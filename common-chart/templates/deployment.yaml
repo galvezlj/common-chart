@@ -78,8 +78,7 @@ spec:
           periodSeconds: 5
         {{- end }}
         {{- if .Values.startup_probe }}
-        startupProbe:
-          {{ .Values.startup_probe }}
+        startupProbe: {{ .Values.startup_probe | toYaml | nindent 10 }}
         {{- end }}
       securityContext:
         runAsUser: 1001  # Changed to 1001 as per request
