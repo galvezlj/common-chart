@@ -46,7 +46,7 @@ spec:
           privileged: false
           readOnlyRootFilesystem: false
         startupProbe: 
-          failureThreshold: 6
+          failureThreshold: 20
           httpGet:
             path: /
             port: 8000
