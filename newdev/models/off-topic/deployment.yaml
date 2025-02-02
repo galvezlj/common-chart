@@ -1,0 +1,53 @@
+---
+# Source: common-chart/templates/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dev-off-topic
+spec:
+  revisionHistoryLimit: 1
+  selector:
+    matchLabels:
+      app: dev-off-topic
+  template:
+    metadata:
+      labels:
+        app: dev-off-topic
+    spec:
+      containers:
+      - name: dev-off-topic
+        image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/off-topic:latest
+        imagePullPolicy: Always
+        env:
+        - name: APP_NAME
+          value: dev-off-topic
+        - name: APP_PORT
+          value: "8000"
+        - name: BASE_PATH
+          value: "/govtech/stsb-roberta-base-off-topic"  # Set BASE_PATH based on the input path
+        - name: ENV
+          value: dev
+        - name: MAX_WORKERS
+          value: "1"
+        resources:
+          requests:
+            cpu: 200m
+            memory: 500Mi
+          limits:
+            cpu: 1000m
+            memory: 2Gi
+        ports:
+        - containerPort: 8000
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          privileged: false
+          readOnlyRootFilesystem: false
+      securityContext:
+        runAsUser: 1001  # Changed to 1001 as per request
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: dev-off-topic
