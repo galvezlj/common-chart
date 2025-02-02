@@ -1,0 +1,18 @@
+---
+# Source: common-chart/templates/serviceentry.yaml
+apiVersion: networking.istio.io/v1beta1
+kind: ServiceEntry
+metadata:
+  name: stg-system-prompt-leakage-system-prompt-leakage
+spec:
+  hosts:
+  - "stg-system-prompt-leakage.stg-system-prompt-leakage.svc.cluster.local"
+  ports:
+  - name: http
+    number: 8000
+    protocol: http
+  resolution: DNS
+  location: MESH_INTERNAL
+  exportTo:
+  - stg-moonshot
+  - stg-sentinel-api
