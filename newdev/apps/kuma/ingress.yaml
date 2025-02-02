@@ -12,7 +12,7 @@ spec:
   - host: sentinelalb.dev.aiguardian.gov.sg
     http:
       paths:
-      - path: /
+      - path: /uptime
         pathType: Prefix
         backend:
           service:
