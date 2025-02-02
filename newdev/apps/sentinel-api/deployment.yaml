@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: dev-sentinel-api
-        image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:3b294052
+        image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:0b9f2d03
         imagePullPolicy: IfNotPresent
         env:
         - name: APP_NAME
@@ -40,7 +40,7 @@ spec:
         - name: LOG_LEVEL
           value: "DEBUG"
         - name: MAX_WORKERS
-          value: "2"
+          value: "1"
         resources:
           requests:
             cpu: 100m
