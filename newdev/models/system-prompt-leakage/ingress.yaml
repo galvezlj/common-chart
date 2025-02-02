@@ -1,0 +1,21 @@
+---
+# Source: common-chart/templates/ingress.yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: dev-system-prompt-leakage
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+spec:
+  ingressClassName: kong-alb-default
+  rules:
+  - host: inference.dev.aiguardian.gov.sg
+    http:
+      paths:
+      - path: /govtech/system-prompt-leakage-v1
+        pathType: Prefix
+        backend:
+          service:
+            name: dev-system-prompt-leakage
+            port:
+              number: 8000
