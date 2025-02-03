@@ -55,6 +55,9 @@ before_script:
   - echo "allow-loopback-pinentry" >> ~/.gnupg/gpg-agent.conf
   - gpgconf --reload gpg-agent
   - export GPG_TTY=$(tty)
+  - GPG_KEY_ID=$(gpg --list-secret-keys --keyid-format LONG | grep "^sec" | awk '{print $2}' | cut -d'/' -f2)
+  - git config --global user.signingkey "$GPG_KEY_ID"
+  - git config --global commit.gpgsign true  # Ensure all commits are signed
 
 variables:
   # GIT_USER: 
