@@ -76,15 +76,13 @@ modify_yaml:
         backup_folder="$BACKUP_DIR/$folder_name";
         if [ ! -d "$backup_folder" ]; then echo "Skipping $folder_name, no backup found."; continue; fi;
         echo "Processing $folder_name...";
-        find "$folder" -type f -name "*.yaml" -print0 | xargs -0 bash -c "
-          sed -i \
-            -e 's/^\(\s*\)tolerations:/\1# tolerations:/g' \
-            -e 's/^\(\s*\)- key: nvidia.com\\/gpu/\1# - key: nvidia.com\\/gpu/g' \
-            -e 's/^\(\s*\)operator: Exists/\1# operator: Exists/g' \
-            -e 's/^\(\s*\)effect: NoSchedule/\1# effect: NoSchedule/g' \
-            -e 's/^\(\s*\)nvidia.com\\/gpu: 1/\1# nvidia.com\\/gpu: 1/g' \
-            \"\$0\"
-        " {} \;
+        find "$folder" -type f -name "*.yaml" -print0 | xargs -0 sed -i '
+          s/^\(\s*\)tolerations:/\1# tolerations:/;
+          s/^\(\s*\)- key: nvidia.com\/gpu/\1# - key: nvidia.com\/gpu/;
+          s/^\(\s*\)operator: Exists/\1# operator: Exists/;
+          s/^\(\s*\)effect: NoSchedule/\1# effect: NoSchedule/;
+          s/^\(\s*\)nvidia.com\/gpu: 1/\1# nvidia.com\/gpu: 1/;
+        ';
         git add "$folder";
       done
     - echo "Signing commit..."
