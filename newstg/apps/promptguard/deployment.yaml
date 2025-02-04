@@ -14,8 +14,6 @@ spec:
       labels:
         app: stg-promptguard
     spec:
-      nodeSelector:
-        type: tenant_gpu
       tolerations: []
       containers:
         - name: stg-promptguard
