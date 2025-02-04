@@ -58,6 +58,7 @@ before_script:
   - GPG_KEY_ID=$(gpg --list-secret-keys --keyid-format LONG | grep "^sec" | awk '{print $2}' | cut -d'/' -f2)
   - git config --global user.signingkey "$GPG_KEY_ID"
   - git config --global commit.gpgsign true  # Ensure all commits are signed
+  - git remote set-url origin "https://${GIT_USER}:${GIT_TOKEN}@sgts.gitlab-dedicated.com/wog/gvt/cstack/groups/tenants/dedicated/gvt/aig/cstack-manifests.git"
 
 variables:
   # GIT_USER: 
