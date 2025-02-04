@@ -122,7 +122,7 @@ restore_yaml:
         git add "$folder";
       done
     - echo "Signing commit..."
-    - git commit -S --gpg-sign="$GIT_USER" -m "Restore folders from backup at $(date)" || echo "No changes to commit"
+    - git commit -m "Restore folders from backup at $(date)" || echo "No changes to commit"
     - git push origin HEAD:"$CI_COMMIT_REF_NAME" || echo "No changes to push"
   rules:
     - if: '$CI_PIPELINE_SCHEDULE_ID == "restore_schedule"'
