@@ -9,13 +9,16 @@ metadata:
 spec:
   ingressClassName: kong-alb-default
   rules:
-  - host: sentinelalb.stg.aiguardian.gov.sg
-    http:
-      paths:
-      - path: /predict
-        pathType: Prefix
-        backend:
-          service:
-            name: stg-promptguard
-            port:
-              number: 8000
+    - host: sentinelalb.stg.aiguardian.gov.sg
+      http:
+        paths:
+          - path: /predict
+            pathType: Prefix
+            backend:
+              service:
+                name: stg-promptguard
+                port:
+                  number: 8000
+  template:
+    spec:
+      containers: []
