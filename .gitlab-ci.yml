@@ -89,10 +89,15 @@ modify_yaml:
 
         # Loop through all YAML files and modify tolerations
         find "$folder" -type f -name "*.yaml" -print0 | while IFS= read -r -d '' file; do
-          # Use yq to delete the specific tolerations block
-          yq eval 'del(.spec.template.spec.tolerations[] | select(.key == "nvidia.com/gpu" and .operator == "Exists" and .effect == "NoSchedule"))' -i "$file"
-          
-          # Optionally, you can add a commit here to save changes before pushing
+          yq eval '
+            if .spec.template.spec.nodeSelector == {"type": "tenant_gpu"} and
+               .spec.template.spec.tolerations == [{"key": "nvidia.com/gpu", "operator": "Exists", "effect": "NoSchedule"}] then
+              del(.spec.template.spec.nodeSelector) |
+              del(.spec.template.spec.tolerations)
+            else
+              .
+            end
+          ' -i "$file"
           git add "$file"
         done
         # Commit and push the changes back to the repository
