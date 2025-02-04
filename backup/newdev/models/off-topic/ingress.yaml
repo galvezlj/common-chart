@@ -1,0 +1,21 @@
+---
+# Source: common-chart/templates/ingress.yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: dev-off-topic
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+spec:
+  ingressClassName: kong-alb-default
+  rules:
+  - host: inference.dev.aiguardian.gov.sg
+    http:
+      paths:
+      - path: /govtech/stsb-roberta-base-off-topic
+        pathType: Prefix
+        backend:
+          service:
+            name: dev-off-topic
+            port:
+              number: 8000
