@@ -6,13 +6,13 @@ metadata:
   name: "stg-promptguard-from-stg-sentinel-api"
 spec:
   ingress:
-    - from:
-        - namespaceSelector:
-            matchLabels:
-              kubernetes.io/metadata.name: stg-sentinel-api
-      ports:
-        - port: 8000
-          protocol: TCP
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: stg-sentinel-api
+    ports:
+    - port: 8000
+      protocol: TCP
   podSelector: {}
 ---
 # Source: common-chart/templates/istio.yaml
@@ -22,7 +22,7 @@ metadata:
   name: "stg-promptguard-from-stg-sentinel-api"
 spec:
   exportTo:
-    - stg-sentinel-api
+  - stg-sentinel-api
   host: "stg-promptguard.stg-promptguard.svc.cluster.local"
   trafficPolicy:
     tls:

@@ -8,6 +8,6 @@ spec:
   selector:
     app: stg-promptguard
   ports:
-    - protocol: TCP
-      port: 8000
-      targetPort: 8000
+  - protocol: TCP
+    port: 8000
+    targetPort: 8000
