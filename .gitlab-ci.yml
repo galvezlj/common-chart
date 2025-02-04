@@ -79,30 +79,28 @@ modify_yaml:
         folder_name=$(basename "$folder")
         backup_folder="$BACKUP_DIR/$folder_name"
         
-        # Check if the backup folder exists
         if [ ! -d "$backup_folder" ]; then
           echo "Skipping $folder_name, no backup found."
           continue
         fi
-        
-        echo "Processing $folder_name..."
 
-        # Loop through all YAML files and modify tolerations
+        echo "Processing $folder_name..."
         find "$folder" -type f -name "*.yaml" -print0 | while IFS= read -r -d '' file; do
           yq eval '
-            if .spec.template.spec.nodeSelector == {"type": "tenant_gpu"} and
-               .spec.template.spec.tolerations == [{"key": "nvidia.com/gpu", "operator": "Exists", "effect": "NoSchedule"}] then
+            if (.spec.template.spec.nodeSelector == {"type": "tenant_gpu"}) and 
+               (.spec.template.spec.tolerations == [{"key": "nvidia.com/gpu", "operator": "Exists", "effect": "NoSchedule"}]) then
               del(.spec.template.spec.nodeSelector) |
               del(.spec.template.spec.tolerations)
             else
               .
             end
           ' -i "$file"
+
           git add "$file"
         done
-        # Commit and push the changes back to the repository
+        
         git commit -m "Remove GPU nodeSelector and tolerations if they match the exact values"
-        git push origin HEAD:"$CI_COMMIT_REF_NAME"
+        git push origin HEAD:main  # Explicitly specify branch
       done
   rules:
     - if: '$CI_PIPELINE_SCHEDULE_ID == "modify_schedule"'
