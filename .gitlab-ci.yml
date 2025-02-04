@@ -95,9 +95,8 @@ modify_yaml:
           # Optionally, you can add a commit here to save changes before pushing
           git add "$file"
         done
-        
         # Commit and push the changes back to the repository
-        git commit -m "Remove GPU tolerations from deployment files"
+        git commit -m "Remove GPU nodeSelector and tolerations if they match the exact values"
         git push origin HEAD:"$CI_COMMIT_REF_NAME"
       done
   rules:
@@ -114,6 +113,7 @@ restore_yaml:
         echo "Restoring $folder_name...";
         rm -rf "$folder";
         cp -r "$backup_folder" "$folder";
+        git status;
         git add "$folder";
       done
     - echo "Signing commit..."
