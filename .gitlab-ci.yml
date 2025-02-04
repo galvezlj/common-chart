@@ -68,6 +68,7 @@ variables:
   # GPG_PASSPHRASE: 
 
 modify_yaml:
+  image: registry.sgts.gitlab-dedicated.com/wog/gvt/dsaid-snt-account-1/dsaid-snt/llm/aiguardian/devops/dockers/iac-tools-aws-n-test-server:v0.0.23
   stage: modify
   script:
     - echo "Starting modification process"
