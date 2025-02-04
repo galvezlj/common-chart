@@ -9,13 +9,13 @@ metadata:
 spec:
   ingressClassName: kong-alb-default
   rules:
-  - host: litmusalb.stg.aiguardian.gov.sg
-    http:
-      paths:
-      - path: /
-        pathType: Prefix
-        backend:
-          service:
-            name: stg-litmus-web
-            port:
-              number: 3000
+    - host: litmusalb.stg.aiguardian.gov.sg
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: stg-litmus-web
+                port:
+                  number: 3000

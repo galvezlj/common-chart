@@ -6,13 +6,13 @@ metadata:
   name: "stg-moonshot-from-stg-litmus-web"
 spec:
   ingress:
-  - from:
-    - namespaceSelector:
-        matchLabels:
-          kubernetes.io/metadata.name: stg-litmus-web
-    ports:
-    - port: 5000
-      protocol: TCP
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: stg-litmus-web
+      ports:
+        - port: 5000
+          protocol: TCP
   podSelector: {}
 ---
 # Source: common-chart/templates/istio.yaml
@@ -22,7 +22,7 @@ metadata:
   name: "stg-moonshot-from-stg-litmus-web"
 spec:
   exportTo:
-  - stg-litmus-web
+    - stg-litmus-web
   host: "stg-moonshot.stg-moonshot.svc.cluster.local"
   trafficPolicy:
     tls:

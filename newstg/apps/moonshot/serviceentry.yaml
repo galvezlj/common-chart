@@ -6,15 +6,15 @@ metadata:
   name: stg-moonshot-moonshot
 spec:
   hosts:
-  - "stg-moonshot.stg-moonshot.svc.cluster.local"
+    - "stg-moonshot.stg-moonshot.svc.cluster.local"
   ports:
-  - name: http
-    number: 5000
-    protocol: http
+    - name: http
+      number: 5000
+      protocol: http
   resolution: DNS
   location: MESH_INTERNAL
   exportTo:
-  - stg-litmus-web
+    - stg-litmus-web
 ---
 # Source: common-chart/templates/serviceentry.yaml
 apiVersion: networking.istio.io/v1beta1
@@ -23,12 +23,12 @@ metadata:
   name: stg-moonshot-endpoints
 spec:
   hosts:
-  - "*.sg"
+    - "*.sg"
   ports:
-  - name: https
-    number: 443
-    protocol: https
+    - name: https
+      number: 443
+      protocol: https
   resolution: NONE
   location: MESH_EXTERNAL
   exportTo:
-  - "."
+    - "."
