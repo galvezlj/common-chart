@@ -16,6 +16,10 @@ spec:
     spec:
       nodeSelector:
         type: tenant_gpu
+      tolerations:
+        - key: nvidia.com/gpu
+          operator: Exists
+          effect: NoSchedule
       tolerations: []
       containers:
         - name: stg-promptguard
