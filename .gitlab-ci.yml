@@ -84,32 +84,18 @@ modify_yaml:
           continue
         fi
 
+
         echo "Processing $folder_name..."
         find "$folder" -type f -name "*.yaml" -print0 | while IFS= read -r -d '' file; do
 
-          # Step 1: Remove nodeSelector if it matches exactly
-          yq eval '
-            if .spec.template.spec.nodeSelector == {"type": "tenant_gpu"} then
-              del(.spec.template.spec.nodeSelector)
-            else
-              .
-            end
-          ' -i "$file"
+          # Step 1: Remove nodeSelector if it exactly matches {type: tenant_gpu}
+          yq eval 'select(.spec.template.spec.nodeSelector == {"type": "tenant_gpu"}) | del(.spec.template.spec.nodeSelector)' -i "$file"
 
-          # Step 2: Remove tolerations if it matches exactly
-          yq eval '
-            if .spec.template.spec.tolerations == [{"key": "nvidia.com/gpu", "operator": "Exists", "effect": "NoSchedule"}] then
-              del(.spec.template.spec.tolerations)
-            else
-              .
-            end
-          ' -i "$file"
+          # Step 2: Remove tolerations if it exactly matches GPU toleration
+          yq eval 'select(.spec.template.spec.tolerations == [{"key": "nvidia.com/gpu", "operator": "Exists", "effect": "NoSchedule"}]) | del(.spec.template.spec.tolerations)' -i "$file"
 
-          # Step 3: Remove nvidia.com/gpu from requests and limits in resources
-          yq eval '
-            del(.spec.template.spec.containers[].resources.requests."nvidia.com/gpu") |
-            del(.spec.template.spec.containers[].resources.limits."nvidia.com/gpu")
-          ' -i "$file"
+          # Step 3: Remove "nvidia.com/gpu: 1" in requests and limits inside resources
+          yq eval 'del(.spec.template.spec.containers[].resources.requests."nvidia.com/gpu") | del(.spec.template.spec.containers[].resources.limits."nvidia.com/gpu")' -i "$file"
 
           git add "$file"
         done
