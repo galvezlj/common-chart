@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: stg-off-topic
-        image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/off-topic:latest
+        image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/off-topic:latest-gpu
         imagePullPolicy: Always
         env:
         - name: APP_NAME
