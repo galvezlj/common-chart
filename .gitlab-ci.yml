@@ -87,13 +87,14 @@ modify_yaml:
         echo "Processing $folder_name..."
         find "$folder" -type f -name "*.yaml" -print0 | while IFS= read -r -d '' file; do
           yq eval '
-            if (.spec.template.spec.nodeSelector == {"type": "tenant_gpu"}) and 
-               (.spec.template.spec.tolerations == [{"key": "nvidia.com/gpu", "operator": "Exists", "effect": "NoSchedule"}]) then
-              del(.spec.template.spec.nodeSelector) |
-              del(.spec.template.spec.tolerations)
-            else
-              .
-            end
+            .spec.template.spec |= (
+              select(
+                .nodeSelector == {"type": "tenant_gpu"} and
+                .tolerations == [{"key": "nvidia.com/gpu", "operator": "Exists", "effect": "NoSchedule"}]
+              ) |
+              del(.nodeSelector) |
+              del(.tolerations)
+            )
           ' -i "$file"
 
           git add "$file"
