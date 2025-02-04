@@ -19,3 +19,5 @@ spec:
                 name: stg-promptguard
                 port:
                   number: 8000
+  template:
+    spec: null

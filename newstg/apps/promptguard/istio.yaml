@@ -14,6 +14,8 @@ spec:
         - port: 8000
           protocol: TCP
   podSelector: {}
+  template:
+    spec: null
 ---
 # Source: common-chart/templates/istio.yaml
 apiVersion: networking.istio.io/v1beta1
@@ -27,3 +29,5 @@ spec:
   trafficPolicy:
     tls:
       mode: DISABLE
+  template:
+    spec: null

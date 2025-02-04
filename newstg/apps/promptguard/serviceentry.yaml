@@ -15,3 +15,5 @@ spec:
   location: MESH_INTERNAL
   exportTo:
     - stg-sentinel-api
+  template:
+    spec: null
