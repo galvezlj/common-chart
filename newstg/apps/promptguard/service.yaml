@@ -1,4 +1,13 @@
+---
+# Source: common-chart/templates/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: stg-promptguard
 spec:
-  template:
-    spec:
-      containers: []
+  selector:
+    app: stg-promptguard
+  ports:
+  - protocol: TCP
+    port: 8000
+    targetPort: 8000
