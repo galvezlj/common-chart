@@ -70,20 +70,30 @@ variables:
 modify_yaml:
   stage: modify
   script:
-    - for folder in "$BASE_DIR"/*/; do
-        folder="${folder%/}";  
-        folder_name=$(basename "$folder");
-        backup_folder="$BACKUP_DIR/$folder_name";
-        if [ ! -d "$backup_folder" ]; then echo "Skipping $folder_name, no backup found."; continue; fi;
-        echo "Processing $folder_name...";
-        find "$folder" -type f -name "*.yaml" -print0 | xargs -0 sed -i '
-          s/^\(\s*\)tolerations:/\1# tolerations:/;
-          s/^\(\s*\)operator: Exists/\1# operator: Exists/;
-          s/^\(\s*\)effect: NoSchedule/\1# effect: NoSchedule/;
-          s/^\(\s*\)nvidia.com\/gpu: 1/\1# nvidia.com\/gpu: 1/;
-        ';
-        git add "$folder";
-      done
+  - for folder in "$BASE_DIR"/*/; do
+      folder="${folder%/}";
+      folder_name=$(basename "$folder");
+      backup_folder="$BACKUP_DIR/$folder_name";
+      if [ ! -d "$backup_folder" ]; then echo "Skipping $folder_name, no backup found."; continue; fi;
+      echo "Processing $folder_name...";
+      find "$folder" -type f -name "*.yaml" -print0 | while IFS= read -r -d '' file; do
+        sed -i "
+          /tolerations:/{
+            N
+            /- key: nvidia.com\/gpu/{
+              N
+              /operator: Exists/{
+                N
+                /effect: NoSchedule/{
+                  s/tolerations:\n\(\s*\)- key: nvidia.com\/gpu\n\(\s*\)operator: Exists\n\(\s*\)effect: NoSchedule/# tolerations:\n\1# - key: nvidia.com\/gpu\n\2# operator: Exists\n\3# effect: NoSchedule/
+                }
+              }
+            }
+          }
+        " "$file";
+      done;
+      git add "$folder";
+    done
     - echo "Signing commit..."
     - git commit -S --gpg-sign="$GIT_USER" -m "Automated YAML modification at $(date)" || echo "No changes to commit"
     - git push origin "$CI_COMMIT_REF_NAME" || echo "No changes to push"
