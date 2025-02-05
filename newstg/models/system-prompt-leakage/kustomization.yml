@@ -8,6 +8,7 @@ resources:
   - deployment.yaml
   - service.yaml
   - ingress.yaml
+  - secrets.yaml
   - serviceaccount.yaml
   - serviceentry.yaml
   - istio.yaml
