@@ -35,7 +35,7 @@ spec:
             - name: APP_PORT
               value: {{ .Values.port | quote }}
             - name: BASE_PATH
-              value: {{ .Values.path | quote }}  # Set BASE_PATH based on the input path
+              value: {{ .Values.path | quote }} # Set BASE_PATH based on the input path
             - name: ENV
               value: {{ .Values.env }}
             {{- range $key, $value := .Values.envs }}
@@ -81,7 +81,7 @@ spec:
           startupProbe: {{ .Values.startup_probe | toYaml | nindent 10 }}
           {{- end }}
       securityContext:
-        runAsUser: 1001  # Changed to 1001 as per request
+        runAsUser: 1001 # Changed to 1001 as per request
         runAsNonRoot: true
         seccompProfile:
           type: RuntimeDefault
