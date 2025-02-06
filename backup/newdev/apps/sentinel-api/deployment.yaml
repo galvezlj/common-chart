@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: dev-sentinel-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:ca9901f8
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:d6418e6e
           imagePullPolicy: IfNotPresent
           env:
             - name: APP_NAME
@@ -24,7 +24,7 @@ spec:
             - name: APP_PORT
               value: "8000"
             - name: BASE_PATH
-              value: "/"  # Set BASE_PATH based on the input path
+              value: "/" # Set BASE_PATH based on the input path
             - name: ENV
               value: dev
             - name: AIP_SENTINEL_ENDPOINT
@@ -60,7 +60,7 @@ spec:
             privileged: false
             readOnlyRootFilesystem: false
       securityContext:
-        runAsUser: 1001  # Changed to 1001 as per request
+        runAsUser: 1001 # Changed to 1001 as per request
         runAsNonRoot: true
         seccompProfile:
           type: RuntimeDefault
