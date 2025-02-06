@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: dev-litmus-web
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:ca9901f8
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:d6418e6e
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
@@ -27,7 +27,7 @@ spec:
             - name: APP_PORT
               value: "3000"
             - name: BASE_PATH
-              value: "/"  # Set BASE_PATH based on the input path
+              value: "/" # Set BASE_PATH based on the input path
             - name: ENV
               value: dev
             - name: AWS_REGION
@@ -71,7 +71,7 @@ spec:
             privileged: false
             readOnlyRootFilesystem: false
       securityContext:
-        runAsUser: 1001  # Changed to 1001 as per request
+        runAsUser: 1001 # Changed to 1001 as per request
         runAsNonRoot: true
         seccompProfile:
           type: RuntimeDefault
