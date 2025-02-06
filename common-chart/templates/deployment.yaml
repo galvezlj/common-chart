@@ -21,65 +21,65 @@ spec:
           effect: NoSchedule
       {{- end }}
       containers:
-      - name: {{ .Values.name }}
-        image: {{ .Values.image }}
-        imagePullPolicy: {{ .Values.imagePullPolicy | default "IfNotPresent" }}
-        {{- if .Values.efs_volume }}
-        volumeMounts:
-        - mountPath: {{ .Values.efs_volume.path }}
-          name: {{ .Values.name }}
-        {{- end }}
-        env:
-        - name: APP_NAME
-          value: {{ .Values.name }}
-        - name: APP_PORT
-          value: {{ .Values.port | quote }}
-        - name: BASE_PATH
-          value: {{ .Values.path | quote }}  # Set BASE_PATH based on the input path
-        - name: ENV
-          value: {{ .Values.env }}
-        {{- range $key, $value := .Values.envs }}
-        - name: {{ $key }}
-          value: {{ quote $value }}
-        {{- end }}
-        resources:
-          requests:
-            cpu: {{ .Values.resources.requests.cpu }}
-            memory: {{ .Values.resources.requests.memory }}
-          limits:
-            cpu: {{ .Values.resources.limits.cpu }}
-            memory: {{ .Values.resources.limits.memory }}
-            {{- if .Values.resources.limits.gpu }}
-            nvidia.com/gpu: 1
+        - name: {{ .Values.name }}
+          image: {{ .Values.image }}
+          imagePullPolicy: {{ .Values.imagePullPolicy | default "IfNotPresent" }}
+          {{- if .Values.efs_volume }}
+          volumeMounts:
+            - mountPath: {{ .Values.efs_volume.path }}
+              name: {{ .Values.name }}
             {{- end }}
-        ports:
-        - containerPort: {{ .Values.port }}
-        securityContext:
-          allowPrivilegeEscalation: false
-          capabilities:
-            drop:
-            - ALL
-          privileged: false
-          readOnlyRootFilesystem: false
-        {{- if .Values.liveness_path }}
-        livenessProbe:
-          httpGet:
-            path: {{ .Values.liveness_path }}
-            port: {{ .Values.port }}
-          initialDelaySeconds: 10
-          periodSeconds: 5
-        {{- end }}
-        {{- if .Values.readiness_path }}
-        readinessProbe:
-          httpGet:
-            path: {{ .Values.readiness_path }}
-            port: {{ .Values.port }}
-          initialDelaySeconds: 5
-          periodSeconds: 5
-        {{- end }}
-        {{- if .Values.startup_probe }}
-        startupProbe: {{ .Values.startup_probe | toYaml | nindent 10 }}
-        {{- end }}
+          env:
+            - name: APP_NAME
+              value: {{ .Values.name }}
+            - name: APP_PORT
+              value: {{ .Values.port | quote }}
+            - name: BASE_PATH
+              value: {{ .Values.path | quote }}  # Set BASE_PATH based on the input path
+            - name: ENV
+              value: {{ .Values.env }}
+            {{- range $key, $value := .Values.envs }}
+            - name: {{ $key }}
+              value: {{ quote $value }}
+            {{- end }}
+          resources:
+            requests:
+              cpu: {{ .Values.resources.requests.cpu }}
+              memory: {{ .Values.resources.requests.memory }}
+            limits:
+              cpu: {{ .Values.resources.limits.cpu }}
+              memory: {{ .Values.resources.limits.memory }}
+              {{- if .Values.resources.limits.gpu }}
+              nvidia.com/gpu: 1
+              {{- end }}
+          ports:
+            - containerPort: {{ .Values.port }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            privileged: false
+            readOnlyRootFilesystem: false
+          {{- if .Values.liveness_path }}
+          livenessProbe:
+            httpGet:
+              path: {{ .Values.liveness_path }}
+              port: {{ .Values.port }}
+            initialDelaySeconds: 10
+            periodSeconds: 5
+          {{- end }}
+          {{- if .Values.readiness_path }}
+          readinessProbe:
+            httpGet:
+              path: {{ .Values.readiness_path }}
+              port: {{ .Values.port }}
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          {{- end }}
+          {{- if .Values.startup_probe }}
+          startupProbe: {{ .Values.startup_probe | toYaml | nindent 10 }}
+          {{- end }}
       securityContext:
         runAsUser: 1001  # Changed to 1001 as per request
         runAsNonRoot: true
