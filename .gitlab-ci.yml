@@ -102,7 +102,7 @@ modify_yaml:
           echo "that was the file after the first yq"
 
           # yq eval 'select(.spec.template.spec.nodeSelector.type == "tenant_gpu") | del(.spec.template.spec.nodeSelector)' -i "$file"
-          yq eval 'if .spec.template.spec.nodeSelector.type == "tenant_gpu" then del(.spec.template.spec.nodeSelector) else . end' -i "$file"
+          yq eval '(.spec.template.spec.nodeSelector | select(.type == "tenant_gpu")) |= del(.type)' -i "$file"
 
           git diff $file
           echo "that was the file after the second yq"
