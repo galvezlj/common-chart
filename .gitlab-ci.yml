@@ -118,7 +118,7 @@ modify_yaml:
         done
         
         # Commit and push the changes back to the repository
-        git commit -m "Remove GPU tolerations from deployment files"
+        git diff-index --quiet HEAD || git commit -m "Remove GPU tolerations from deployment files"
         git push origin HEAD:"$CI_COMMIT_REF_NAME"
       done
   rules:
