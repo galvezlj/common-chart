@@ -99,17 +99,17 @@ modify_yaml:
 
           git diff $file
 
-          echoe "that was the file after the first yq"
+          echo "that was the file after the first yq"
 
           yq eval 'select(.spec.template.spec.nodeSelector.type == "tenant_gpu") | del(.spec.template.spec.nodeSelector)' -i "$file"
 
           git diff $file
-          echoe "that was the file after the second yq"
+          echo "that was the file after the second yq"
 
           yq eval 'with(.spec.template.spec.containers[]; del(.resources.requests."nvidia.com/gpu") | del(.resources.limits."nvidia.com/gpu"))' -i "$file"
 
           git diff $file
-          echoe "that was the file after the third yq"
+          echo "that was the file after the third yq"
 
           # Optionally, you can add a commit here to save changes before pushing
           git add "$file"
