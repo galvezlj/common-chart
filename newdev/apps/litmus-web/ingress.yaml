@@ -30,7 +30,7 @@ metadata:
 spec:
   ingressClassName: kong-internal
   rules:
-  - host: internal-nlb-1234567890.elb.amazonaws.com
+  - host: cstack-aig-nprd-ki-d3112ee9218214f9.elb.ap-southeast-1.amazonaws.com
     http:
       paths:
       - path: /
