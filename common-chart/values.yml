@@ -7,7 +7,7 @@ path: "/"                             # Path for Ingress routing
 host: "example.com"                   # Host for Ingress rule
 role_arn: "arn:aws:iam::123456789012:role/myapp"  # Full IAM role ARN (overrides dynamic ARN construction)
 ingrs_cls: "kong-alb-default"         # Ingress class name
-apigateway_api: ""                    # API Gateway API ID
+internal_service_name: "myapp-svc"    # Internal service name, used for Kong headers for internal NLB
 env: "dev"
 resources:
   requests:
