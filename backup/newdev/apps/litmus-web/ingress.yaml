@@ -19,3 +19,24 @@ spec:
             name: dev-litmus-web
             port:
               number: 3000
+---
+# Source: common-chart/templates/ingress.yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: dev-litmus-web-internal-nlb
+  annotations:
+    konghq.com/headers: '{"X-Service": ["litmus"]}'
+    nginx.ingress.kubernetes.io/rewrite-target: /
+spec:
+  ingressClassName: kong-internal
+  rules:
+  - http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: dev-litmus-web
+            port:
+              number: 3000
