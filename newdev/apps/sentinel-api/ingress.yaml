@@ -38,4 +38,4 @@ spec:
           service:
             name: dev-sentinel-api
             port:
-              number: 3000
+              number: 8000
