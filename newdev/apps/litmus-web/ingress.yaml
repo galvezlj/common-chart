@@ -26,7 +26,7 @@ kind: Ingress
 metadata:
   name: dev-litmus-web-internal-nlb
   annotations:
-    nginx.ingress.kubernetes.io/rewrite-target: /
+    konghq.com/strip_path: "true"
 spec:
   ingressClassName: kong-internal
   rules:
