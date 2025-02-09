@@ -26,14 +26,13 @@ kind: Ingress
 metadata:
   name: dev-litmus-web-internal-nlb
   annotations:
-    konghq.com/headers: '{"X-Service": ["litmus"]}'
     nginx.ingress.kubernetes.io/rewrite-target: /
 spec:
   ingressClassName: kong-internal
   rules:
   - http:
       paths:
-      - path: /
+      - path: /litmus
         pathType: Prefix
         backend:
           service:

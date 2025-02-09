@@ -26,15 +26,18 @@ kind: Ingress
 metadata:
   name: {{ .Values.name }}-internal-nlb
   annotations:
-    konghq.com/headers: '{"X-Service": ["{{ .Values.internal_service_name }}"]}'
     nginx.ingress.kubernetes.io/rewrite-target: /
 spec:
   ingressClassName: kong-internal
   rules:
   - http:
       paths:
-      - path: {{ .Values.path }}
-        pathType: Prefix
+      - pathType: Prefix
+        {{- if eq .Values.path "/" }}
+        path: /{{ .Values.internal_service_name }}
+        {{- else }}
+        path: /{{ .Values.internal_service_name }}{{ .Values.path }}
+        {{- end }}
         backend:
           service:
             name: {{ .Values.name }}
