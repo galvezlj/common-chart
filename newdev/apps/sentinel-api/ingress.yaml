@@ -19,3 +19,23 @@ spec:
             name: dev-sentinel-api
             port:
               number: 8000
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: dev-sentinel-api-internal
+  annotations:
+    konghq.com/headers: '{"X-Service": ["sentinel"]}'
+    nginx.ingress.kubernetes.io/rewrite-target: /
+spec:
+  ingressClassName: kong-internal
+  rules:
+  - http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: dev-sentinel-api
+            port:
+              number: 3000
