@@ -7,6 +7,7 @@ path: "/"                             # Path for Ingress routing
 host: "example.com"                   # Host for Ingress rule
 role_arn: "arn:aws:iam::123456789012:role/myapp"  # Full IAM role ARN (overrides dynamic ARN construction)
 ingrs_cls: "kong-alb-default"         # Ingress class name
+apigateway_api: ""                    # API Gateway API ID
 env: "dev"
 resources:
   requests:
@@ -15,9 +16,32 @@ resources:
   limits:
     cpu: "200m"
     memory: "400Mi"
-allowed_dests:                        # Allowed destinations for the ServiceEntry resource
-  - "api.example.com"
-  - "services.example.com"
+efs_volume:
+  path: "/common-efs"
+  handle: "fs-123abc::fsap-def456"
+discovery:                            # Allowed destinations for the ServiceEntry resource
+- name: abc
+  location: MESH_INTERNAL
+  hosts:
+  - myapp.myapp.svc.cluster.local
+  ports:
+    - name: http
+      protocol: http
+  resolution: DNS
+  allow:
+  - dev-a
+  - dev-b
+- name: external-whitelist
+  location: MESH_EXTERNAL
+  hosts:
+  - apple.com
+  ports:
+    - name: https
+      protocol: HTTPS
+      number: 443
+  resolution: DNS
+  allow:
+  - "."
 envs:
   REGION: "ap-southeast-1"
   LOG_LEVEL: "warning"
