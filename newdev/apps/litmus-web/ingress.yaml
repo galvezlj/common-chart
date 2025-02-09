@@ -30,10 +30,9 @@ metadata:
 spec:
   ingressClassName: kong-internal
   rules:
-  - host: cstack-aig-nprd-ki-d3112ee9218214f9.elb.ap-southeast-1.amazonaws.com
-    http:
+  - http:
       paths:
-      - path: /
+      - path: /litmus-web
         pathType: Prefix
         backend:
           service:
