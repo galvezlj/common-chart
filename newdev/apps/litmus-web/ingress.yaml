@@ -32,8 +32,8 @@ spec:
   rules:
   - http:
       paths:
-      - path: /litmus
-        pathType: Prefix
+      - pathType: Prefix
+        path: /litmus
         backend:
           service:
             name: dev-litmus-web
