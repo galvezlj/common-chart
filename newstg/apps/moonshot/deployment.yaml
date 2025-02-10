@@ -34,6 +34,8 @@ spec:
               value: "/common-efs/moonshot/data/connectors-endpoints"
             - name: HTML_RESULTS
               value: "/common-efs/moonshot/data/generated-outputs/results/html"
+            - name: LITMUS
+              value: "true"
             - name: LITMUS_ENDPOINT_PARAMETER_PREFIX
               value: "/dsaid/aig/stg/litmus-web/endpoint/"
             - name: LOG_LEVEL
