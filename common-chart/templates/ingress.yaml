@@ -34,9 +34,9 @@ spec:
       paths:
       - pathType: Prefix
         {{- if eq .Values.path "/" }}
-        path: /{{ .Values.internal_service_name }}
+        path: /{{ .Values.env }}/{{ .Values.internal_service_name }}
         {{- else }}
-        path: /{{ .Values.internal_service_name }}{{ .Values.path }}
+        path: /{{ .Values.env }}/{{ .Values.internal_service_name }}{{ .Values.path }}
         {{- end }}
         backend:
           service:
