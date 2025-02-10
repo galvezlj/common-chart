@@ -9,13 +9,13 @@ metadata:
 spec:
   ingressClassName: kong-alb-default
   rules:
-    - host: litmusalb.stg.aiguardian.gov.sg
-      http:
-        paths:
-          - path: /moonshot
-            pathType: Prefix
-            backend:
-              service:
-                name: stg-moonshot
-                port:
-                  number: 5000
+  - host: litmusalb.stg.aiguardian.gov.sg
+    http:
+      paths:
+      - path: /moonshot
+        pathType: Prefix
+        backend:
+          service:
+            name: stg-moonshot
+            port:
+              number: 5000
