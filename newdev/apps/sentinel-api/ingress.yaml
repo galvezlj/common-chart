@@ -32,8 +32,8 @@ spec:
   rules:
   - http:
       paths:
-      - path: /sentinel
-        pathType: Prefix
+      - pathType: Prefix
+        path: /sentinel
         backend:
           service:
             name: dev-sentinel-api
