@@ -6,17 +6,17 @@ metadata:
   name: stg-litmus-web-rds
 spec:
   hosts:
-    - "*.cpacmmgwsybp.ap-southeast-1.rds.amazonaws.com"
-    - "*.cluster-cpacmmgwsybp.ap-southeast-1.rds.amazonaws.com"
-    - "*.cluster-ro-cpacmmgwsybp.ap-southeast-1.rds.amazonaws.com"
+  - "*.cpacmmgwsybp.ap-southeast-1.rds.amazonaws.com"
+  - "*.cluster-cpacmmgwsybp.ap-southeast-1.rds.amazonaws.com"
+  - "*.cluster-ro-cpacmmgwsybp.ap-southeast-1.rds.amazonaws.com"
   ports:
-    - name: postgresql
-      number: 5432
-      protocol: TCP
+  - name: postgresql
+    number: 5432
+    protocol: TCP
   resolution: NONE
   location: MESH_EXTERNAL
   exportTo:
-    - "."
+  - "."
 ---
 # Source: common-chart/templates/serviceentry.yaml
 apiVersion: networking.istio.io/v1beta1
@@ -25,13 +25,13 @@ metadata:
   name: stg-litmus-web-moonshot
 spec:
   hosts:
-    - "stg-moonshot.stg-moonshot.svc.cluster.local"
-    - "stg-moonshot-s.stg-moonshot.svc.cluster.local"
+  - "stg-moonshot.stg-moonshot.svc.cluster.local"
+  - "stg-moonshot-s.stg-moonshot.svc.cluster.local"
   ports:
-    - name: postgresql
-      number: 5000
-      protocol: http
+  - name: postgresql
+    number: 5000
+    protocol: http
   resolution: DNS
   location: MESH_INTERNAL
   exportTo:
-    - "."
+  - "."
