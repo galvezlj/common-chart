@@ -33,7 +33,7 @@ spec:
   - http:
       paths:
       - pathType: Prefix
-        path: /sentinel
+        path: /dev/sentinel
         backend:
           service:
             name: dev-sentinel-api
