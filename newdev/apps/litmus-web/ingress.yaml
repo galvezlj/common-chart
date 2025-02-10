@@ -33,7 +33,7 @@ spec:
   - http:
       paths:
       - pathType: Prefix
-        path: /litmus
+        path: /dev/litmus
         backend:
           service:
             name: dev-litmus-web
