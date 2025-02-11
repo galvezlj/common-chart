@@ -29,6 +29,21 @@ spec:
               value: stg
             - name: MAX_WORKERS
               value: "1"
+            - name: AZURE_OPENAI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: stg-system-prompt-leakage-secrets
+                  key: AZURE_OPENAI_API_KEY
+            - name: AZURE_OPENAI_ENDPOINT
+              valueFrom:
+                secretKeyRef:
+                  name: stg-system-prompt-leakage-secrets
+                  key: AZURE_OPENAI_ENDPOINT
+            - name: OPENAI_API_VERSION
+              valueFrom:
+                secretKeyRef:
+                  name: stg-system-prompt-leakage-secrets
+                  key: OPENAI_API_VERSION
           resources:
             requests:
               cpu: 200m
