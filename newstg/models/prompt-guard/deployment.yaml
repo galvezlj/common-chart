@@ -14,12 +14,6 @@ spec:
       labels:
         app: stg-prompt-guard
     spec:
-      nodeSelector:
-        type: tenant_gpu
-      tolerations:
-        - key: nvidia.com/gpu
-          operator: Exists
-          effect: NoSchedule
       containers:
         - name: stg-prompt-guard
           image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/prompt-guard:latest-gpu
@@ -39,12 +33,9 @@ spec:
             requests:
               cpu: 1000m
               memory: 2Gi
-              ephemeral-storage: "2Gi"
             limits:
               cpu: 2000m
               memory: 4Gi
-              ephemeral-storage: "4Gi"
-              nvidia.com/gpu: 1
           ports:
             - containerPort: 8000
           securityContext:
