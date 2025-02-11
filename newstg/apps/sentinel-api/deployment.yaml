@@ -14,7 +14,7 @@ spec:
       labels:
         app: stg-sentinel-api
     spec:
-      replicas: 
+      replicas:
       containers:
         - name: stg-sentinel-api
           image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:fb088b92
@@ -66,3 +66,4 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       serviceAccountName: stg-sentinel-api
+      nodeSelector: null
