@@ -7,9 +7,7 @@ namespace: stg-system-prompt-leakage
 resources:
   - deployment.yaml
   - service.yaml
-  - egress.yaml
   - ingress.yaml
-  - secrets.yaml
   - serviceaccount.yaml
   - serviceentry.yaml
   - istio.yaml
