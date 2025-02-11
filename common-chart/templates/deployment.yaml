@@ -12,6 +12,9 @@ spec:
       labels:
         app: {{ .Values.name }}
     spec:
+      {{- if .Values.replicas }}
+      replicas: {{ .Values.replicas }}
+      {{- end }}
       {{- if .Values.resources.limits.gpu }}
       nodeSelector:
         type: tenant_gpu
@@ -41,6 +44,15 @@ spec:
             {{- range $key, $value := .Values.envs }}
             - name: {{ $key }}
               value: {{ quote $value }}
+            {{- end }}
+            {{- if .Values.secrets }}
+            {{- range $index, $entry := .Values.secrets }}
+            - name: {{ $entry.name }}
+              valueFrom:
+                secretKeyRef:
+                  name: {{ $.Values.name }}-secrets
+                  key: {{ $entry.name }}
+            {{- end }}
             {{- end }}
           resources:
             requests:

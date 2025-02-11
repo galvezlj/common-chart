@@ -9,6 +9,7 @@ role_arn: "arn:aws:iam::123456789012:role/myapp"  # Full IAM role ARN (overrides
 ingrs_cls: "kong-alb-default"         # Ingress class name
 internal_service_name: "myapp-svc"    # Internal service name, used for Kong headers for internal NLB
 env: "dev"
+replicas: 2                           # Number of replicas for the app
 resources:
   requests:
     cpu: "100m"
@@ -42,6 +43,13 @@ discovery:                            # Allowed destinations for the ServiceEntr
   resolution: DNS
   allow:
   - "."
+secrets:
+  - name: OPENAI_API_KEY
+    key: /path/to/openai/creds
+    property: OPENAI_API_KEY
+  - name: OPENAI_API_VERSION
+    key: /path/to/openai/creds
+    property: OPENAI_API_VERSION
 envs:
   REGION: "ap-southeast-1"
   LOG_LEVEL: "warning"
