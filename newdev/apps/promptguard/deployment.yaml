@@ -14,6 +14,7 @@ spec:
       labels:
         app: dev-promptguard
     spec:
+      replicas: 
       containers:
         - name: dev-promptguard
           image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/promptguard:v0.0.1
@@ -24,7 +25,7 @@ spec:
             - name: APP_PORT
               value: "8000"
             - name: BASE_PATH
-              value: "/predict"  # Set BASE_PATH based on the input path
+              value: "/predict" # Set BASE_PATH based on the input path
             - name: ENV
               value: dev
           resources:
@@ -44,7 +45,7 @@ spec:
             privileged: false
             readOnlyRootFilesystem: false
       securityContext:
-        runAsUser: 1001  # Changed to 1001 as per request
+        runAsUser: 1001 # Changed to 1001 as per request
         runAsNonRoot: true
         seccompProfile:
           type: RuntimeDefault
