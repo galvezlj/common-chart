@@ -17,7 +17,7 @@ spec:
       replicas: 
       containers:
         - name: dev-litmus-web
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:58c6c1af
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:70592f5a
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
@@ -49,12 +49,31 @@ spec:
               value: "600"
             - name: MOONSHOT_URL
               value: "http://dev-moonshot.dev-moonshot.svc.cluster.local:5000"
+            - name: NEXT_PUBLIC_AUTH_LOGIN_URL
+              value: "https://login.microsoftonline.com/db5e17b0-dc06-468e-a1ca-956f989dfdd2/oauth2/v2.0/authorize?client_id=27ad3ced-6ea2-4ced-a928-fa622de9a011&response_type=code&scope=openid%20profile%20email%20offline_access&code_challenge_method=S256"
+            - name: NEXT_PUBLIC_AUTH_REDIRECT_URI
+              value: "https://litmus.dev.aiguardian.gov.sg/techpass-redirect-login"
             - name: NODE_ENV
               value: "production"
             - name: TEST_API_KEY
               value: "D55C03BBF1364DC6B0F347D67DCD84CF"
             - name: UAM_DB_SECRET
               value: "/dsaid/aig/dev/litmus-web/db/uam"
+            - name: AUTH_DIRECTORY_ID
+              valueFrom:
+                secretKeyRef:
+                  name: dev-litmus-web-secrets
+                  key: AUTH_DIRECTORY_ID
+            - name: AUTH_CLIENT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: dev-litmus-web-secrets
+                  key: AUTH_CLIENT_ID
+            - name: AUTH_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: dev-litmus-web-secrets
+                  key: AUTH_CLIENT_SECRET
           resources:
             requests:
               cpu: 100m
