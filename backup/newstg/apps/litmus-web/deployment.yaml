@@ -14,9 +14,10 @@ spec:
       labels:
         app: stg-litmus-web
     spec:
+      replicas: 
       containers:
         - name: stg-litmus-web
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:ac1e1539
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:e01629ba
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
@@ -32,8 +33,6 @@ spec:
               value: stg
             - name: AWS_REGION
               value: "ap-southeast-1"
-            - name: BASE_URL
-              value: "https://litmus.stg.aiguardian.gov.sg"
             - name: LITMUS_DB_SECRET
               value: "/dsaid/aig/stg/litmus-web/db/litmus"
             - name: LITMUS_ENDPOINT_PARAMETER_PREFIX
@@ -48,12 +47,33 @@ spec:
               value: "600"
             - name: MOONSHOT_URL
               value: "http://stg-moonshot.stg-moonshot.svc.cluster.local:5000"
+            - name: NEXT_PUBLIC_AUTH_LOGIN_URL
+              value: "https://login.microsoftonline.com/db5e17b0-dc06-468e-a1ca-956f989dfdd2/oauth2/v2.0/authorize?client_id=27ad3ced-6ea2-4ced-a928-fa622de9a011&response_type=code&scope=openid%20profile%20email%20offline_access&code_challenge_method=S256"
+            - name: NEXT_PUBLIC_AUTH_REDIRECT_PATH
+              value: "/auth/techpass/callback"
+            - name: NEXT_PUBLIC_BASE_URL
+              value: "https://litmus.stg.aiguardian.gov.sg"
             - name: NODE_ENV
               value: "production"
             - name: TEST_API_KEY
               value: "D55C03BBF1364DC6B0F347D67DCD84CF"
             - name: UAM_DB_SECRET
               value: "/dsaid/aig/stg/litmus-web/db/uam"
+            - name: AUTH_DIRECTORY_ID
+              valueFrom:
+                secretKeyRef:
+                  name: stg-litmus-web-secrets
+                  key: AUTH_DIRECTORY_ID
+            - name: AUTH_CLIENT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: stg-litmus-web-secrets
+                  key: AUTH_CLIENT_ID
+            - name: AUTH_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: stg-litmus-web-secrets
+                  key: AUTH_CLIENT_SECRET
           resources:
             requests:
               cpu: 100m
