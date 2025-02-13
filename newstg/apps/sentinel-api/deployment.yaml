@@ -14,7 +14,7 @@ spec:
       labels:
         app: stg-sentinel-api
     spec:
-      replicas:
+      replicas: 
       containers:
         - name: stg-sentinel-api
           image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:cb9e8acc
@@ -49,8 +49,8 @@ spec:
               cpu: 100m
               memory: 200Mi
             limits:
-              cpu: 1000m
-              memory: 2000Mi
+              cpu: 200m
+              memory: 400Mi
           ports:
             - containerPort: 8000
           securityContext:
@@ -66,4 +66,3 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       serviceAccountName: stg-sentinel-api
-      nodeSelector: null

@@ -80,4 +80,3 @@ spec:
         - name: stg-litmus-web
           persistentVolumeClaim:
             claimName: stg-litmus-web
-      nodeSelector: null
