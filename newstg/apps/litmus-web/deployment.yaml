@@ -14,7 +14,7 @@ spec:
       labels:
         app: stg-litmus-web
     spec:
-      replicas: 
+      replicas:
       containers:
         - name: stg-litmus-web
           image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:080a62fb
@@ -100,3 +100,4 @@ spec:
         - name: stg-litmus-web
           persistentVolumeClaim:
             claimName: stg-litmus-web
+      nodeSelector: null
