@@ -49,8 +49,8 @@ spec:
               cpu: 100m
               memory: 200Mi
             limits:
-              cpu: 200m
-              memory: 400Mi
+              cpu: 1000m
+              memory: 2Gi
           ports:
             - containerPort: 8000
           securityContext:
