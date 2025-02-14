@@ -48,7 +48,7 @@ spec:
             - name: MOONSHOT_URL
               value: "http://dev-moonshot.dev-moonshot.svc.cluster.local:5000"
             - name: NEXT_PUBLIC_AUTH_LOGIN_URL
-              value: "https://login.microsoftonline.com/db5e17b0-dc06-468e-a1ca-956f989dfdd2/oauth2/v2.0/authorize?client_id=27ad3ced-6ea2-4ced-a928-fa622de9a011&response_type=code&scope=openid%20profile%20email%20offline_access&code_challenge_method=S256"
+              value: "https://login.microsoftonline.com/db5e17b0-dc06-468e-a1ca-956f989dfdd2/oauth2/v2.0/authorize?client_id=25d078ae-fc28-4849-bbff-52692b3aef50&response_type=code&scope=openid%20profile%20email%20offline_access&code_challenge_method=S256"
             - name: NEXT_PUBLIC_AUTH_REDIRECT_PATH
               value: "/auth/techpass/callback"
             - name: NEXT_PUBLIC_BASE_URL
