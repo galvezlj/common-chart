@@ -9,6 +9,7 @@ spec:
   - "*.cpacmmgwsybp.ap-southeast-1.rds.amazonaws.com"
   - "*.cluster-cpacmmgwsybp.ap-southeast-1.rds.amazonaws.com"
   - "*.cluster-ro-cpacmmgwsybp.ap-southeast-1.rds.amazonaws.com"
+  - "login.microsoftonline.com"
   ports:
   - name: postgresql
     number: 5432
