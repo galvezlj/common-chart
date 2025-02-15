@@ -17,7 +17,7 @@ spec:
       replicas: 
       containers:
         - name: dev-litmus-web
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:d83a4bee
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:dbbe2998
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
@@ -52,7 +52,7 @@ spec:
             - name: NEXT_PUBLIC_AUTH_REDIRECT_PATH
               value: "/auth/techpass/callback"
             - name: NEXT_PUBLIC_BASE_URL
-              value: "https://litmus.dev.aiguardian.gov.sg"
+              value: "https://litmus.stg.aiguardian.gov.sg"
             - name: NODE_ENV
               value: "production"
             - name: TEST_API_KEY
