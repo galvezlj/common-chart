@@ -1,13 +1,4 @@
 ---
-apiVersion: configuration.konghq.com/v1
-kind: KongIngress
-metadata:
-  name: update-headers
-route:
-  headers:
-    x-forwaded-for: 
-    - litmus.dev.aiguardian.gov.sg
----
 # Source: common-chart/templates/ingress.yaml
 apiVersion: networking.k8s.io/v1
 kind: Ingress
@@ -15,7 +6,6 @@ metadata:
   name: dev-litmus-web
   annotations:
     konghq.com/strip-path: "true"
-    konghq.com/override : update-headers
 spec:
   ingressClassName: kong-alb-default
   rules:
