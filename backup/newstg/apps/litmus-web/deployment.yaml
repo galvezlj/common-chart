@@ -17,7 +17,7 @@ spec:
       replicas: 
       containers:
         - name: stg-litmus-web
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:239d1643
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:06f42f18
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
@@ -48,7 +48,7 @@ spec:
             - name: MOONSHOT_URL
               value: "http://stg-moonshot.stg-moonshot.svc.cluster.local:5000"
             - name: NEXT_PUBLIC_AUTH_LOGIN_URL
-              value: "https://login.microsoftonline.com/db5e17b0-dc06-468e-a1ca-956f989dfdd2/oauth2/v2.0/authorize?client_id=27ad3ced-6ea2-4ced-a928-fa622de9a011&response_type=code&scope=openid%20profile%20email%20offline_access&code_challenge_method=S256"
+              value: "https://login.microsoftonline.com/{directoryId}/oauth2/v2.0/authorize?client_id={clientId}&response_type=code&scope=openid%20profile%20email%20offline_access&code_challenge_method=S256&redirect_uri={redirectUri}&code_challenge={codeChallenge}&state={state}"
             - name: NEXT_PUBLIC_AUTH_REDIRECT_PATH
               value: "/auth/techpass/callback"
             - name: NEXT_PUBLIC_BASE_URL
