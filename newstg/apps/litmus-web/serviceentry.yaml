@@ -3,6 +3,23 @@
 apiVersion: networking.istio.io/v1beta1
 kind: ServiceEntry
 metadata:
+  name: stg-litmus-web-azuread
+spec:
+  hosts:
+    - "login.microsoftonline.com"
+  ports:
+  - name: https-443
+    number: 443
+    protocol: https
+  resolution: NONE
+  location: MESH_EXTERNAL
+  exportTo:
+  - "."
+---
+# Source: common-chart/templates/serviceentry.yaml
+apiVersion: networking.istio.io/v1beta1
+kind: ServiceEntry
+metadata:
   name: stg-litmus-web-rds
 spec:
   hosts:
