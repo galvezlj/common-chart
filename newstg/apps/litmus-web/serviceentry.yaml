@@ -6,7 +6,7 @@ metadata:
   name: stg-litmus-web-azuread
 spec:
   hosts:
-    - "login.microsoftonline.com"
+  - "login.microsoftonline.com"
   ports:
   - name: https-443
     number: 443
@@ -26,7 +26,6 @@ spec:
   - "*.cpacmmgwsybp.ap-southeast-1.rds.amazonaws.com"
   - "*.cluster-cpacmmgwsybp.ap-southeast-1.rds.amazonaws.com"
   - "*.cluster-ro-cpacmmgwsybp.ap-southeast-1.rds.amazonaws.com"
-  - "login.microsoftonline.com"
   ports:
   - name: postgresql
     number: 5432
