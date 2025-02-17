@@ -76,4 +76,3 @@ spec:
         - name: stg-moonshot
           persistentVolumeClaim:
             claimName: stg-moonshot
-      nodeSelector: null
