@@ -17,7 +17,7 @@ spec:
       replicas: 
       containers:
         - name: stg-litmus-web
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:ff1f8745
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:237022dc
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
