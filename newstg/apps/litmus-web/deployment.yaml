@@ -23,6 +23,8 @@ spec:
             - mountPath: /common-efs
               name: stg-litmus-web
           env:
+            - name: ENV
+              value: dev
             - name: APP_NAME
               value: stg-litmus-web
             - name: APP_PORT
