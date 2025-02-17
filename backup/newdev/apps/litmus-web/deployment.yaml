@@ -17,7 +17,7 @@ spec:
       replicas: 
       containers:
         - name: dev-litmus-web
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:237022dc
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:322d443d
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
@@ -31,6 +31,8 @@ spec:
               value: "/" # Set BASE_PATH based on the input path
             - name: ENV
               value: dev
+            - name: ALLOWED_ORIGINS
+              value: "*.aiguardian.gov.sg"
             - name: AWS_REGION
               value: "ap-southeast-1"
             - name: LITMUS_DB_SECRET
