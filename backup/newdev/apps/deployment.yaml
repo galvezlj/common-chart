@@ -3,38 +3,40 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: dev-promptguard
+  name: dev-tester-api
 spec:
   revisionHistoryLimit: 1
   selector:
     matchLabels:
-      app: dev-promptguard
+      app: dev-tester-api
   template:
     metadata:
       labels:
-        app: dev-promptguard
+        app: dev-tester-api
     spec:
       replicas: 
       containers:
-        - name: dev-promptguard
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/promptguard:v0.0.1
+        - name: dev-tester-api
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/devops/iac-tools-aws-n-test-server:v0.0.16
           imagePullPolicy: IfNotPresent
           env:
             - name: APP_NAME
-              value: dev-promptguard
+              value: dev-tester-api
             - name: APP_PORT
               value: "8000"
             - name: BASE_PATH
-              value: "/predict" # Set BASE_PATH based on the input path
+              value: "/tester" # Set BASE_PATH based on the input path
             - name: ENV
               value: dev
+            - name: LOG_LEVEL
+              value: "DEBUG"
           resources:
             requests:
-              cpu: 500m
-              memory: 1Gi
+              cpu: 100m
+              memory: 200Mi
             limits:
-              cpu: 1000m
-              memory: 2Gi
+              cpu: 200m
+              memory: 400Mi
           ports:
             - containerPort: 8000
           securityContext:
@@ -49,4 +51,4 @@ spec:
         runAsNonRoot: true
         seccompProfile:
           type: RuntimeDefault
-      serviceAccountName: dev-promptguard
+      serviceAccountName: dev-tester-api

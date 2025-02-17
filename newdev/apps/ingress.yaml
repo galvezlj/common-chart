@@ -3,7 +3,7 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: dev-moonshot
+  name: dev-tester-api
   annotations:
     konghq.com/strip-path: "true"
 spec:
@@ -12,10 +12,10 @@ spec:
   - host: litmusalb.dev.aiguardian.gov.sg
     http:
       paths:
-      - path: /moonshot
+      - path: /tester
         pathType: Prefix
         backend:
           service:
-            name: dev-moonshot
+            name: dev-tester-api
             port:
-              number: 5000
+              number: 8000
