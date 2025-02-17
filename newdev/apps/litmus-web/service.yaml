@@ -1,0 +1,13 @@
+---
+# Source: common-chart/templates/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: dev-litmus-web
+spec:
+  selector:
+    app: dev-litmus-web
+  ports:
+  - protocol: TCP
+    port: 3000
+    targetPort: 3000
