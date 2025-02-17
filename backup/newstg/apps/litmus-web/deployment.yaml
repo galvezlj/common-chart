@@ -17,7 +17,7 @@ spec:
       replicas: 
       containers:
         - name: stg-litmus-web
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:322d443d
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:06178a42
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
@@ -32,7 +32,7 @@ spec:
             - name: ENV
               value: stg
             - name: ALLOWED_ORIGINS
-              value: "*.aiguardian.gov.sg"
+              value: "*.dev.aiguardian.gov.sg,*.stg.aiguardian.gov.sg,*.aiguardian.gov.sg"
             - name: AWS_REGION
               value: "ap-southeast-1"
             - name: LITMUS_DB_SECRET
