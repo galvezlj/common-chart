@@ -3,7 +3,7 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: dev-tester-api
+  name: dev-tester
   annotations:
     konghq.com/strip-path: "true"
 spec:
@@ -16,6 +16,6 @@ spec:
         pathType: Prefix
         backend:
           service:
-            name: dev-tester-api
+            name: dev-tester
             port:
               number: 8000

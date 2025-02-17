@@ -3,25 +3,25 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: dev-tester-api
+  name: dev-tester
 spec:
   revisionHistoryLimit: 1
   selector:
     matchLabels:
-      app: dev-tester-api
+      app: dev-tester
   template:
     metadata:
       labels:
-        app: dev-tester-api
+        app: dev-tester
     spec:
       replicas: 
       containers:
-        - name: dev-tester-api
+        - name: dev-tester
           image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/devops/iac-tools-aws-n-test-server:v0.0.16
           imagePullPolicy: IfNotPresent
           env:
             - name: APP_NAME
-              value: dev-tester-api
+              value: dev-tester
             - name: APP_PORT
               value: "8000"
             - name: BASE_PATH
@@ -51,4 +51,4 @@ spec:
         runAsNonRoot: true
         seccompProfile:
           type: RuntimeDefault
-      serviceAccountName: dev-tester-api
+      serviceAccountName: dev-tester
