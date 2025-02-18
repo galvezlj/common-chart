@@ -12,7 +12,7 @@ spec:
       labels:
         app: {{ .Values.name }}
     spec:
-      {{- if (ge (int .Values.replicas) 0) }}
+      {{- if (gt (int .Values.replicas) 0) }}
       replicas: {{ .Values.replicas }}
       {{- end }}
       {{- if .Values.resources.limits.gpu }}
