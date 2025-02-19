@@ -14,10 +14,9 @@ spec:
       labels:
         app: dev-tester
     spec:
-      replicas: 
       containers:
         - name: dev-tester
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/devops/iac-tools-aws-n-test-server:v0.0.27
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/devops/iac-tools-aws-n-test-server:v0.0.16
           imagePullPolicy: IfNotPresent
           env:
             - name: APP_NAME
