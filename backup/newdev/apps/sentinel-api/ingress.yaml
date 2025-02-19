@@ -9,6 +9,26 @@ metadata:
 spec:
   ingressClassName: kong-alb-default
   rules:
+  - host: sentinelalb.dev.aiguardian.gov.sg
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: dev-sentinel-api
+            port:
+              number: 8000
+  - host: sentinel.dev.aiguardian.gov.sg
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: dev-sentinel-api
+            port:
+              number: 8000
 ---
 # Source: common-chart/templates/ingress.yaml
 apiVersion: networking.k8s.io/v1
