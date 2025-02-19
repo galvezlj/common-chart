@@ -14,11 +14,10 @@ spec:
       labels:
         app: dev-litmus-web
     spec:
-      replicas: 
       containers:
         - name: dev-litmus-web
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:latest
-          imagePullPolicy: Always
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:382f40d4
+          imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
               name: dev-litmus-web
