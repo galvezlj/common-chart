@@ -8,16 +8,18 @@ metadata:
 spec:
   ingressClassName: {{ .Values.ingrs_cls }}
   rules:
-  - host: {{ .Values.host }}
+  {{- range .Values.domains }}
+  - host: {{ . }}
     http:
       paths:
-      - path: {{ .Values.path }}
+      - path: {{ $.Values.path }}
         pathType: Prefix
         backend:
           service:
-            name: {{ .Values.name }}
+            name: {{ $.Values.name }}
             port:
-              number: {{ .Values.port }}
+              number: {{ $.Values.port }}
+  {{- end }}
 {{- end }}
 ---
 {{- if .Values.internal_service_name }}
