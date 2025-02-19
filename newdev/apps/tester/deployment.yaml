@@ -20,7 +20,7 @@ spec:
           imagePullPolicy: IfNotPresent
           env:
             - name: APP_NAME
-              value: dev-tester
+              value: tester
             - name: APP_PORT
               value: "8000"
             - name: BASE_PATH
