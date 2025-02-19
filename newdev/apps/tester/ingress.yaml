@@ -17,3 +17,14 @@ spec:
             name: dev-tester
             port:
               number: 8000
+  - host: litmus.dev.aiguardian.gov.sg
+    http:
+      paths:
+      - path: /tester
+        pathType: Prefix
+        backend:
+          service:
+            name: dev-tester
+            port:
+              number: 8000
+
