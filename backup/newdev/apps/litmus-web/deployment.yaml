@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: dev-litmus-web
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:382f40d4
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:a7503b09
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
@@ -32,8 +32,14 @@ spec:
               value: dev
             - name: ALLOWED_ORIGINS
               value: "*.dev.aiguardian.gov.sg,*.stg.aiguardian.gov.sg,*.aiguardian.gov.sg"
+            - name: AUTH_LOGIN_URL
+              value: "https://login.microsoftonline.com/{directoryId}/oauth2/v2.0/authorize?client_id={clientId}&response_type=code&scope=openid%20profile%20email%20offline_access&code_challenge_method=S256&redirect_uri={redirectUri}&code_challenge={codeChallenge}&state={state}"
+            - name: AUTH_REDIRECT_PATH
+              value: "/auth/techpass/callback"
             - name: AWS_REGION
               value: "ap-southeast-1"
+            - name: BASE_URL
+              value: "https://litmus.dev.aiguardian.gov.sg"
             - name: LITMUS_DB_SECRET
               value: "/dsaid/aig/dev/litmus-web/db/litmus"
             - name: LITMUS_ENDPOINT_PARAMETER_PREFIX
@@ -48,12 +54,6 @@ spec:
               value: "600"
             - name: MOONSHOT_URL
               value: "http://dev-moonshot.dev-moonshot.svc.cluster.local:5000"
-            - name: NEXT_PUBLIC_AUTH_LOGIN_URL
-              value: "https://login.microsoftonline.com/{directoryId}/oauth2/v2.0/authorize?client_id={clientId}&response_type=code&scope=openid%20profile%20email%20offline_access&code_challenge_method=S256&redirect_uri={redirectUri}&code_challenge={codeChallenge}&state={state}"
-            - name: NEXT_PUBLIC_AUTH_REDIRECT_PATH
-              value: "/auth/techpass/callback"
-            - name: NEXT_PUBLIC_BASE_URL
-              value: "https://litmus.dev.aiguardian.gov.sg"
             - name: NODE_ENV
               value: "production"
             - name: TEST_API_KEY
