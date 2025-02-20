@@ -51,7 +51,7 @@ spec:
             - name: MOONSHOT_RESULTS_DIR
               value: "/common-efs/moonshot/data/generated-outputs/results"
             - name: MOONSHOT_RUN_TIMEOUT
-              value: "600"
+              value: "180"
             - name: MOONSHOT_URL
               value: "http://dev-moonshot.dev-moonshot.svc.cluster.local:5000"
             - name: NODE_ENV
