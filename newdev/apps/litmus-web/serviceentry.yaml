@@ -39,16 +39,15 @@ spec:
 apiVersion: networking.istio.io/v1beta1
 kind: ServiceEntry
 metadata:
-  name: dev-litmus-web-moonshot
+  name: dev-litmus-web-litmus-web
 spec:
   hosts:
-  - "dev-moonshot.dev-moonshot.svc.cluster.local"
-  - "dev-moonshot-s.dev-moonshot.svc.cluster.local"
+  - "dev-litmus-web.dev-litmus-web.svc.cluster.local"
   ports:
-  - name: http-5000
-    number: 5000
+  - name: http
+    number: 3000
     protocol: http
   resolution: DNS
   location: MESH_INTERNAL
   exportTo:
-  - "."
+  - dev-moonshot
