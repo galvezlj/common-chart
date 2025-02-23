@@ -44,8 +44,6 @@ spec:
               value: "dummy"
             - name: REGION
               value: "ap-southeast-1"
-            - name: REJECTION_FILTERS
-              value: "Azure OpenAI's content management policy|our content filtering policies"
             - name: RESULTS
               value: "/common-efs/moonshot/data/generated-outputs/results"
             - name: SENTINEL_API_KEY
