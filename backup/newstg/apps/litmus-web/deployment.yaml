@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: stg-litmus-web
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:7a9f7f75
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:ea039ffc
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
@@ -46,8 +46,8 @@ spec:
               value: "/dsaid/aig/stg/litmus-web/endpoint/"
             - name: LOG_LEVEL
               value: "DEBUG"
-            - name: MOONSHOT_CONNECTORS_ENDPOINTS_DIR
-              value: "/common-efs/moonshot/data/connectors-endpoints"
+            - name: MOONSHOT_DATA_DIR
+              value: "/common-efs/moonshot/data"
             - name: MOONSHOT_RESULTS_DIR
               value: "/common-efs/moonshot/data/generated-outputs/results"
             - name: MOONSHOT_RUN_TIMEOUT
@@ -56,8 +56,6 @@ spec:
               value: "http://stg-moonshot.stg-moonshot.svc.cluster.local:5000"
             - name: NODE_ENV
               value: "production"
-            - name: TEST_API_KEY
-              value: "D55C03BBF1364DC6B0F347D67DCD84CF"
             - name: UAM_DB_SECRET
               value: "/dsaid/aig/stg/litmus-web/db/uam"
             - name: AUTH_DIRECTORY_ID

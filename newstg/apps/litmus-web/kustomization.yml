@@ -13,3 +13,4 @@ resources:
   - persistentvolumeclaim.yaml
   - secrets.yaml
   - serviceentry.yaml
+  - istio.yaml

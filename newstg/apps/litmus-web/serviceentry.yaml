@@ -39,16 +39,15 @@ spec:
 apiVersion: networking.istio.io/v1beta1
 kind: ServiceEntry
 metadata:
-  name: stg-litmus-web-moonshot
+  name: stg-litmus-web-litmus-web
 spec:
   hosts:
-  - "stg-moonshot.stg-moonshot.svc.cluster.local"
-  - "stg-moonshot-s.stg-moonshot.svc.cluster.local"
+  - "stg-litmus-web.stg-litmus-web.svc.cluster.local"
   ports:
-  - name: postgresql
-    number: 5000
+  - name: http
+    number: 3000
     protocol: http
   resolution: DNS
   location: MESH_INTERNAL
   exportTo:
-  - "."
+  - stg-moonshot
