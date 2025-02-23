@@ -24,6 +24,8 @@ metadata:
 spec:
   hosts:
   - "*.sg"
+  - "*.openai.azure.com"
+  - "digiwork-lta.net"
   ports:
   - name: https
     number: 443

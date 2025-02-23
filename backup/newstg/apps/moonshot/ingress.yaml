@@ -5,11 +5,21 @@ kind: Ingress
 metadata:
   name: stg-moonshot
   annotations:
-    nginx.ingress.kubernetes.io/rewrite-target: /
+    konghq.com/strip-path: "true"
 spec:
   ingressClassName: kong-alb-default
   rules:
   - host: litmusalb.stg.aiguardian.gov.sg
+    http:
+      paths:
+      - path: /moonshot
+        pathType: Prefix
+        backend:
+          service:
+            name: stg-moonshot
+            port:
+              number: 5000
+  - host: litmus.stg.aiguardian.gov.sg
     http:
       paths:
       - path: /moonshot
