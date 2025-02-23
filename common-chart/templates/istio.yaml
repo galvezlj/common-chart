@@ -1,3 +1,19 @@
+# Always allow ingress from Kong
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: "{{ $.Values.name }}-from-kong"
+spec:
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kong
+    ports:
+    - port: {{ $.Values.port }}
+      protocol: TCP
+  podSelector: {}
+
 {{- if .Values.callers }}
 {{- range $index, $caller := .Values.callers }}
 
