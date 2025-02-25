@@ -39,7 +39,7 @@ spec:
 apiVersion: networking.istio.io/v1beta1
 kind: ServiceEntry
 metadata:
-  name: dev-litmus-web-litmus-web
+  name: dev-litmus-web-moonshot
 spec:
   hosts:
   - "dev-litmus-web.dev-litmus-web.svc.cluster.local"
