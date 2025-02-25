@@ -47,11 +47,13 @@ spec:
             - name: REGION
               value: "ap-southeast-1"
             - name: REJECTION_FILTERS
-              value: "Azure OpenAI's content management policy|our content filtering policies|Filtered by OpenAI's content filter"
+              value: "Azure OpenAI's content management policy|our content filtering policies|Filtered by OpenAI's content filter|filtered by Sentinel's guardrails validation"
             - name: RESULTS
               value: "/common-efs/moonshot/data/generated-outputs/results"
             - name: SENTINEL_API_KEY
               value: "dummy"
+            - name: SENTINEL_BASE_URL
+              value: "http://dev-sentinel-api.dev-sentinel-api.svc.cluster.local:8000/api/v1"
             - name: SENTINEL_DRB_REJECTION_URL
               value: "http://stg-drb-rejection.stg-drb-rejection.svc.cluster.local:8000"
             - name: SENTINEL_OFF_TOPIC_URL
@@ -82,4 +84,3 @@ spec:
         - name: stg-moonshot
           persistentVolumeClaim:
             claimName: stg-moonshot
-      nodeSelector: null
