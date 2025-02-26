@@ -14,10 +14,9 @@ spec:
       labels:
         app: stg-sentinel-api
     spec:
-      replicas: 
       containers:
         - name: stg-sentinel-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:cb9e8acc
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:36b76311
           imagePullPolicy: IfNotPresent
           env:
             - name: APP_NAME
@@ -49,8 +48,8 @@ spec:
               cpu: 100m
               memory: 200Mi
             limits:
-              cpu: 200m
-              memory: 400Mi
+              cpu: 1000m
+              memory: 2Gi
           ports:
             - containerPort: 8000
           securityContext:

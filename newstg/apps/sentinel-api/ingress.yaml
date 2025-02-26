@@ -19,6 +19,16 @@ spec:
             name: stg-sentinel-api
             port:
               number: 8000
+  - host: sentinel.stg.aiguardian.gov.sg
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: stg-sentinel-api
+            port:
+              number: 8000
 ---
 # Source: common-chart/templates/ingress.yaml
 apiVersion: networking.k8s.io/v1
