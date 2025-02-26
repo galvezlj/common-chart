@@ -5,7 +5,7 @@ kind: Ingress
 metadata:
   name: stg-drb-rejection
   annotations:
-    nginx.ingress.kubernetes.io/rewrite-target: /
+    konghq.com/strip-path: "true"
 spec:
   ingressClassName: kong-alb-default
   rules:
