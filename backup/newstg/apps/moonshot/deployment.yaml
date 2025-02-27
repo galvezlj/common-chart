@@ -32,6 +32,8 @@ spec:
               value: stg
             - name: CONNECTORS_ENDPOINTS
               value: "/common-efs/moonshot/data/connectors-endpoints"
+            - name: DEFAULT_SENTINEL_GUARDRAILS
+              value: "{\"lionguard\": {}, \"aws/prompt_attack\": {}, \"off-topic\": {}}"
             - name: HTML_RESULTS
               value: "/common-efs/moonshot/data/generated-outputs/results/html"
             - name: LITMUS
@@ -53,7 +55,7 @@ spec:
             - name: SENTINEL_API_KEY
               value: "dummy"
             - name: SENTINEL_BASE_URL
-              value: "http://dev-sentinel-api.dev-sentinel-api.svc.cluster.local:8000/api/v1"
+              value: "http://stg-sentinel-api.stg-sentinel-api.svc.cluster.local:8000"
             - name: SENTINEL_DRB_REJECTION_URL
               value: "http://stg-drb-rejection.stg-drb-rejection.svc.cluster.local:8000"
             - name: SENTINEL_OFF_TOPIC_URL
