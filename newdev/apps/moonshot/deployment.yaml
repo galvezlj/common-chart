@@ -33,7 +33,7 @@ spec:
             - name: CONNECTORS_ENDPOINTS
               value: "/common-efs/moonshot/data/connectors-endpoints"
             - name: DEFAULT_SENTINEL_GUARDRAILS
-              value: '{"lionguard": {}, "aws/prompt_attack": {}, "off-topic": {}}'
+              value: "{\"lionguard\": {}, \"aws/prompt_attack\": {}, \"off-topic\": {}}"
             - name: HTML_RESULTS
               value: "/common-efs/moonshot/data/generated-outputs/results/html"
             - name: LITMUS
