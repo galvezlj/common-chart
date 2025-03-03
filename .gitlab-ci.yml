@@ -63,8 +63,8 @@ before_script:
 variables:
   # GIT_USER: 
   # GIT_EMAIL: 
-  BASE_DIR: "newstg/apps"
-  BACKUP_DIR: "backup/newstg/apps"
+  BASE_DIR: "newstg/models"
+  BACKUP_DIR: "backup/newstg/models"
   # GPG_KEY: 
   # GPG_PASSPHRASE: 
 
