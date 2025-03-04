@@ -1,0 +1,14 @@
+---
+# Source: common-chart/templates/persistentvolumeclaim.yaml
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: dev-litmus-api
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: efs-sc
+  volumeName: dev-litmus-api
+  resources:
+    requests:
+      storage: 2Gi
