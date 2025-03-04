@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: dev-litmus-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:a1db88e7
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:fd887fbd
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
@@ -58,21 +58,6 @@ spec:
               value: "production"
             - name: UAM_DB_SECRET
               value: "/dsaid/aig/dev/litmus-api/db/uam"
-            - name: AUTH_DIRECTORY_ID
-              valueFrom:
-                secretKeyRef:
-                  name: dev-litmus-api-secrets
-                  key: AUTH_DIRECTORY_ID
-            - name: AUTH_CLIENT_ID
-              valueFrom:
-                secretKeyRef:
-                  name: dev-litmus-api-secrets
-                  key: AUTH_CLIENT_ID
-            - name: AUTH_CLIENT_SECRET
-              valueFrom:
-                secretKeyRef:
-                  name: dev-litmus-api-secrets
-                  key: AUTH_CLIENT_SECRET
           resources:
             requests:
               cpu: 100m
