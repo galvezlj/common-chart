@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: dev-litmus-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:26a37305
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:2f48f07f
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
@@ -27,7 +27,7 @@ spec:
             - name: APP_PORT
               value: "8000"
             - name: BASE_PATH
-              value: "/" # Set BASE_PATH based on the input path
+              value: "/api/v1" # Set BASE_PATH based on the input path
             - name: ENV
               value: dev
             - name: ALLOWED_ORIGINS
