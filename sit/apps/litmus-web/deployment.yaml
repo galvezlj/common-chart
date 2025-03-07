@@ -1,0 +1,101 @@
+---
+# Source: common-chart/templates/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sit-litmus-web
+spec:
+  revisionHistoryLimit: 1
+  selector:
+    matchLabels:
+      app: sit-litmus-web
+  template:
+    metadata:
+      labels:
+        app: sit-litmus-web
+    spec:
+      containers:
+        - name: sit-litmus-web
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:112ded67
+          imagePullPolicy: IfNotPresent
+          volumeMounts:
+            - mountPath: /common-efs
+              name: sit-litmus-web
+          env:
+            - name: APP_NAME
+              value: sit-litmus-web
+            - name: APP_PORT
+              value: "3000"
+            - name: BASE_PATH
+              value: "/" # Set BASE_PATH based on the input path
+            - name: ENV
+              value: sit
+            - name: ALLOWED_ORIGINS
+              value: "*.dev.aiguardian.gov.sg,*.sit.aiguardian.gov.sg,*.stg.aiguardian.gov.sg,*.aiguardian.gov.sg"
+            - name: AUTH_LOGIN_URL
+              value: "https://login.microsoftonline.com/{directoryId}/oauth2/v2.0/authorize?client_id={clientId}&response_type=code&scope=openid%20profile%20email%20offline_access&code_challenge_method=S256&redirect_uri={redirectUri}&code_challenge={codeChallenge}&state={state}"
+            - name: AUTH_REDIRECT_PATH
+              value: "/auth/techpass/callback"
+            - name: AWS_REGION
+              value: "ap-southeast-1"
+            - name: BASE_URL
+              value: "https://litmus.sit.aiguardian.gov.sg"
+            - name: LITMUS_DB_SECRET
+              value: "/dsaid/aig/sit/litmus-web/db/litmus"
+            - name: LITMUS_ENDPOINT_PARAMETER_PREFIX
+              value: "/dsaid/aig/sit/litmus-web/endpoint/"
+            - name: LOG_LEVEL
+              value: "DEBUG"
+            - name: MOONSHOT_DATA_DIR
+              value: "/common-efs/moonshot/data"
+            - name: MOONSHOT_RESULTS_DIR
+              value: "/common-efs/moonshot/data/generated-outputs/results"
+            - name: MOONSHOT_RUN_TIMEOUT
+              value: "600"
+            - name: MOONSHOT_URL
+              value: "http://sit-moonshot.sit-moonshot.svc.cluster.local:5000"
+            - name: NODE_ENV
+              value: "production"
+            - name: UAM_DB_SECRET
+              value: "/dsaid/aig/sit/litmus-web/db/uam"
+            - name: AUTH_DIRECTORY_ID
+              valueFrom:
+                secretKeyRef:
+                  name: sit-litmus-web-secrets
+                  key: AUTH_DIRECTORY_ID
+            - name: AUTH_CLIENT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: sit-litmus-web-secrets
+                  key: AUTH_CLIENT_ID
+            - name: AUTH_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: sit-litmus-web-secrets
+                  key: AUTH_CLIENT_SECRET
+          resources:
+            requests:
+              cpu: 100m
+              memory: 200Mi
+            limits:
+              cpu: 200m
+              memory: 400Mi
+          ports:
+            - containerPort: 3000
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            privileged: false
+            readOnlyRootFilesystem: false
+      securityContext:
+        runAsUser: 1001 # Changed to 1001 as per request
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: sit-litmus-web
+      volumes:
+        - name: sit-litmus-web
+          persistentVolumeClaim:
+            claimName: sit-litmus-web
