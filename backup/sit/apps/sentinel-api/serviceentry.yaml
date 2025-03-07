@@ -1,0 +1,68 @@
+---
+# Source: common-chart/templates/serviceentry.yaml
+apiVersion: networking.istio.io/v1beta1
+kind: ServiceEntry
+metadata:
+  name: sit-sentinel-api-sentinel
+spec:
+  hosts:
+  - "sentinel.sit.aiguardian.gov.sg"
+  ports:
+  - name: https
+    number: 443
+    protocol: https
+  resolution: DNS
+  location: MESH_EXTERNAL
+  exportTo:
+  - "."
+---
+# Source: common-chart/templates/serviceentry.yaml
+apiVersion: networking.istio.io/v1beta1
+kind: ServiceEntry
+metadata:
+  name: sit-sentinel-api-sentinelalb
+spec:
+  hosts:
+  - "sentinelalb.sit.aiguardian.gov.sg"
+  ports:
+  - name: https
+    number: 443
+    protocol: https
+  resolution: DNS
+  location: MESH_EXTERNAL
+  exportTo:
+  - "."
+---
+# Source: common-chart/templates/serviceentry.yaml
+apiVersion: networking.istio.io/v1beta1
+kind: ServiceEntry
+metadata:
+  name: sit-sentinel-api-aip
+spec:
+  hosts:
+  - "hty0gc1ok3.execute-api.us-east-1.amazonaws.com"
+  ports:
+  - name: https
+    number: 443
+    protocol: https
+  resolution: DNS
+  location: MESH_EXTERNAL
+  exportTo:
+  - "."
+---
+# Source: common-chart/templates/serviceentry.yaml
+apiVersion: networking.istio.io/v1beta1
+kind: ServiceEntry
+metadata:
+  name: sit-sentinel-api-moonshot
+spec:
+  hosts:
+  - "sit-sentinel-api.sit-sentinel-api.svc.cluster.local"
+  ports:
+  - name: http
+    number: 8000
+    protocol: http
+  resolution: DNS
+  location: MESH_INTERNAL
+  exportTo:
+  - sit-moonshot
