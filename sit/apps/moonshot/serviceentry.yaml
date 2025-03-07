@@ -1,0 +1,36 @@
+---
+# Source: common-chart/templates/serviceentry.yaml
+apiVersion: networking.istio.io/v1beta1
+kind: ServiceEntry
+metadata:
+  name: sit-moonshot-moonshot
+spec:
+  hosts:
+  - "sit-moonshot.sit-moonshot.svc.cluster.local"
+  ports:
+  - name: http
+    number: 5000
+    protocol: http
+  resolution: DNS
+  location: MESH_INTERNAL
+  exportTo:
+  - sit-litmus-web
+---
+# Source: common-chart/templates/serviceentry.yaml
+apiVersion: networking.istio.io/v1beta1
+kind: ServiceEntry
+metadata:
+  name: sit-moonshot-endpoints
+spec:
+  hosts:
+  - "*.sg"
+  - "*.openai.azure.com"
+  - "digiwork-lta.net"
+  ports:
+  - name: https
+    number: 443
+    protocol: https
+  resolution: NONE
+  location: MESH_EXTERNAL
+  exportTo:
+  - "."
