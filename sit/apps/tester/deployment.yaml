@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: sit-tester
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/devops/iac-tools-aws-n-test-server:v0.0.37
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/devops/iac-tools-aws-n-test-server:v0.0.38
           imagePullPolicy: IfNotPresent
           env:
             - name: APP_NAME
