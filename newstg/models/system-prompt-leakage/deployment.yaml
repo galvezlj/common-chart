@@ -66,3 +66,4 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       serviceAccountName: stg-system-prompt-leakage
+      nodeSelector: null
