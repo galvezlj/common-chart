@@ -60,6 +60,8 @@ spec:
               value: "super-secret-key"
             - name: UAM_DB_URL
               value: "todeletenotebutreqincode"
+            - name: LITMUS_DB_URL
+              value: "todeletenotebutreqincode"
             - name: UAM_DB_SECRET
               value: "/dsaid/aig/dev/litmus-api/db/uam"
             - name: AUTH_DIRECTORY_ID
