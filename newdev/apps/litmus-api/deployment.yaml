@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: dev-litmus-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:4cced39a
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:cc82860b
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
@@ -58,8 +58,6 @@ spec:
               value: "production"
             - name: UAM_DB_SECRET
               value: "/dsaid/aig/dev/litmus-api/db/uam"
-            - name: JWT_SECRET_KEY
-              value: "super-secret-key"
             - name: AUTH_DIRECTORY_ID
               valueFrom:
                 secretKeyRef:
