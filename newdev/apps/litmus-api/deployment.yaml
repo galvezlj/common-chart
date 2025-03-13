@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: dev-litmus-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:05cbc87e
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:18e09c4c
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
@@ -56,12 +56,6 @@ spec:
               value: "http://dev-moonshot.dev-moonshot.svc.cluster.local:5000"
             - name: NODE_ENV
               value: "production"
-            - name: JWT_SECRET_KEY
-              value: "super-secret-key"
-            - name: UAM_DB_URL
-              value: "postgres://aiguardian_uam:aiguardian_uam@localhost:5432/aiguardian_uam"
-            - name: LITMUS_DB_URL
-              value: "postgres://aiguardian_litmus:aiguardian_litmus@localhost:5432/aiguardian_litmus"
             - name: UAM_DB_SECRET
               value: "/dsaid/aig/dev/litmus-api/db/uam"
             - name: AUTH_DIRECTORY_ID
