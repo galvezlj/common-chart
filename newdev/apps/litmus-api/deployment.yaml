@@ -59,9 +59,9 @@ spec:
             - name: JWT_SECRET_KEY
               value: "super-secret-key"
             - name: UAM_DB_URL
-              value: "todeletenotebutreqincode"
+              value: "postgres://aiguardian_uam:aiguardian_uam@localhost:5432/aiguardian_uam"
             - name: LITMUS_DB_URL
-              value: "todeletenotebutreqincode"
+              value: "postgres://aiguardian_litmus:aiguardian_litmus@localhost:5432/aiguardian_litmus"
             - name: UAM_DB_SECRET
               value: "/dsaid/aig/dev/litmus-api/db/uam"
             - name: AUTH_DIRECTORY_ID
