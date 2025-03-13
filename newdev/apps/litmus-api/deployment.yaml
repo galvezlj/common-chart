@@ -58,6 +58,8 @@ spec:
               value: "production"
             - name: UAM_DB_SECRET
               value: "/dsaid/aig/dev/litmus-api/db/uam"
+            - name: JWT_SECRET_KEY
+              value: "super-secret-key"
             - name: AUTH_DIRECTORY_ID
               valueFrom:
                 secretKeyRef:
