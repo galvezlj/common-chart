@@ -33,6 +33,22 @@ spec:
   podSelector: {}
 ---
 # Source: common-chart/templates/istio.yaml
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: "dev-moonshot-from-dev-litmus-api"
+spec:
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: dev-litmus-api
+    ports:
+    - port: 5000
+      protocol: TCP
+  podSelector: {}
+---
+# Source: common-chart/templates/istio.yaml
 apiVersion: networking.istio.io/v1beta1
 kind: DestinationRule
 metadata:
@@ -40,6 +56,19 @@ metadata:
 spec:
   exportTo:
   - dev-litmus-web
+  host: "dev-moonshot.dev-moonshot.svc.cluster.local"
+  trafficPolicy:
+    tls:
+      mode: DISABLE
+---
+# Source: common-chart/templates/istio.yaml
+apiVersion: networking.istio.io/v1beta1
+kind: DestinationRule
+metadata:
+  name: "dev-moonshot-from-dev-litmus-api"
+spec:
+  exportTo:
+  - dev-litmus-api
   host: "dev-moonshot.dev-moonshot.svc.cluster.local"
   trafficPolicy:
     tls:
