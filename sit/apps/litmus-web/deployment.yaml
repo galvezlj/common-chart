@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: sit-litmus-web
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:0ad608cc
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:8a83471a
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
@@ -56,8 +56,6 @@ spec:
               value: "http://sit-moonshot.sit-moonshot.svc.cluster.local:5000"
             - name: NODE_ENV
               value: "production"
-            - name: JWT_SECRET_KEY
-              value: "super-secret-key"
             - name: UAM_DB_SECRET
               value: "/dsaid/aig/sit/litmus-web/db/uam"
             - name: AUTH_DIRECTORY_ID
