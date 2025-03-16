@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: sit-sentinel-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:112ded67
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:8a83471a
           imagePullPolicy: IfNotPresent
           env:
             - name: APP_NAME
@@ -32,7 +32,7 @@ spec:
             - name: AWS_ACCOUNT_ID
               value: "183295447653"
             - name: AWS_GUARDRAILS
-              value: "{\n  \"__all__\": {\"id\": \"zyoiy8c0n4j1\", \"version\": \"1\"},\n  \"HATE\": { \"id\": \"abhs558kocmt\", \"version\": \"1\" },\n  \"INSULTS\": { \"id\": \"p2ma0i2qv3cn\", \"version\": \"1\" },\n  \"SEXUAL\": { \"id\": \"dae89b8h1p01\", \"version\": \"1\" },\n  \"VIOLENCE\": { \"id\": \"j2d2gwov48o1\", \"version\": \"1\" },\n  \"MISCONDUCT\": { \"id\": \"049nj3wqa79t\", \"version\": \"1\" },\n  \"PROMPT_ATTACK\": {\"id\": \"dl7lehlzb4p1\", \"version\": \"1\" }\n}\n"
+              value: "{\n  \"__all__\": {\"id\": \"zyoiy8c0n4j1\", \"version\": \"1\"},\n  \"HATE\": { \"id\": \"abhs558kocmt\", \"version\": \"1\" },\n  \"INSULTS\": { \"id\": \"p2ma0i2qv3cn\", \"version\": \"1\" },\n  \"SEXUAL\": { \"id\": \"dae89b8h1p01\", \"version\": \"1\" },\n  \"VIOLENCE\": { \"id\": \"j2d2gwov48o1\", \"version\": \"1\" },\n  \"MISCONDUCT\": { \"id\": \"049nj3wqa79t\", \"version\": \"1\" },\n  \"PROMPT_ATTACK\": {\"id\": \"dl7lehlzb4p1\", \"version\": \"1\" },\n  \"PII\": {\"id\": \"4ikxhtgo1ov4\", \"version\": \"3\"}\n}\n"
             - name: AWS_REGION
               value: "ap-southeast-1"
             - name: GOVTECH_GUARDRAILS
