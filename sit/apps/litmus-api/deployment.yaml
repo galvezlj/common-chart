@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: sit-litmus-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:6a2c8764
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:8a83471a
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
@@ -43,7 +43,7 @@ spec:
             - name: LITMUS_DB_SECRET
               value: "/dsaid/aig/sit/litmus-api/db/litmus"
             - name: LITMUS_ENDPOINT_PARAMETER_PREFIX
-              value: "/dsaid/aig/sit/litmus-api/endpoint/"
+              value: "/dsaid/aig/sit/litmus-web/endpoint/"
             - name: LOG_LEVEL
               value: "DEBUG"
             - name: MOONSHOT_DATA_DIR
