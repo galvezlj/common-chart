@@ -134,6 +134,7 @@ terminate_gpu:
     - sleep 30
     - ./scripts/kill-gpu.sh
   rules:
+    - if: '$CI_PIPELINE_SOURCE == "web"'
     - if: '$CI_PIPELINE_SCHEDULE_ID == "modify_schedule"'
   needs: [modify_yaml]
 
