@@ -71,7 +71,6 @@ variables:
   # GPG_PASSPHRASE: 
 
 modify_yaml:
-  extends: .invoke-awscli-commands-with-assumerole
   image: registry.sgts.gitlab-dedicated.com/wog/gvt/dsaid-snt-account-1/dsaid-snt/llm/aiguardian/devops/dockers/iac-tools-aws-n-test-server:v0.0.25
   stage: modify
   script:
@@ -124,10 +123,19 @@ modify_yaml:
         git diff-index --quiet HEAD || git commit -m "Remove GPU tolerations from deployment files"
         git push origin HEAD:"$CI_COMMIT_REF_NAME"
       done
+  rules:
+    - if: '$CI_PIPELINE_SCHEDULE_ID == "modify_schedule"'
+
+terminate_gpu:
+  extends: .invoke-awscli-commands-with-assumerole
+  stage: modify
+  script:
+  script:
     - sleep 30
     - ./scripts/kill-gpu.sh
   rules:
     - if: '$CI_PIPELINE_SCHEDULE_ID == "modify_schedule"'
+  needs: [modify_yaml]
 
 restore_yaml:
   image: registry.sgts.gitlab-dedicated.com/wog/gvt/dsaid-snt-account-1/dsaid-snt/llm/aiguardian/devops/dockers/iac-tools-aws-n-test-server:v0.0.25
