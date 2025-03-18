@@ -2,6 +2,8 @@ include:
   - project: "innersource/sgts/ship-hats/ship-hats-templates"
     ref: "v1.1.6"  # https://sgts.gitlab-dedicated.com/innersource/sgts/ship-hats/ship-hats-templates/-/tree/v1.1.6
     file:
+      - /templates/.gitlab-ci-common.yml # https://sgts.gitlab-dedicated.com/wog/gvt/ship/ship-hats-templates/-/blob/v1.0.3/templates/.gitlab-ci-common.yml
+      - /templates/.gitlab-ci-aws.yml # https://sgts.gitlab-dedicated.com/wog/gvt/ship/ship-hats-templates/-/blob/v1.0.9/templates/.gitlab-ci-aws.yml
       - /templates/vars/.gitlab-ci-sonatype-vars.yml
 
 image: $NEXUSREPO_DOCKER_PROXY_HOSTNAME/alpine:latest
@@ -69,6 +71,7 @@ variables:
   # GPG_PASSPHRASE: 
 
 modify_yaml:
+  extends: .invoke-awscli-commands-with-assumerole
   image: registry.sgts.gitlab-dedicated.com/wog/gvt/dsaid-snt-account-1/dsaid-snt/llm/aiguardian/devops/dockers/iac-tools-aws-n-test-server:v0.0.25
   stage: modify
   script:
@@ -121,6 +124,8 @@ modify_yaml:
         git diff-index --quiet HEAD || git commit -m "Remove GPU tolerations from deployment files"
         git push origin HEAD:"$CI_COMMIT_REF_NAME"
       done
+    - sleep 30
+    - ./scripts/kill-gpu.sh
   rules:
     - if: '$CI_PIPELINE_SCHEDULE_ID == "modify_schedule"'
 
