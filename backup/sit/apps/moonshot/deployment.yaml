@@ -60,8 +60,6 @@ spec:
               value: "http://sit-drb-rejection.sit-drb-rejection.svc.cluster.local:8000"
             - name: SENTINEL_OFF_TOPIC_URL
               value: "http://sit-off-top.sit-off-top.svc.cluster.local:8000"
-            - name: TRIGGER
-              value: "dummy1"
           resources:
             requests:
               cpu: 500m
