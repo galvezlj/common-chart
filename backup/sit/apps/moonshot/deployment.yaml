@@ -43,7 +43,7 @@ spec:
             - name: LOG_LEVEL
               value: "DEBUG"
             - name: MOONSHOT_UI_CALLBACK_URL
-              value: "http://sit-litmus-web.sit-litmus-web.svc.cluster.local:3000/api/v1/testRuns/status"
+              value: "http://sit-litmus-api.sit-litmus-api.svc.cluster.local:3000/api/v1/testRuns/status"
             - name: OPENAI_API_KEY
               value: "dummy"
             - name: REGION
@@ -60,6 +60,8 @@ spec:
               value: "http://sit-drb-rejection.sit-drb-rejection.svc.cluster.local:8000"
             - name: SENTINEL_OFF_TOPIC_URL
               value: "http://sit-off-top.sit-off-top.svc.cluster.local:8000"
+            - name: TRIGGER
+              value: "dummy1"
           resources:
             requests:
               cpu: 500m
