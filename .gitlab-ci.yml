@@ -42,7 +42,7 @@ publish_chart:
            --form "chart=@common-chart-$PACKAGE_VERSION.tgz" \
            "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/helm/api/devel/charts"
     - curl --fail-with-body --request POST \
-           --user gitlab-ci-token:$CI_JOB_TOKEN \
+           --user ${GITLAB_ACCESS} \
            --form "chart=@common-chart-$PACKAGE_VERSION.tgz" \
            "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/helm/api/devel/charts"
   rules:
@@ -60,7 +60,7 @@ before_script:
   # - GPG_KEY_ID=$(gpg --list-secret-keys --keyid-format LONG | grep "^sec" | awk '{print $2}' | cut -d'/' -f2)
   # - git config --global user.signingkey "$GPG_KEY_ID"
   # - git config --global commit.gpgsign true  # Ensure all commits are signed
-  - git remote set-url origin "https://${GITLAB_ACCESS}sgts.gitlab-dedicated.com/wog/gvt/cstack/groups/tenants/dedicated/gvt/aig/cstack-manifests.git"
+  - git remote set-url origin "https://${GITLAB_ACCESS}@sgts.gitlab-dedicated.com/wog/gvt/cstack/groups/tenants/dedicated/gvt/aig/cstack-manifests.git"
 
 variables:
   # GIT_USER: 
