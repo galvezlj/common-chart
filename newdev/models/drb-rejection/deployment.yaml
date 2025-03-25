@@ -15,38 +15,38 @@ spec:
         app: dev-drb-rejection
     spec:
       containers:
-      - name: dev-drb-rejection
-        image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/drb-rejection:latest
-        imagePullPolicy: Always
-        env:
-        - name: APP_NAME
-          value: dev-drb-rejection
-        - name: APP_PORT
-          value: "8000"
-        - name: BASE_PATH
-          value: "/protectai/distilroberta-base-rejection-v1"  # Set BASE_PATH based on the input path
-        - name: ENV
-          value: dev
-        - name: MAX_WORKERS
-          value: "1"
-        resources:
-          requests:
-            cpu: 200m
-            memory: 500Mi
-          limits:
-            cpu: 500m
-            memory: 1Gi
-        ports:
-        - containerPort: 8000
-        securityContext:
-          allowPrivilegeEscalation: false
-          capabilities:
-            drop:
-            - ALL
-          privileged: false
-          readOnlyRootFilesystem: false
+        - name: dev-drb-rejection
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/drb-rejection:latest
+          imagePullPolicy: Always
+          env:
+            - name: APP_NAME
+              value: dev-drb-rejection
+            - name: APP_PORT
+              value: "8000"
+            - name: BASE_PATH
+              value: "/protectai/distilroberta-base-rejection-v1" # Set BASE_PATH based on the input path
+            - name: ENV
+              value: dev
+            - name: MAX_WORKERS
+              value: "1"
+          resources:
+            requests:
+              cpu: 200m
+              memory: 500Mi
+            limits:
+              cpu: 500m
+              memory: 1Gi
+          ports:
+            - containerPort: 8000
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            privileged: false
+            readOnlyRootFilesystem: false
       securityContext:
-        runAsUser: 1001  # Changed to 1001 as per request
+        runAsUser: 1001 # Changed to 1001 as per request
         runAsNonRoot: true
         seccompProfile:
           type: RuntimeDefault
