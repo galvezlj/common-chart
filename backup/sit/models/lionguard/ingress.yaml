@@ -9,7 +9,7 @@ metadata:
 spec:
   ingressClassName: kong-alb-default
   rules:
-  - host: /govtech/lionguard-v1
+  - host: inference.sit.aiguardian.gov.sg
     http:
       paths:
       - path: 
