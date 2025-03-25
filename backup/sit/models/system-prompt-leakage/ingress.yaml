@@ -1,0 +1,11 @@
+---
+# Source: common-chart/templates/ingress.yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: sit-system-prompt-leakage
+  annotations:
+    konghq.com/strip-path: "true"
+spec:
+  ingressClassName: kong-alb-default
+  rules:
