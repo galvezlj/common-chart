@@ -1,0 +1,41 @@
+---
+# Source: common-chart/templates/ingress.yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: sit-lionguard
+  annotations:
+    konghq.com/strip-path: "true"
+spec:
+  ingressClassName: kong-alb-default
+  rules:
+  - host: /govtech/lionguard-v1
+    http:
+      paths:
+      - path: 
+        pathType: Prefix
+        backend:
+          service:
+            name: sit-lionguard
+            port:
+              number: 8000
+---
+# Source: common-chart/templates/ingress.yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: sit-lionguard-internal-nlb
+  annotations:
+    konghq.com/strip-path: "true"
+spec:
+  ingressClassName: kong-internal
+  rules:
+  - http:
+      paths:
+      - pathType: Prefix
+        path: /sit/sentinel/inference
+        backend:
+          service:
+            name: sit-lionguard
+            port:
+              number: 8000
