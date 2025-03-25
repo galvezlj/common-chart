@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: dev-sentinel-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:132cdfe6
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:5c8b0f82
           imagePullPolicy: IfNotPresent
           env:
             - name: APP_NAME
@@ -41,8 +41,12 @@ spec:
               value: "DEBUG"
             - name: MAX_WORKERS
               value: "1"
+            - name: SENTINEL_DB_SECRET
+              value: "/dsaid/aig/dev/sentinel-api/db/sentinel"
             - name: SENTINEL_ENDPOINT
               value: "http://dev-promptguard.dev-promptguard.svc.cluster.local:8000"
+            - name: UAM_DB_SECRET
+              value: "/dsaid/aig/dev/sentinel-api/db/uam"
           resources:
             requests:
               cpu: 100m
