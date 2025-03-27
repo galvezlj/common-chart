@@ -12,4 +12,3 @@ resources:
   - secrets.yaml
   - serviceentry.yaml
   - configmap.yaml
-  - volume.yaml

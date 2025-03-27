@@ -1,4 +1,0 @@
-volumes:
-  - name: config
-    configMap:
-      name: config

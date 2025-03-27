@@ -63,3 +63,7 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       serviceAccountName: sit-uptime-monitor
+      volumes:
+        - name: config
+          configMap:
+            name: config
