@@ -27,6 +27,8 @@ spec:
               value: "/uptime-monitor" # Set BASE_PATH based on the input path
             - name: ENV
               value: sit
+            - name: GATUS_CONFIG_PATH
+              value: /apps/uptime-monitor/config/config.yaml
             - name: LITMUS_API_KEY
               valueFrom:
                 secretKeyRef:
