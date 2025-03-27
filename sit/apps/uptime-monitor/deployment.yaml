@@ -46,6 +46,10 @@ spec:
               memory: 400Mi
           ports:
             - containerPort: 8080
+          volumeMounts:
+            - name: config.yaml
+              mountPath: /apps/uptime-monitor/config
+              subPath: config.yaml
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
