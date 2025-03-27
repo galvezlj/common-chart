@@ -1,4 +1,4 @@
 volumes:
-  - name: config.yaml
+  - name: config
     configMap:
-      name: config.yaml
+      name: config
