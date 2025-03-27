@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: dev-sentinel-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:82daae10
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:5b26466e
           imagePullPolicy: IfNotPresent
           env:
             - name: APP_NAME
@@ -49,6 +49,11 @@ spec:
               value: "http://dev-promptguard.dev-promptguard.svc.cluster.local:8000"
             - name: UAM_DB_SECRET
               value: "/dsaid/aig/dev/sentinel-api/db/uam"
+            - name: OPENAI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: dev-sentinel-api-secrets
+                  key: OPENAI_API_KEY
           resources:
             requests:
               cpu: 100m
