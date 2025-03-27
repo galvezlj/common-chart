@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: sit-uptime-monitor
-          image: public.ecr.aws/a8c8b9j3/twinproduction/gatus:v5.9.0-lark-cron
+          image: twinproduction/gatus:v5.17.0
           imagePullPolicy: Always
           env:
             - name: APP_NAME
