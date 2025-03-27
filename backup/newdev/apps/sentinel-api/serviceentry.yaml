@@ -39,6 +39,23 @@ spec:
 apiVersion: networking.istio.io/v1beta1
 kind: ServiceEntry
 metadata:
+  name: dev-sentinel-api-ai-services
+spec:
+  hosts:
+  - "api.openai.com"
+  ports:
+  - name: https-443
+    number: 443
+    protocol: https
+  resolution: NONE
+  location: MESH_EXTERNAL
+  exportTo:
+  - "."
+---
+# Source: common-chart/templates/serviceentry.yaml
+apiVersion: networking.istio.io/v1beta1
+kind: ServiceEntry
+metadata:
   name: dev-sentinel-api-moonshot
 spec:
   hosts:
