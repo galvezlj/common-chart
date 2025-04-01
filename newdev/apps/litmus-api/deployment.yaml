@@ -27,7 +27,7 @@ spec:
             - name: APP_PORT
               value: "8000"
             - name: BASE_PATH
-              value: "/" # Set BASE_PATH based on the input path
+              value: "/api/v1" # Set BASE_PATH based on the input path
             - name: ENV
               value: dev
             - name: ALLOWED_ORIGINS
