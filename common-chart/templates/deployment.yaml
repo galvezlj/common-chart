@@ -27,10 +27,14 @@ spec:
         - name: {{ .Values.name }}
           image: {{ .Values.image }}
           imagePullPolicy: {{ .Values.imagePullPolicy | default "IfNotPresent" }}
-          {{- if .Values.efs_volume }}
           volumeMounts:
+            {{- if .Values.efs_volume }}
             - mountPath: {{ .Values.efs_volume.path }}
               name: {{ .Values.name }}
+            {{- end }}
+            {{- range .Values.mappedfiles }}
+            - mountPath: {{ .dir }}
+              name: {{ .name }}
             {{- end }}
           env:
             - name: APP_NAME
@@ -98,9 +102,17 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       serviceAccountName: {{ .Values.name }}
-      {{- if .Values.efs_volume }}
       volumes:
+        {{- if .Values.efs_volume }}
         - name: {{ .Values.name }}
           persistentVolumeClaim:
             claimName: {{ .Values.name }}
-      {{- end }}
+        {{- end }}
+        {{- range .Values.mappedfiles }}
+        - name: {{ .name }}
+          configMap:
+            name: mapped-files
+            items:
+              - key: {{ .filename }}
+                path: {{ .filename }}
+        {{- end }}

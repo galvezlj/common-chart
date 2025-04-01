@@ -1,0 +1,11 @@
+{{- if .Values.mappedfiles }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mapped-files
+data:
+  {{- range .Values.mappedfiles }}
+  {{ .filename }}: |
+    {{- .data | nindent 4 }}
+  {{- end }}
+{{- end }}
