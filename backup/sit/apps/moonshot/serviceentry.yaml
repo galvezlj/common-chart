@@ -23,7 +23,7 @@ metadata:
   name: sit-moonshot-endpoints
 spec:
   hosts:
-  - "*.sg"
+  - "*.gov.sg"
   - "*.openai.azure.com"
   - "digiwork-lta.net"
   ports:
