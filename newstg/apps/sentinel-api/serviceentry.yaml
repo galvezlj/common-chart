@@ -3,15 +3,15 @@
 apiVersion: networking.istio.io/v1beta1
 kind: ServiceEntry
 metadata:
-  name: stg-sentinel-api-sentinel
+  name: stg-sentinel-api-azuread
 spec:
   hosts:
-  - "sentinel.stg.aiguardian.gov.sg"
+  - "login.microsoftonline.com"
   ports:
-  - name: https
+  - name: https-443
     number: 443
     protocol: https
-  resolution: DNS
+  resolution: NONE
   location: MESH_EXTERNAL
   exportTo:
   - "."
@@ -20,15 +20,17 @@ spec:
 apiVersion: networking.istio.io/v1beta1
 kind: ServiceEntry
 metadata:
-  name: stg-sentinel-api-sentinelalb
+  name: stg-sentinel-api-rds
 spec:
   hosts:
-  - "sentinelalb.stg.aiguardian.gov.sg"
+  - "*.cpacmmgwsybp.ap-southeast-1.rds.amazonaws.com"
+  - "*.cluster-cpacmmgwsybp.ap-southeast-1.rds.amazonaws.com"
+  - "*.cluster-ro-cpacmmgwsybp.ap-southeast-1.rds.amazonaws.com"
   ports:
-  - name: https
-    number: 443
-    protocol: https
-  resolution: DNS
+  - name: postgresql
+    number: 5432
+    protocol: TCP
+  resolution: NONE
   location: MESH_EXTERNAL
   exportTo:
   - "."
@@ -37,15 +39,15 @@ spec:
 apiVersion: networking.istio.io/v1beta1
 kind: ServiceEntry
 metadata:
-  name: stg-sentinel-api-aip
+  name: stg-sentinel-api-ai-services
 spec:
   hosts:
-  - "hty0gc1ok3.execute-api.us-east-1.amazonaws.com"
+  - "api.openai.com"
   ports:
-  - name: https
+  - name: https-443
     number: 443
     protocol: https
-  resolution: DNS
+  resolution: NONE
   location: MESH_EXTERNAL
   exportTo:
   - "."
