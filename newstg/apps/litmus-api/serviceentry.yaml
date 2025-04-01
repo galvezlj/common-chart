@@ -51,20 +51,3 @@ spec:
   location: MESH_INTERNAL
   exportTo:
   - stg-moonshot
----
-# Source: common-chart/templates/serviceentry.yaml
-apiVersion: networking.istio.io/v1beta1
-kind: ServiceEntry
-metadata:
-  name: stg-litmus-api-litmus-web
-spec:
-  hosts:
-  - "stg-litmus-api.stg-litmus-api.svc.cluster.local"
-  ports:
-  - name: http
-    number: 8000
-    protocol: http
-  resolution: DNS
-  location: MESH_INTERNAL
-  exportTo:
-  - stg-litmus-web
