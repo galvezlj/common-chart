@@ -16,8 +16,11 @@ spec:
     spec:
       containers:
         - name: sit-uptime-monitor
-          image: twinproduction/gatus:v5.17.0
+          image: public.ecr.aws/a8c8b9j3/twinproduction/gatus:v5.9.0-lark-cron
           imagePullPolicy: Always
+          volumeMounts:
+            - mountPath: /apps/uptime-monitor/config
+              name: config
           env:
             - name: APP_NAME
               value: sit-uptime-monitor
@@ -27,8 +30,6 @@ spec:
               value: "/uptime-monitor" # Set BASE_PATH based on the input path
             - name: ENV
               value: sit
-            - name: GATUS_CONFIG_PATH
-              value: /apps/uptime-monitor/config/config.yaml
             - name: LITMUS_API_KEY
               valueFrom:
                 secretKeyRef:
@@ -48,9 +49,6 @@ spec:
               memory: 400Mi
           ports:
             - containerPort: 8080
-          volumeMounts:
-            - name: config
-              mountPath: /apps/uptime-monitor/config
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
@@ -67,7 +65,7 @@ spec:
       volumes:
         - name: config
           configMap:
-            name: config
+            name: mapped-files
             items:
-            - key: config.yaml
-              path: config.yaml
+              - key: config.yaml
+                path: config.yaml
