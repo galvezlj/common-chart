@@ -38,6 +38,8 @@ spec:
               value: "/auth/techpass/callback"
             - name: AWS_REGION
               value: "ap-southeast-1"
+            - name: BASE_API_URL
+              value: "http://dev-litmus-api.dev-litmus-api.svc.cluster.local:3000"
             - name: BASE_URL
               value: "https://litmus.dev.aiguardian.gov.sg"
             - name: LITMUS_DB_SECRET
