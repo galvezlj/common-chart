@@ -16,8 +16,9 @@ spec:
     spec:
       containers:
         - name: sit-sentinel-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:81038101
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:4051f392
           imagePullPolicy: IfNotPresent
+          volumeMounts:
           env:
             - name: APP_NAME
               value: sit-sentinel-api
@@ -35,14 +36,25 @@ spec:
               value: "{\n  \"__all__\": {\"id\": \"zyoiy8c0n4j1\", \"version\": \"1\"},\n  \"HATE\": { \"id\": \"abhs558kocmt\", \"version\": \"1\" },\n  \"INSULTS\": { \"id\": \"p2ma0i2qv3cn\", \"version\": \"1\" },\n  \"SEXUAL\": { \"id\": \"dae89b8h1p01\", \"version\": \"1\" },\n  \"VIOLENCE\": { \"id\": \"j2d2gwov48o1\", \"version\": \"1\" },\n  \"MISCONDUCT\": { \"id\": \"049nj3wqa79t\", \"version\": \"1\" },\n  \"PROMPT_ATTACK\": {\"id\": \"dl7lehlzb4p1\", \"version\": \"1\" },\n  \"PII\": {\"id\": \"4ikxhtgo1ov4\", \"version\": \"3\"}\n}\n"
             - name: AWS_REGION
               value: "ap-southeast-1"
+            - name: ENV
+              value: "sit"
             - name: GOVTECH_GUARDRAILS
               value: "{\n  \"govtech/lionguard-1.1-cohere-multilingual-v3\": {\n    \"base_url\": \"http://sit-lionguard.sit-lionguard.svc.cluster.local:8000\", \"api_key\": \"dummy\"\n  },\n  \"govtech/stsb-roberta-base-off-topic\": {\n    \"base_url\": \"http://sit-off-topic.sit-off-topic.svc.cluster.local:8000\", \"api_key\": \"dummy\"\n  },\n  \"govtech/system-prompt-leakage\": {\n    \"base_url\": \"http://sit-system-prompt-leakage.sit-system-prompt-leakage.svc.cluster.local:8000\", \"api_key\": \"dummy\"\n  },\n  \"meta-llama/Prompt-Guard-86M\": {\n    \"base_url\": \"http://sit-prompt-guard.sit-prompt-guard.svc.cluster.local:8000\", \"api_key\": \"dummy\"\n  },\n  \"protectai/distilroberta-base-rejection-v1\": {\n    \"base_url\": \"http://sit-drb-rejection.sit-drb-rejection.svc.cluster.local:8000\", \"api_key\": \"dummy\"\n  }\n}\n"
             - name: LOG_LEVEL
               value: "DEBUG"
             - name: MAX_WORKERS
               value: "1"
+            - name: SENTINEL_DB_SECRET
+              value: "/dsaid/aig/sit/sentinel-api/db/sentinel"
             - name: SENTINEL_ENDPOINT
               value: "http://sit-promptguard.sit-promptguard.svc.cluster.local:8000"
+            - name: UAM_DB_SECRET
+              value: "/dsaid/aig/sit/sentinel-api/db/uam"
+            - name: OPENAI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: sit-sentinel-api-secrets
+                  key: OPENAI_API_KEY
           resources:
             requests:
               cpu: 100m
@@ -65,3 +77,4 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       serviceAccountName: sit-sentinel-api
+      volumes:

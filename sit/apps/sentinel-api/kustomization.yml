@@ -9,5 +9,6 @@ resources:
   - service.yaml
   - ingress.yaml
   - serviceaccount.yaml
+  - secrets.yaml
   - serviceentry.yaml
   - istio.yaml
