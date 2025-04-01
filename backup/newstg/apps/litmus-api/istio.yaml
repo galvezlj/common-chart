@@ -1,0 +1,46 @@
+---
+# Source: common-chart/templates/istio.yaml
+# Always allow ingress from Kong
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: "stg-litmus-api-from-kong"
+spec:
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kong
+    ports:
+    - port: 8000
+      protocol: TCP
+  podSelector: {}
+---
+# Source: common-chart/templates/istio.yaml
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: "stg-litmus-api-from-stg-moonshot"
+spec:
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: stg-moonshot
+    ports:
+    - port: 8000
+      protocol: TCP
+  podSelector: {}
+---
+# Source: common-chart/templates/istio.yaml
+apiVersion: networking.istio.io/v1beta1
+kind: DestinationRule
+metadata:
+  name: "stg-litmus-api-from-stg-moonshot"
+spec:
+  exportTo:
+  - stg-moonshot
+  host: "stg-litmus-api.stg-litmus-api.svc.cluster.local"
+  trafficPolicy:
+    tls:
+      mode: DISABLE
