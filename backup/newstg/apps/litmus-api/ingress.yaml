@@ -12,7 +12,7 @@ spec:
   - host: litmusalb.stg.aiguardian.gov.sg
     http:
       paths:
-      - path: /
+      - path: /api/v1
         pathType: Prefix
         backend:
           service:
@@ -22,7 +22,7 @@ spec:
   - host: litmus.stg.aiguardian.gov.sg
     http:
       paths:
-      - path: /
+      - path: /api/v1
         pathType: Prefix
         backend:
           service:
@@ -43,7 +43,7 @@ spec:
   - http:
       paths:
       - pathType: Prefix
-        path: /stg/litmus
+        path: /stg/litmus/api/v1/api/v1
         backend:
           service:
             name: stg-litmus-api

@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: stg-litmus-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:c59f7b2e
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:fd245cc9
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
@@ -27,7 +27,7 @@ spec:
             - name: APP_PORT
               value: "8000"
             - name: BASE_PATH
-              value: "/" # Set BASE_PATH based on the input path
+              value: "/api/v1" # Set BASE_PATH based on the input path
             - name: ENV
               value: stg
             - name: ALLOWED_ORIGINS
@@ -58,6 +58,26 @@ spec:
               value: "production"
             - name: UAM_DB_SECRET
               value: "/dsaid/aig/stg/litmus-api/db/uam"
+            - name: AUTH_DIRECTORY_ID
+              valueFrom:
+                secretKeyRef:
+                  name: stg-litmus-api-secrets
+                  key: AUTH_DIRECTORY_ID
+            - name: AUTH_CLIENT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: stg-litmus-api-secrets
+                  key: AUTH_CLIENT_ID
+            - name: AUTH_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: stg-litmus-api-secrets
+                  key: AUTH_CLIENT_SECRET
+            - name: JWT_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: stg-litmus-api-secrets
+                  key: JWT_SECRET_KEY
           resources:
             requests:
               cpu: 100m
