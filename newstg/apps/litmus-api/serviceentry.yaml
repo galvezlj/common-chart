@@ -39,7 +39,7 @@ spec:
 apiVersion: networking.istio.io/v1beta1
 kind: ServiceEntry
 metadata:
-  name: stg-litmus-api-litmus-web-moonshot
+  name: stg-litmus-api-moonshot
 spec:
   hosts:
   - "stg-litmus-api.stg-litmus-api.svc.cluster.local"
@@ -50,5 +50,4 @@ spec:
   resolution: DNS
   location: MESH_INTERNAL
   exportTo:
-  - stg-litmus-web
   - stg-moonshot
