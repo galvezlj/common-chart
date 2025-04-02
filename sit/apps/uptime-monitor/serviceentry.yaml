@@ -8,7 +8,7 @@ spec:
   hosts:
   - "*.dev.aiguardian.gov.sg"
   - "*.sit.aiguardian.gov.sg"
-  - hooks.slack.com
+  - "hooks.slack.com"
   ports:
   - name: https
     number: 443
