@@ -27,7 +27,7 @@ spec:
             - name: APP_PORT
               value: "8080"
             - name: BASE_PATH
-              value: "/uptime-monitor" # Set BASE_PATH based on the input path
+              value: "/" # Set BASE_PATH based on the input path
             - name: ENV
               value: sit
             - name: GATUS_CONFIG_PATH

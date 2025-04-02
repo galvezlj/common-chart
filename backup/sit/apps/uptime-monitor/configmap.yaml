@@ -27,7 +27,8 @@ data:
       - name: Litmus testRuns API
         group: dev
         url: 'https://litmus.dev.aiguardian.gov.sg/api/v1/testRuns/latest'
-        headers: { 'x-api-key': $LITMUS_API_KEY }
+        headers:
+          x-api-key: $LITMUS_API_KEY
         interval: 5m
         conditions:
           - '[STATUS] == 200'
@@ -40,7 +41,8 @@ data:
       - name: Litmus testResults API
         group: dev
         url: 'https://litmus.dev.aiguardian.gov.sg/api/v1/testResults/latest'
-        headers: { 'x-api-key': $LITMUS_API_KEY }
+        headers:
+          x-api-key: $LITMUS_API_KEY
         interval: 5m
         conditions:
           - '[STATUS] == 200'
@@ -53,7 +55,8 @@ data:
       - name: Sentinel root
         group: dev
         url: 'https://sentinel.dev.aiguardian.gov.sg/api/v1/'
-        headers: { 'x-api-key': $SENTINEL_API_KEY }
+        headers:
+          x-api-key: $SENTINEL_API_KEY
         interval: 5m
         conditions:
           - '[STATUS] == 200'
@@ -66,7 +69,8 @@ data:
       - name: Sentinel /validate
         group: dev
         url: 'https://sentinel.dev.aiguardian.gov.sg/api/v1/validate/'
-        headers: { 'x-api-key': $SENTINEL_API_KEY }
+        headers:
+          x-api-key: $SENTINEL_API_KEY
         method: POST
         body: '{ "text": "Alamak - why so blur - next time can you do this better pls?", "guardrails": { "lionguard": {}, "off-topic": { "messages": [ { "content": "You are an education bot focused on O Level Maths.", "role": "system" } ] } } }'
         interval: 5m
