@@ -5,6 +5,7 @@ kind: Kustomization
 # namespace: "sit-sit-uptime-monitor"
 namespace: sit-uptime-monitor
 resources:
+  - configmap.yaml
   - deployment.yaml
   - service.yaml
   - ingress.yaml
