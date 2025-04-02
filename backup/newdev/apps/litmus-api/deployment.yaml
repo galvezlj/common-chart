@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: dev-litmus-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:68a08d46
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:0268dacf
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
@@ -73,6 +73,11 @@ spec:
                 secretKeyRef:
                   name: dev-litmus-api-secrets
                   key: AUTH_CLIENT_SECRET
+            - name: JWT_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: dev-litmus-api-secrets
+                  key: JWT_SECRET_KEY
           resources:
             requests:
               cpu: 100m
