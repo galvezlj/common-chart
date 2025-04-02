@@ -12,7 +12,7 @@ spec:
   - host: litmusalb.sit.aiguardian.gov.sg
     http:
       paths:
-      - path: /
+      - path: /uptime-monitor
         pathType: Prefix
         backend:
           service:
@@ -22,7 +22,7 @@ spec:
   - host: uptime.sit.aiguardian.gov.sg
     http:
       paths:
-      - path: /
+      - path: /uptime-monitor
         pathType: Prefix
         backend:
           service:

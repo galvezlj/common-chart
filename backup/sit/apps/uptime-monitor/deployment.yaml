@@ -16,8 +16,11 @@ spec:
     spec:
       containers:
         - name: sit-uptime-monitor
-          image: public.ecr.aws/a8c8b9j3/twinproduction/gatus:v5.9.0-lark-cron
+          image: twinproduction/gatus:v5.17.0
           imagePullPolicy: Always
+          volumeMounts:
+            - mountPath: /apps/uptime-monitor/config
+              name: config
           env:
             - name: APP_NAME
               value: sit-uptime-monitor
@@ -27,6 +30,8 @@ spec:
               value: "/uptime-monitor" # Set BASE_PATH based on the input path
             - name: ENV
               value: sit
+            - name: GATUS_CONFIG_PATH
+              value: "/apps/uptime-monitor/config/config.yaml"
             - name: LITMUS_API_KEY
               valueFrom:
                 secretKeyRef:
@@ -37,6 +42,11 @@ spec:
                 secretKeyRef:
                   name: sit-uptime-monitor-secrets
                   key: SENTINEL_API_KEY
+            - name: SLACK_WEBHOOK
+              valueFrom:
+                secretKeyRef:
+                  name: sit-uptime-monitor-secrets
+                  key: SLACK_WEBHOOK
           resources:
             requests:
               cpu: 100m
@@ -59,3 +69,10 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       serviceAccountName: sit-uptime-monitor
+      volumes:
+        - name: config
+          configMap:
+            name: mapped-files
+            items:
+              - key: config.yaml
+                path: config.yaml

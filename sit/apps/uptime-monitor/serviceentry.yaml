@@ -6,7 +6,7 @@ metadata:
   name: sit-uptime-monitor-endpoints
 spec:
   hosts:
-  - "*.aiguardian.gov.sg"
+  - "*.sit.aiguardian.gov.sg"
   ports:
   - name: https
     number: 443

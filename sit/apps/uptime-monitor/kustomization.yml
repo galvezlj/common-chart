@@ -11,4 +11,3 @@ resources:
   - serviceaccount.yaml
   - secrets.yaml
   - serviceentry.yaml
-  - configmap.yaml

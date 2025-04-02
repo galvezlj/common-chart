@@ -42,6 +42,11 @@ spec:
                 secretKeyRef:
                   name: sit-uptime-monitor-secrets
                   key: SENTINEL_API_KEY
+            - name: SLACK_WEBHOOK
+              valueFrom:
+                secretKeyRef:
+                  name: sit-uptime-monitor-secrets
+                  key: SLACK_WEBHOOK
           resources:
             requests:
               cpu: 100m
