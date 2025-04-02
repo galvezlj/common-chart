@@ -3,6 +3,9 @@ kind: Kustomization
 # namespace: "{{ .Values.env }}-{{ .Values.name }}"
 namespace: {{ .Values.name }}
 resources:
+{{- if .Values.mappedfiles }}
+  - configmap.yaml
+{{- end }}
   - deployment.yaml
   - service.yaml
   - ingress.yaml
