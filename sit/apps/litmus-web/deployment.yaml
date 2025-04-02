@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: sit-litmus-web
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:4051f392
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:32d0b967
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
@@ -38,6 +38,8 @@ spec:
               value: "/auth/techpass/callback"
             - name: AWS_REGION
               value: "ap-southeast-1"
+            - name: BASE_API_URL
+              value: "http://sit-litmus-api.sit-litmus-api.svc.cluster.local:8000"
             - name: BASE_URL
               value: "https://litmus.sit.aiguardian.gov.sg"
             - name: LITMUS_DB_SECRET
@@ -73,6 +75,11 @@ spec:
                 secretKeyRef:
                   name: sit-litmus-web-secrets
                   key: AUTH_CLIENT_SECRET
+            - name: JWT_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: sit-litmus-web-secrets
+                  key: JWT_SECRET_KEY
           resources:
             requests:
               cpu: 100m
