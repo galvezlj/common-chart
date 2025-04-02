@@ -5,6 +5,7 @@ kind: Kustomization
 # namespace: "dev-dev-uptime-monitor"
 namespace: dev-uptime-monitor
 resources:
+  - configmap.yaml
   - deployment.yaml
   - service.yaml
   - ingress.yaml

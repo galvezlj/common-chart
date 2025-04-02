@@ -12,17 +12,17 @@ spec:
   - host: litmusalb.dev.aiguardian.gov.sg
     http:
       paths:
-      - path: /uptime-monitor
+      - path: /
         pathType: Prefix
         backend:
           service:
             name: dev-uptime-monitor
             port:
               number: 8080
-  - host: litmus.dev.aiguardian.gov.sg
+  - host: uptime.dev.aiguardian.gov.sg
     http:
       paths:
-      - path: /uptime-monitor
+      - path: /
         pathType: Prefix
         backend:
           service:
