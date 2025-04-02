@@ -6,6 +6,7 @@ metadata:
   name: dev-litmus-api
   annotations:
     konghq.com/strip-path: "true"
+    konghq.com/regex-priority: "100"
 spec:
   ingressClassName: kong-alb-default
   rules:
