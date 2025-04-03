@@ -16,8 +16,9 @@ spec:
     spec:
       containers:
         - name: dev-sentinel-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:4051f392
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:d084922b
           imagePullPolicy: IfNotPresent
+          volumeMounts:
           env:
             - name: APP_NAME
               value: dev-sentinel-api
@@ -76,3 +77,4 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       serviceAccountName: dev-sentinel-api
+      volumes:
