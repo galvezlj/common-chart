@@ -1,0 +1,13 @@
+---
+# Source: common-chart/templates/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: sit-sentinel-web
+spec:
+  selector:
+    app: sit-sentinel-web
+  ports:
+  - protocol: TCP
+    port: 3000
+    targetPort: 3000
