@@ -11,10 +11,10 @@ data:
         webhook-url: $SLACK_WEBHOOK
     
     endpoints:
-      # === DEV ===
+      # === STG ===
       - name: Litmus home
-        group: dev
-        url: 'https://litmus.dev.aiguardian.gov.sg/login'
+        group: stg
+        url: 'https://litmus.stg.aiguardian.gov.sg/login'
         interval: 5m
         conditions:
           - '[STATUS] == 200'
@@ -25,8 +25,8 @@ data:
             send-on-resolved: true
     
       - name: Litmus testRuns API
-        group: dev
-        url: 'https://litmus.dev.aiguardian.gov.sg/api/v1/testRuns/latest'
+        group: stg
+        url: 'https://litmus.stg.aiguardian.gov.sg/api/v1/testRuns/latest'
         headers:
           x-api-key: $LITMUS_API_KEY
         interval: 5m
@@ -39,8 +39,8 @@ data:
             send-on-resolved: true
     
       - name: Litmus testResults API
-        group: dev
-        url: 'https://litmus.dev.aiguardian.gov.sg/api/v1/testResults/latest'
+        group: stg
+        url: 'https://litmus.stg.aiguardian.gov.sg/api/v1/testResults/latest'
         headers:
           x-api-key: $LITMUS_API_KEY
         interval: 5m
@@ -53,8 +53,8 @@ data:
             send-on-resolved: true
     
       - name: Sentinel root
-        group: dev
-        url: 'https://sentinel.dev.aiguardian.gov.sg/api/v1/'
+        group: stg
+        url: 'https://sentinel.stg.aiguardian.gov.sg/api/v1/'
         headers:
           x-api-key: $SENTINEL_API_KEY
         interval: 5m
@@ -67,8 +67,8 @@ data:
             send-on-resolved: true
     
       - name: Sentinel /validate
-        group: dev
-        url: 'https://sentinel.dev.aiguardian.gov.sg/api/v1/validate/'
+        group: stg
+        url: 'https://sentinel.stg.aiguardian.gov.sg/api/v1/validate/'
         headers:
           x-api-key: $SENTINEL_API_KEY
         method: POST
