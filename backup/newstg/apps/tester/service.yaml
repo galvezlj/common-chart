@@ -3,10 +3,10 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: stg-tester-api
+  name: stg-tester
 spec:
   selector:
-    app: stg-tester-api
+    app: stg-tester
   ports:
   - protocol: TCP
     port: 8000

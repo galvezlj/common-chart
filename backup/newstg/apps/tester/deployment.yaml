@@ -3,25 +3,25 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: stg-tester-api
+  name: stg-tester
 spec:
   revisionHistoryLimit: 1
   selector:
     matchLabels:
-      app: stg-tester-api
+      app: stg-tester
   template:
     metadata:
       labels:
-        app: stg-tester-api
+        app: stg-tester
     spec:
       containers:
-        - name: stg-tester-api
+        - name: stg-tester
           image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/devops/iac-tools-aws-n-test-server:v0.0.38
           imagePullPolicy: IfNotPresent
           volumeMounts:
           env:
             - name: APP_NAME
-              value: stg-tester-api
+              value: stg-tester
             - name: APP_PORT
               value: "8000"
             - name: BASE_PATH
@@ -53,5 +53,5 @@ spec:
         runAsNonRoot: true
         seccompProfile:
           type: RuntimeDefault
-      serviceAccountName: stg-tester-api
+      serviceAccountName: stg-tester
       volumes:
