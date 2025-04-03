@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: dev-uam-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/uam/uam-api:32ee43ac
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/uam/uam-api:4d47a9eb
           imagePullPolicy: IfNotPresent
           volumeMounts:
           env:
