@@ -43,7 +43,7 @@ spec:
             - name: LOG_LEVEL
               value: "DEBUG"
             - name: MOONSHOT_UI_CALLBACK_URL
-              value: "http://stg-litmus-web.stg-litmus-web.svc.cluster.local:3000/api/v1/testRuns/status"
+              value: "http://stg-litmus-api.stg-litmus-api.svc.cluster.local:8000/testRuns/status"
             - name: OPENAI_API_KEY
               value: "dummy"
             - name: REGION
