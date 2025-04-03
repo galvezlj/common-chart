@@ -43,7 +43,7 @@ spec:
   - http:
       paths:
       - pathType: Prefix
-        path: /stg/litmus/api/v1/api/v1
+        path: /stg/litmus/api/v1
         backend:
           service:
             name: stg-litmus-api
