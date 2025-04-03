@@ -18,6 +18,7 @@ spec:
         - name: sit-tester
           image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/devops/iac-tools-aws-n-test-server:v0.0.38
           imagePullPolicy: IfNotPresent
+          volumeMounts:
           env:
             - name: APP_NAME
               value: sit-tester
@@ -53,3 +54,4 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       serviceAccountName: sit-tester
+      volumes:

@@ -18,6 +18,7 @@ spec:
         - name: sit-tester
           image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/devops/iac-tools-aws-n-test-server:v0.0.38
           imagePullPolicy: IfNotPresent
+          volumeMounts:
           env:
             - name: APP_NAME
               value: sit-tester
@@ -40,9 +41,6 @@ spec:
               memory: 400Mi
           ports:
             - containerPort: 8000
-          volumeMounts:
-            - name: config
-              mountPath: /apps/uptime-monitor/config
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
@@ -50,16 +48,10 @@ spec:
                 - ALL
             privileged: false
             readOnlyRootFilesystem: false
-      volumes:
-        - name: config
-          configMap:
-            name: config
-            items:
-            - key: config.yaml
-              path: config.yaml
       securityContext:
         runAsUser: 1001 # Changed to 1001 as per request
         runAsNonRoot: true
         seccompProfile:
           type: RuntimeDefault
       serviceAccountName: sit-tester
+      volumes:

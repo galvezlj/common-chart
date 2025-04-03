@@ -10,4 +10,3 @@ resources:
   - ingress.yaml
   - serviceaccount.yaml
   - serviceentry.yaml
-  - configmap.yaml
