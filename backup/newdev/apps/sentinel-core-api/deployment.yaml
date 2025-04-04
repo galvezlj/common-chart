@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: dev-sentinel-core-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-core-api:2e72a5d3
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-core-api:4a26f2cb
           imagePullPolicy: IfNotPresent
           volumeMounts:
           env:
@@ -34,12 +34,12 @@ spec:
               value: "ap-southeast-1"
             - name: BASE_URL
               value: "https://sentinel.dev.aiguardian.gov.sg"
-            - name: LITMUS_DB_SECRET
-              value: "/dsaid/aig/dev/sentinel-core-api/db/litmus"
             - name: LOG_LEVEL
               value: "DEBUG"
             - name: NODE_ENV
               value: "production"
+            - name: SENTINEL_DB_SECRET
+              value: "/dsaid/aig/dev/sentinel-core-api/db/sentinel"
             - name: JWT_SECRET_KEY
               valueFrom:
                 secretKeyRef:
