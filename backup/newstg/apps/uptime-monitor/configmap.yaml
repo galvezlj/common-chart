@@ -11,22 +11,22 @@ data:
         webhook-url: $SLACK_WEBHOOK
     
     endpoints:
-      # === STG ===
+      # === DEV ===
       - name: Litmus home
-        group: stg
-        url: 'https://litmus.stg.aiguardian.gov.sg/login'
+        group: dev
+        url: 'https://litmus.dev.aiguardian.gov.sg/login'
         interval: 5m
         conditions:
           - '[STATUS] == 200'
         alerts:
           - type: slack
-            failure-threshold: 6
-            description: 'healthcheck failed for 30 mins' # 5m * 6 = 30m
+            failure-threshold: 1
+            description: 'healthcheck failed for 5 mins'
             send-on-resolved: true
     
       - name: Litmus testRuns API
-        group: stg
-        url: 'https://litmus.stg.aiguardian.gov.sg/api/v1/testRuns/latest'
+        group: dev
+        url: 'https://litmus.dev.aiguardian.gov.sg/api/v1/testRuns/latest'
         headers:
           x-api-key: $LITMUS_API_KEY
         interval: 5m
@@ -34,13 +34,13 @@ data:
           - '[STATUS] == 200'
         alerts:
           - type: slack
-            failure-threshold: 6
-            description: 'healthcheck failed for 30 mins' # 5m * 6 = 30m
+            failure-threshold: 1
+            description: 'healthcheck failed for 5 mins'
             send-on-resolved: true
     
       - name: Litmus testResults API
-        group: stg
-        url: 'https://litmus.stg.aiguardian.gov.sg/api/v1/testResults/latest'
+        group: dev
+        url: 'https://litmus.dev.aiguardian.gov.sg/api/v1/testResults/latest'
         headers:
           x-api-key: $LITMUS_API_KEY
         interval: 5m
@@ -48,13 +48,13 @@ data:
           - '[STATUS] == 200'
         alerts:
           - type: slack
-            failure-threshold: 6
-            description: 'healthcheck failed for 30 mins' # 5m * 6 = 30m
+            failure-threshold: 1
+            description: 'healthcheck failed for 5 mins'
             send-on-resolved: true
     
       - name: Sentinel root
-        group: stg
-        url: 'https://sentinel.stg.aiguardian.gov.sg/api/v1/'
+        group: dev
+        url: 'https://sentinel.dev.aiguardian.gov.sg/api/v1/'
         headers:
           x-api-key: $SENTINEL_API_KEY
         interval: 5m
@@ -62,13 +62,13 @@ data:
           - '[STATUS] == 200'
         alerts:
           - type: slack
-            failure-threshold: 6
-            description: 'healthcheck failed for 30 mins' # 5m * 6 = 30m
+            failure-threshold: 1
+            description: 'healthcheck failed for 5 mins'
             send-on-resolved: true
     
       - name: Sentinel /validate
-        group: stg
-        url: 'https://sentinel.stg.aiguardian.gov.sg/api/v1/validate/'
+        group: dev
+        url: 'https://sentinel.dev.aiguardian.gov.sg/api/v1/validate/'
         headers:
           x-api-key: $SENTINEL_API_KEY
         method: POST
@@ -78,6 +78,6 @@ data:
           - '[STATUS] == 200'
         alerts:
           - type: slack
-            failure-threshold: 6
-            description: 'healthcheck failed for 30 mins' # 5m * 6 = 30m
+            failure-threshold: 1
+            description: 'healthcheck failed for 5 mins'
             send-on-resolved: true
