@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: dev-sentinel-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:c7109af6
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:626a41b9
           imagePullPolicy: IfNotPresent
           volumeMounts:
           env:
@@ -25,7 +25,7 @@ spec:
             - name: APP_PORT
               value: "8000"
             - name: BASE_PATH
-              value: "/" # Set BASE_PATH based on the input path
+              value: "/api/v1" # Set BASE_PATH based on the input path
             - name: ENV
               value: dev
             - name: AIP_SENTINEL_ENDPOINT
