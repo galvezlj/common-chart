@@ -50,5 +50,4 @@ spec:
   resolution: DNS
   location: MESH_INTERNAL
   exportTo:
-  - dev-litmus-web
   - dev-sentinel-web
