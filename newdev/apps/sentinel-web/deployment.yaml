@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: dev-sentinel-web
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-web:071bd4be
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-web:212f94e1
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
@@ -38,6 +38,8 @@ spec:
               value: "/auth/techpass/callback"
             - name: AWS_REGION
               value: "ap-southeast-1"
+            - name: BASE_API_URL
+              value: "http://dev-sentinel-api.dev-sentinel-api.svc.cluster.local:5070"
             - name: BASE_URL
               value: "https://sentinel.dev.aiguardian.gov.sg"
             - name: LOG_LEVEL
