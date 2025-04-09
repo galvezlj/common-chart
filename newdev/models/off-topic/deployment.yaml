@@ -5,6 +5,7 @@ kind: Deployment
 metadata:
   name: dev-off-topic
 spec:
+  replicas: 3
   revisionHistoryLimit: 1
   selector:
     matchLabels:
@@ -14,6 +15,12 @@ spec:
       labels:
         app: dev-off-topic
     spec:
+      nodeSelector:
+        type: tenant_gpu
+      tolerations:
+        - key: nvidia.com/gpu
+          operator: Exists
+          effect: NoSchedule
       containers:
         - name: dev-off-topic
           image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/off-topic:latest-gpu
@@ -36,6 +43,7 @@ spec:
             limits:
               cpu: 2000m
               memory: 4Gi
+              nvidia.com/gpu: 1
           ports:
             - containerPort: 8000
           securityContext:
