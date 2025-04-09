@@ -12,6 +12,6 @@ spec:
         matchLabels:
           kubernetes.io/metadata.name: kong
     ports:
-    - port: 3000
+    - port: 3010
       protocol: TCP
   podSelector: {}

@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: dev-sentinel-web
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-web:c7109af6
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-web:2000d616
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
@@ -25,7 +25,7 @@ spec:
             - name: APP_NAME
               value: dev-sentinel-web
             - name: APP_PORT
-              value: "3000"
+              value: "3010"
             - name: BASE_PATH
               value: "/" # Set BASE_PATH based on the input path
             - name: ENV
@@ -69,7 +69,7 @@ spec:
               cpu: 200m
               memory: 400Mi
           ports:
-            - containerPort: 3000
+            - containerPort: 3010
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
