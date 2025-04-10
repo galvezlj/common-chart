@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: dev-sentinel-web
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-web:f91dbca6
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-web:5ae7888f
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
@@ -63,6 +63,11 @@ spec:
                 secretKeyRef:
                   name: dev-sentinel-web-secrets
                   key: AUTH_CLIENT_SECRET
+            - name: JWT_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: dev-sentinel-web-secrets
+                  key: JWT_SECRET_KEY
           resources:
             requests:
               cpu: 100m
