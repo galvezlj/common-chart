@@ -12,7 +12,7 @@ spec:
         matchLabels:
           kubernetes.io/metadata.name: kong
     ports:
-    - port: 5060
+    - port: 8000
       protocol: TCP
   podSelector: {}
 ---
@@ -28,7 +28,7 @@ spec:
         matchLabels:
           kubernetes.io/metadata.name: stg-litmus-web
     ports:
-    - port: 5060
+    - port: 8000
       protocol: TCP
   podSelector: {}
 ---
@@ -44,7 +44,7 @@ spec:
         matchLabels:
           kubernetes.io/metadata.name: stg-sentinel-web
     ports:
-    - port: 5060
+    - port: 8000
       protocol: TCP
   podSelector: {}
 ---

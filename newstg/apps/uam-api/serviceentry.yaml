@@ -45,7 +45,7 @@ spec:
   - "stg-uam-api.stg-uam-api.svc.cluster.local"
   ports:
   - name: http
-    number: 5060
+    number: 8000
     protocol: http
   resolution: DNS
   location: MESH_INTERNAL

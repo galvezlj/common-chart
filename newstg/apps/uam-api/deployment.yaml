@@ -16,14 +16,14 @@ spec:
     spec:
       containers:
         - name: stg-uam-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/uam/uam-api:c7109af6
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/uam/uam-api:17d8ddb8
           imagePullPolicy: IfNotPresent
           volumeMounts:
           env:
             - name: APP_NAME
               value: stg-uam-api
             - name: APP_PORT
-              value: "5060"
+              value: "8000"
             - name: BASE_PATH
               value: "/api/v1" # Set BASE_PATH based on the input path
             - name: ENV
@@ -72,7 +72,7 @@ spec:
               cpu: 200m
               memory: 400Mi
           ports:
-            - containerPort: 5060
+            - containerPort: 8000
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
