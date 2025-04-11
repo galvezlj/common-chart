@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: stg-sentinel-web
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-web:c7109af6
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-web:17d8ddb8
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
@@ -25,7 +25,7 @@ spec:
             - name: APP_NAME
               value: stg-sentinel-web
             - name: APP_PORT
-              value: "3000"
+              value: "3010"
             - name: BASE_PATH
               value: "/" # Set BASE_PATH based on the input path
             - name: ENV
@@ -38,6 +38,8 @@ spec:
               value: "/auth/techpass/callback"
             - name: AWS_REGION
               value: "ap-southeast-1"
+            - name: BASE_API_URL
+              value: "http://stg-sentinel-core-api.stg-sentinel-core-api.svc.cluster.local:5070"
             - name: BASE_URL
               value: "https://sentinel.stg.aiguardian.gov.sg"
             - name: LOG_LEVEL
@@ -46,6 +48,8 @@ spec:
               value: "production"
             - name: SENTINEL_DB_SECRET
               value: "/dsaid/aig/stg/sentinel-web/db/sentinel"
+            - name: UAM_API_URL
+              value: "http://stg-uam-api.stg-uam-api.svc.cluster.local:8000"
             - name: AUTH_DIRECTORY_ID
               valueFrom:
                 secretKeyRef:
@@ -61,6 +65,11 @@ spec:
                 secretKeyRef:
                   name: stg-sentinel-web-secrets
                   key: AUTH_CLIENT_SECRET
+            - name: JWT_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: stg-sentinel-web-secrets
+                  key: JWT_SECRET_KEY
           resources:
             requests:
               cpu: 100m
@@ -69,7 +78,7 @@ spec:
               cpu: 200m
               memory: 400Mi
           ports:
-            - containerPort: 3000
+            - containerPort: 3010
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
