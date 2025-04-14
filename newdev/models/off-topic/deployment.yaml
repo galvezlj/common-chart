@@ -5,7 +5,6 @@ kind: Deployment
 metadata:
   name: dev-off-topic
 spec:
-  replicas: 3
   revisionHistoryLimit: 1
   selector:
     matchLabels:
