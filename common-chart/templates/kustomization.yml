@@ -7,8 +7,13 @@ resources:
   - configmap.yaml
 {{- end }}
   - deployment.yaml
+{{- if .Values.scaling }}
+  - hpa.yaml
+{{- end }}
   - service.yaml
+{{- if .Values.ingrs_cls }}
   - ingress.yaml
+{{- end }}
 {{- if .Values.allowed_dests }}
   - serviceentry.yaml
 {{- end }}
