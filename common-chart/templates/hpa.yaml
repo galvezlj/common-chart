@@ -8,15 +8,15 @@ spec:
     apiVersion: apps/v1
     kind: Deployment
     name: {{ .Values.name }}
-  minReplicas: {{ .Values.scaling.min | 1 }}
-  maxReplicas: {{ .Values.scaling.max | 2 }}
+  minReplicas: {{ .Values.scaling.min | default 1 }}
+  maxReplicas: {{ .Values.scaling.max | default 2 }}
   metrics:
     - type: Resource
       resource:
         name: {{ .Values.scaling.basis }}
         target:
           type: Utilization
-          averageUtilization: {{ .Values.scaling.threshold | 70 }}
+          averageUtilization: {{ .Values.scaling.threshold | default 70 }}
   behavior:
     scaleDown:
       stabilizationWindowSeconds: 180  # Wait 5 minutes before scaling in
