@@ -6,6 +6,7 @@ kind: Kustomization
 namespace: dev-sentinel-web
 resources:
   - deployment.yaml
+  - hpa.yaml
   - service.yaml
   - ingress.yaml
   - serviceaccount.yaml
