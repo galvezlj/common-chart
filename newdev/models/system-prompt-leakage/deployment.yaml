@@ -18,13 +18,14 @@ spec:
         - name: dev-system-prompt-leakage
           image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/system-prompt-leakage:latest
           imagePullPolicy: Always
+          volumeMounts:
           env:
             - name: APP_NAME
               value: dev-system-prompt-leakage
             - name: APP_PORT
               value: "8000"
             - name: BASE_PATH
-              value: "/govtech/system-prompt-leakage-v1" # Set BASE_PATH based on the input path
+              value:  # Set BASE_PATH based on the input path
             - name: ENV
               value: dev
             - name: MAX_WORKERS
@@ -66,3 +67,4 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       serviceAccountName: dev-system-prompt-leakage
+      volumes:
