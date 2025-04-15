@@ -6,8 +6,8 @@ kind: Kustomization
 namespace: dev-prompt-guard
 resources:
   - deployment.yaml
+  - hpa.yaml
   - service.yaml
-  - ingress.yaml
   - serviceaccount.yaml
   - serviceentry.yaml
   - istio.yaml
