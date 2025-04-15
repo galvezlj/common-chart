@@ -13,7 +13,7 @@ spec:
   metrics:
     - type: Resource
       resource:
-        name: {{ .Values.scaling.basis }}
+        name: {{ .Values.scaling.basis | default cpu }}
         target:
           type: Utilization
           averageUtilization: {{ .Values.scaling.threshold | default 70 }}
