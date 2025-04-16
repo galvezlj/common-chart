@@ -14,7 +14,6 @@ spec:
       labels:
         app: dev-uptime-monitor
     spec:
-      replicas: 0
       containers:
         - name: dev-uptime-monitor
           image: twinproduction/gatus:v5.17.0
