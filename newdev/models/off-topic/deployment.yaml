@@ -38,11 +38,11 @@ spec:
               value: "1"
           resources:
             requests:
-              cpu: 200m
-              memory: 500Mi
+              cpu: 800m
+              memory: 1600Mi
             limits:
-              cpu: 2000m
-              memory: 4Gi
+              cpu: 10000m
+              memory: 2Gi
               nvidia.com/gpu: 1
           ports:
             - containerPort: 8000
