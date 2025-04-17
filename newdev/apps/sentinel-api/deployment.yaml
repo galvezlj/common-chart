@@ -59,10 +59,10 @@ spec:
                   key: OPENAI_API_KEY
           resources:
             requests:
-              cpu: 500m
+              cpu: 1
               memory: 800Mi
             limits:
-              cpu: 1000m
+              cpu: 2
               memory: 1200Mi
           ports:
             - containerPort: 8000
