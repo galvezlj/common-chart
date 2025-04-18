@@ -45,7 +45,7 @@ spec:
                 - ALL
             privileged: false
             readOnlyRootFilesystem: false
-          startupProbe: 
+          startupProbe:
           failureThreshold: 20
           httpGet:
             path: /
@@ -59,3 +59,4 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       serviceAccountName: stg-prompt-guard
+      nodeSelector: null
