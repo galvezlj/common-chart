@@ -38,11 +38,11 @@ spec:
               value: "1"
           resources:
             requests:
-              cpu: 1000m
-              memory: 8Gi
+              cpu: 1
+              memory: 1536Mi
             limits:
-              cpu: 2000m
-              memory: 12Gi
+              cpu: 2
+              memory: 3Gi
               nvidia.com/gpu: 1
           ports:
             - containerPort: 8000
@@ -53,6 +53,14 @@ spec:
                 - ALL
             privileged: false
             readOnlyRootFilesystem: false
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8000
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
       securityContext:
         runAsUser: 1001 # Changed to 1001 as per request
         runAsNonRoot: true
