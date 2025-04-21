@@ -25,7 +25,7 @@ spec:
             - name: APP_PORT
               value: "8000"
             - name: BASE_PATH
-              value:  # Set BASE_PATH based on the input path
+              value: "/protectai/distilroberta-base-rejection-v1" # Set BASE_PATH based on the input path
             - name: ENV
               value: dev
             - name: MAX_WORKERS

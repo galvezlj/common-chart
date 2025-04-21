@@ -25,18 +25,18 @@ spec:
             - name: APP_PORT
               value: "8000"
             - name: BASE_PATH
-              value:  # Set BASE_PATH based on the input path
+              value: "/protectai/distilroberta-base-rejection-v1" # Set BASE_PATH based on the input path
             - name: ENV
               value: dev
             - name: MAX_WORKERS
               value: "1"
           resources:
             requests:
+              cpu: 200m
+              memory: 500Mi
+            limits:
               cpu: 500m
               memory: 1Gi
-            limits:
-              cpu: 1
-              memory: 2Gi
           ports:
             - containerPort: 8000
           securityContext:
@@ -46,14 +46,6 @@ spec:
                 - ALL
             privileged: false
             readOnlyRootFilesystem: false
-          readinessProbe:
-            httpGet:
-              path: /
-              port: 8000
-            initialDelaySeconds: 30
-            periodSeconds: 10
-            timeoutSeconds: 5
-            failureThreshold: 3
       securityContext:
         runAsUser: 1001 # Changed to 1001 as per request
         runAsNonRoot: true
