@@ -38,7 +38,7 @@ spec:
               value: "1"
           resources:
             requests:
-              cpu: 1
+              cpu: 2
               memory: 1536Mi
             limits:
               cpu: 2
