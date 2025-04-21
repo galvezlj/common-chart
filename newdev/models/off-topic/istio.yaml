@@ -60,6 +60,8 @@ spec:
   trafficPolicy:
     tls:
       mode: DISABLE
+    loadBalancer:
+      simple: LEAST_REQUEST
 ---
 # Source: common-chart/templates/istio.yaml
 apiVersion: networking.istio.io/v1beta1
