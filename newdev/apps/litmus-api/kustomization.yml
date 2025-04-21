@@ -6,7 +6,6 @@ kind: Kustomization
 namespace: dev-litmus-api
 resources:
   - deployment.yaml
-  - hpa.yaml
   - service.yaml
   - ingress.yaml
   - serviceaccount.yaml
