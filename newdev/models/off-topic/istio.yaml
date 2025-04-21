@@ -73,5 +73,7 @@ spec:
   - dev-sentinel-api
   host: "dev-off-topic.dev-off-topic.svc.cluster.local"
   trafficPolicy:
+    loadBalancer:
+      simple: LEAST_REQUEST
     tls:
       mode: DISABLE

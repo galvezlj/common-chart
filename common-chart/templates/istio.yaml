@@ -45,6 +45,8 @@ spec:
   - {{ $caller }}
   host: "{{ $.Values.name }}.{{ $.Values.name }}.svc.cluster.local"
   trafficPolicy:
+    loadBalancer:
+      simple: LEAST_REQUEST
     tls:
       mode: DISABLE
 
