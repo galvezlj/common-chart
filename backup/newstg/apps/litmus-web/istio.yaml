@@ -42,5 +42,7 @@ spec:
   - stg-moonshot
   host: "stg-litmus-web.stg-litmus-web.svc.cluster.local"
   trafficPolicy:
+    loadBalancer:
+      simple: LEAST_REQUEST
     tls:
       mode: DISABLE
