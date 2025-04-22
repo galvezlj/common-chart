@@ -12,3 +12,4 @@ resources:
   - serviceaccount.yaml
   - secrets.yaml
   - serviceentry.yaml
+  - istio.yaml
