@@ -42,5 +42,7 @@ spec:
   - dev-moonshot
   host: "dev-litmus-web.dev-litmus-web.svc.cluster.local"
   trafficPolicy:
+    loadBalancer:
+      simple: LEAST_REQUEST
     tls:
       mode: DISABLE
