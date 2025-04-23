@@ -58,6 +58,8 @@ spec:
   - sit-moonshot
   host: "sit-off-topic.sit-off-topic.svc.cluster.local"
   trafficPolicy:
+    loadBalancer:
+      simple: LEAST_REQUEST
     tls:
       mode: DISABLE
 ---
@@ -71,5 +73,7 @@ spec:
   - sit-sentinel-api
   host: "sit-off-topic.sit-off-topic.svc.cluster.local"
   trafficPolicy:
+    loadBalancer:
+      simple: LEAST_REQUEST
     tls:
       mode: DISABLE
