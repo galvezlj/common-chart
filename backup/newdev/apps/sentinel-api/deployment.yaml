@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: dev-sentinel-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:ee77fdd3
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:9d9ad9f0
           imagePullPolicy: IfNotPresent
           volumeMounts:
           env:
@@ -59,11 +59,11 @@ spec:
                   key: OPENAI_API_KEY
           resources:
             requests:
-              cpu: 500m
-              memory: 800Mi
+              cpu: 100m
+              memory: 200Mi
             limits:
-              cpu: 1000m
-              memory: 1200Mi
+              cpu: 200m
+              memory: 400Mi
           ports:
             - containerPort: 8000
           securityContext:

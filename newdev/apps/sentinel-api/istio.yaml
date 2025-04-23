@@ -42,5 +42,7 @@ spec:
   - dev-moonshot
   host: "dev-sentinel-api.dev-sentinel-api.svc.cluster.local"
   trafficPolicy:
+    loadBalancer:
+      simple: LEAST_REQUEST
     tls:
       mode: DISABLE
