@@ -42,5 +42,7 @@ spec:
   - sit-moonshot
   host: "sit-sentinel-api.sit-sentinel-api.svc.cluster.local"
   trafficPolicy:
+    loadBalancer:
+      simple: LEAST_REQUEST
     tls:
       mode: DISABLE
