@@ -18,7 +18,7 @@ spec:
           service:
             name: sit-sentinel-web
             port:
-              number: 3000
+              number: 3010
   - host: sentinel.sit.aiguardian.gov.sg
     http:
       paths:
@@ -28,7 +28,7 @@ spec:
           service:
             name: sit-sentinel-web
             port:
-              number: 3000
+              number: 3010
 ---
 # Source: common-chart/templates/ingress.yaml
 apiVersion: networking.k8s.io/v1
@@ -48,4 +48,4 @@ spec:
           service:
             name: sit-sentinel-web
             port:
-              number: 3000
+              number: 3010
