@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: dev-sentinel-web
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-web:0ef357b8
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-web:1d7b5426
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
@@ -48,8 +48,12 @@ spec:
               value: "production"
             - name: SENTINEL_DB_SECRET
               value: "/dsaid/aig/dev/sentinel-web/db/sentinel"
+            - name: SENTINEL_UPTIME_KEY_LIST
+              value: "dev_sentinel--validate,dev_sentinel-root"
             - name: UAM_API_URL
               value: "http://dev-uam-api.dev-uam-api.svc.cluster.local:8000"
+            - name: UPTIME_API_URL
+              value: "http://dev-uptime-monitor.dev-uptime-monitor.svc.cluster.local:8080/api/v1"
             - name: AUTH_DIRECTORY_ID
               valueFrom:
                 secretKeyRef:
