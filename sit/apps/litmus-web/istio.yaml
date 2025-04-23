@@ -42,5 +42,7 @@ spec:
   - sit-moonshot
   host: "sit-litmus-web.sit-litmus-web.svc.cluster.local"
   trafficPolicy:
+    loadBalancer:
+      simple: LEAST_REQUEST
     tls:
       mode: DISABLE
