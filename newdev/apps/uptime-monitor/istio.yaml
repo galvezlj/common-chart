@@ -42,5 +42,7 @@ spec:
   - dev-sentinel-web
   host: "dev-uptime-monitor.dev-uptime-monitor.svc.cluster.local"
   trafficPolicy:
+    loadBalancer:
+      simple: LEAST_REQUEST
     tls:
       mode: DISABLE
