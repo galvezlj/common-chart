@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: dev-sentinel-web
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-web:e0cdfd11
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-web:b7ad8e1a
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
@@ -53,7 +53,7 @@ spec:
             - name: UAM_API_URL
               value: "http://dev-uam-api.dev-uam-api.svc.cluster.local:8000"
             - name: UPTIME_API_URL
-              value: "https://uptime.dev.aiguardian.gov.sg/api/v1"
+              value: "http://dev-uptime.dev-uptime.svc.cluster.local:8080"
             - name: AUTH_DIRECTORY_ID
               valueFrom:
                 secretKeyRef:
