@@ -12,7 +12,7 @@ spec:
         matchLabels:
           kubernetes.io/metadata.name: kong
     ports:
-    - port: 5060
+    - port: 8000
       protocol: TCP
   podSelector: {}
 ---
@@ -28,7 +28,7 @@ spec:
         matchLabels:
           kubernetes.io/metadata.name: sit-litmus-web
     ports:
-    - port: 5060
+    - port: 8000
       protocol: TCP
   podSelector: {}
 ---
@@ -44,7 +44,7 @@ spec:
         matchLabels:
           kubernetes.io/metadata.name: sit-sentinel-web
     ports:
-    - port: 5060
+    - port: 8000
       protocol: TCP
   podSelector: {}
 ---
@@ -58,6 +58,8 @@ spec:
   - sit-litmus-web
   host: "sit-uam-api.sit-uam-api.svc.cluster.local"
   trafficPolicy:
+    loadBalancer:
+      simple: LEAST_REQUEST
     tls:
       mode: DISABLE
 ---
@@ -71,5 +73,7 @@ spec:
   - sit-sentinel-web
   host: "sit-uam-api.sit-uam-api.svc.cluster.local"
   trafficPolicy:
+    loadBalancer:
+      simple: LEAST_REQUEST
     tls:
       mode: DISABLE

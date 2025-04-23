@@ -18,7 +18,7 @@ spec:
           service:
             name: sit-uam-api
             port:
-              number: 5060
+              number: 8000
   - host: uam.sit.aiguardian.gov.sg
     http:
       paths:
@@ -28,7 +28,7 @@ spec:
           service:
             name: sit-uam-api
             port:
-              number: 5060
+              number: 8000
 ---
 # Source: common-chart/templates/ingress.yaml
 apiVersion: networking.k8s.io/v1
@@ -48,4 +48,4 @@ spec:
           service:
             name: sit-uam-api
             port:
-              number: 5060
+              number: 8000
