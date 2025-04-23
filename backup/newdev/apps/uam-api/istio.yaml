@@ -58,6 +58,8 @@ spec:
   - dev-litmus-web
   host: "dev-uam-api.dev-uam-api.svc.cluster.local"
   trafficPolicy:
+    loadBalancer:
+      simple: LEAST_REQUEST
     tls:
       mode: DISABLE
 ---
@@ -71,5 +73,7 @@ spec:
   - dev-sentinel-web
   host: "dev-uam-api.dev-uam-api.svc.cluster.local"
   trafficPolicy:
+    loadBalancer:
+      simple: LEAST_REQUEST
     tls:
       mode: DISABLE
