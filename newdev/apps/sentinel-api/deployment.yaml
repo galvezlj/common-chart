@@ -16,8 +16,8 @@ spec:
     spec:
       containers:
         - name: dev-sentinel-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:0ef357b8
-          imagePullPolicy: IfNotPresent
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:latest
+          imagePullPolicy: Always
           volumeMounts:
           env:
             - name: APP_NAME
@@ -59,11 +59,11 @@ spec:
                   key: OPENAI_API_KEY
           resources:
             requests:
-              cpu: 100m
-              memory: 200Mi
+              cpu: 250m
+              memory: 512Mi
             limits:
-              cpu: 200m
-              memory: 400Mi
+              cpu: 500m
+              memory: 1Gi
           ports:
             - containerPort: 8000
           securityContext:
@@ -73,6 +73,22 @@ spec:
                 - ALL
             privileged: false
             readOnlyRootFilesystem: false
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 8000
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8000
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
       securityContext:
         runAsUser: 1001 # Changed to 1001 as per request
         runAsNonRoot: true
