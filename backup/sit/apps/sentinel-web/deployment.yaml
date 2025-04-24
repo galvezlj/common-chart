@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: sit-sentinel-web
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-web:ec60a137
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-web:eaeaba2d
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
@@ -48,8 +48,12 @@ spec:
               value: "production"
             - name: SENTINEL_DB_SECRET
               value: "/dsaid/aig/sit/sentinel-web/db/sentinel"
+            - name: SENTINEL_UPTIME_KEY_LIST
+              value: "sit_sentinel--validate,sit_sentinel-root"
             - name: UAM_API_URL
               value: "http://sit-uam-api.sit-uam-api.svc.cluster.local:8000"
+            - name: UPTIME_API_URL
+              value: "http://sit-uptime-monitor.sit-uptime-monitor.svc.cluster.local:8080/api/v1"
             - name: AUTH_DIRECTORY_ID
               valueFrom:
                 secretKeyRef:
