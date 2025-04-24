@@ -82,16 +82,20 @@ spec:
             httpGet:
               path: {{ .Values.liveness_path }}
               port: {{ .Values.port }}
-            initialDelaySeconds: 10
-            periodSeconds: 5
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
           {{- end }}
           {{- if .Values.readiness_path }}
           readinessProbe:
             httpGet:
               path: {{ .Values.readiness_path }}
               port: {{ .Values.port }}
-            initialDelaySeconds: 5
-            periodSeconds: 5
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
           {{- end }}
           {{- if .Values.startup_probe }}
           startupProbe: {{ .Values.startup_probe | toYaml | nindent 12 }}
