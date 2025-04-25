@@ -65,8 +65,8 @@ spec:
               cpu: 500m
               memory: 1Gi
             limits:
-              cpu: 2000m
-              memory: 4Gi
+              cpu: 1
+              memory: 2Gi
           ports:
             - containerPort: 5000
           securityContext:
@@ -76,6 +76,22 @@ spec:
                 - ALL
             privileged: false
             readOnlyRootFilesystem: false
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 5000
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 5000
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
       securityContext:
         runAsUser: 1001 # Changed to 1001 as per request
         runAsNonRoot: true

@@ -15,6 +15,7 @@ spec:
   location: MESH_INTERNAL
   exportTo:
   - sit-litmus-web
+  - sit-litmus-api
 ---
 # Source: common-chart/templates/serviceentry.yaml
 apiVersion: networking.istio.io/v1beta1
