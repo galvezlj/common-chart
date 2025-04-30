@@ -3,21 +3,21 @@ kind: Kustomization
 # namespace: "{{ .Values.env }}-{{ .Values.name }}"
 namespace: {{ .Values.name }}
 resources:
+  - deployment.yaml
+  - service.yaml
+  - serviceaccount.yaml
 {{- if .Values.mappedfiles }}
   - configmap.yaml
 {{- end }}
-  - deployment.yaml
 {{- if .Values.scaling }}
   - hpa.yaml
 {{- end }}
-  - service.yaml
 {{- if .Values.ingrs_cls }}
   - ingress.yaml
 {{- end }}
 {{- if .Values.allowed_dests }}
   - serviceentry.yaml
 {{- end }}
-  - serviceaccount.yaml
 {{- if .Values.efs_volume }}
   - persistentvolume.yaml
   - persistentvolumeclaim.yaml
