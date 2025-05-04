@@ -42,5 +42,7 @@ spec:
   - stg-moonshot
   host: "stg-sentinel-api.stg-sentinel-api.svc.cluster.local"
   trafficPolicy:
+    loadBalancer:
+      simple: LEAST_REQUEST
     tls:
       mode: DISABLE
