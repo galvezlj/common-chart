@@ -6,8 +6,8 @@ kind: Kustomization
 namespace: dev-off-topic
 resources:
   - deployment.yaml
-  - hpa.yaml
   - service.yaml
   - serviceaccount.yaml
+  - hpa.yaml
   - serviceentry.yaml
   - istio.yaml

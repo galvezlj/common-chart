@@ -58,10 +58,10 @@ spec:
   - dev-moonshot
   host: "dev-off-topic.dev-off-topic.svc.cluster.local"
   trafficPolicy:
-    tls:
-      mode: DISABLE
     loadBalancer:
       simple: LEAST_REQUEST
+    tls:
+      mode: DISABLE
 ---
 # Source: common-chart/templates/istio.yaml
 apiVersion: networking.istio.io/v1beta1

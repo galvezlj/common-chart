@@ -10,7 +10,7 @@ spec:
     kind: Deployment
     name: dev-off-topic
   minReplicas: 1
-  maxReplicas: 3
+  maxReplicas: 2
   metrics:
     - type: Resource
       resource:
