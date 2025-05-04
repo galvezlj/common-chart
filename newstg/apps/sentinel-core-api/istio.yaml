@@ -42,5 +42,7 @@ spec:
   - stg-sentinel-web
   host: "stg-sentinel-core-api.stg-sentinel-core-api.svc.cluster.local"
   trafficPolicy:
+    loadBalancer:
+      simple: LEAST_REQUEST
     tls:
       mode: DISABLE

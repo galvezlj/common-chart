@@ -7,8 +7,8 @@ namespace: stg-sentinel-core-api
 resources:
   - deployment.yaml
   - service.yaml
-  - ingress.yaml
   - serviceaccount.yaml
+  - hpa.yaml
   - secrets.yaml
   - serviceentry.yaml
   - istio.yaml
