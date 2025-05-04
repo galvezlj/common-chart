@@ -6,10 +6,9 @@ kind: Kustomization
 namespace: dev-moonshot
 resources:
   - deployment.yaml
-  - hpa.yaml
   - service.yaml
-  - ingress.yaml
   - serviceaccount.yaml
+  - hpa.yaml
   - persistentvolume.yaml
   - persistentvolumeclaim.yaml
   - serviceentry.yaml
