@@ -58,6 +58,8 @@ spec:
   - stg-moonshot
   host: "stg-drb-rejection.stg-drb-rejection.svc.cluster.local"
   trafficPolicy:
+    loadBalancer:
+      simple: LEAST_REQUEST
     tls:
       mode: DISABLE
 ---
@@ -71,5 +73,7 @@ spec:
   - stg-sentinel-api
   host: "stg-drb-rejection.stg-drb-rejection.svc.cluster.local"
   trafficPolicy:
+    loadBalancer:
+      simple: LEAST_REQUEST
     tls:
       mode: DISABLE
