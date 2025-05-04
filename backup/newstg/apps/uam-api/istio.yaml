@@ -58,6 +58,8 @@ spec:
   - stg-litmus-web
   host: "stg-uam-api.stg-uam-api.svc.cluster.local"
   trafficPolicy:
+    loadBalancer:
+      simple: LEAST_REQUEST
     tls:
       mode: DISABLE
 ---
@@ -71,5 +73,7 @@ spec:
   - stg-sentinel-web
   host: "stg-uam-api.stg-uam-api.svc.cluster.local"
   trafficPolicy:
+    loadBalancer:
+      simple: LEAST_REQUEST
     tls:
       mode: DISABLE
