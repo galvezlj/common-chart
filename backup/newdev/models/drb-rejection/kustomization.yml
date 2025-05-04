@@ -7,7 +7,7 @@ namespace: dev-drb-rejection
 resources:
   - deployment.yaml
   - service.yaml
-  - ingress.yaml
   - serviceaccount.yaml
+  - hpa.yaml
   - serviceentry.yaml
   - istio.yaml

@@ -6,9 +6,8 @@ kind: Kustomization
 namespace: dev-drb-rejection
 resources:
   - deployment.yaml
-  - hpa.yaml
   - service.yaml
-  - ingress.yaml
   - serviceaccount.yaml
+  - hpa.yaml
   - serviceentry.yaml
   - istio.yaml

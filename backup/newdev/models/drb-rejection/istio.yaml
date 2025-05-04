@@ -58,6 +58,8 @@ spec:
   - dev-moonshot
   host: "dev-drb-rejection.dev-drb-rejection.svc.cluster.local"
   trafficPolicy:
+    loadBalancer:
+      simple: LEAST_REQUEST
     tls:
       mode: DISABLE
 ---
@@ -71,5 +73,7 @@ spec:
   - dev-sentinel-api
   host: "dev-drb-rejection.dev-drb-rejection.svc.cluster.local"
   trafficPolicy:
+    loadBalancer:
+      simple: LEAST_REQUEST
     tls:
       mode: DISABLE
