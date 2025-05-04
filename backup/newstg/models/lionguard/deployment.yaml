@@ -18,24 +18,25 @@ spec:
         - name: stg-lionguard
           image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/lionguard:latest-v1.1
           imagePullPolicy: Always
+          volumeMounts:
           env:
             - name: APP_NAME
               value: stg-lionguard
             - name: APP_PORT
               value: "8000"
             - name: BASE_PATH
-              value: "/govtech/lionguard-v1" # Set BASE_PATH based on the input path
+              value:  # Set BASE_PATH based on the input path
             - name: ENV
               value: stg
             - name: MAX_WORKERS
               value: "1"
           resources:
             requests:
-              cpu: 200m
-              memory: 500Mi
+              cpu: 250m
+              memory: 512Mi
             limits:
-              cpu: 1000m
-              memory: 2Gi
+              cpu: 500m
+              memory: 1Gi
           ports:
             - containerPort: 8000
           securityContext:
@@ -45,17 +46,34 @@ spec:
                 - ALL
             privileged: false
             readOnlyRootFilesystem: false
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 8000
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8000
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
           startupProbe: 
-          failureThreshold: 20
-          httpGet:
-            path: /
-            port: 8000
-          initialDelaySeconds: 15
-          periodSeconds: 10
-          timeoutSeconds: 5
+            failureThreshold: 20
+            httpGet:
+              path: /
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            timeoutSeconds: 5
       securityContext:
         runAsUser: 1001 # Changed to 1001 as per request
         runAsNonRoot: true
         seccompProfile:
           type: RuntimeDefault
       serviceAccountName: stg-lionguard
+      volumes:
