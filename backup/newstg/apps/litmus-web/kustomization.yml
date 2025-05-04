@@ -7,8 +7,9 @@ namespace: stg-litmus-web
 resources:
   - deployment.yaml
   - service.yaml
-  - ingress.yaml
   - serviceaccount.yaml
+  - hpa.yaml
+  - ingress.yaml
   - persistentvolume.yaml
   - persistentvolumeclaim.yaml
   - secrets.yaml
