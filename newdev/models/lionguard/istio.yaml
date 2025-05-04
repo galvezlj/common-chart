@@ -58,6 +58,8 @@ spec:
   - dev-moonshot
   host: "dev-lionguard.dev-lionguard.svc.cluster.local"
   trafficPolicy:
+    loadBalancer:
+      simple: LEAST_REQUEST
     tls:
       mode: DISABLE
 ---
@@ -71,5 +73,7 @@ spec:
   - dev-sentinel-api
   host: "dev-lionguard.dev-lionguard.svc.cluster.local"
   trafficPolicy:
+    loadBalancer:
+      simple: LEAST_REQUEST
     tls:
       mode: DISABLE
