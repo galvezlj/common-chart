@@ -58,6 +58,8 @@ spec:
   - dev-moonshot
   host: "dev-system-prompt-leakage.dev-system-prompt-leakage.svc.cluster.local"
   trafficPolicy:
+    loadBalancer:
+      simple: LEAST_REQUEST
     tls:
       mode: DISABLE
 ---
@@ -71,5 +73,7 @@ spec:
   - dev-sentinel-api
   host: "dev-system-prompt-leakage.dev-system-prompt-leakage.svc.cluster.local"
   trafficPolicy:
+    loadBalancer:
+      simple: LEAST_REQUEST
     tls:
       mode: DISABLE
