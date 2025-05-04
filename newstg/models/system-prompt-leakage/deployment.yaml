@@ -18,13 +18,14 @@ spec:
         - name: stg-system-prompt-leakage
           image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/system-prompt-leakage:latest
           imagePullPolicy: Always
+          volumeMounts:
           env:
             - name: APP_NAME
               value: stg-system-prompt-leakage
             - name: APP_PORT
               value: "8000"
             - name: BASE_PATH
-              value: "/govtech/system-prompt-leakage-v1" # Set BASE_PATH based on the input path
+              value:  # Set BASE_PATH based on the input path
             - name: ENV
               value: stg
             - name: MAX_WORKERS
@@ -46,11 +47,11 @@ spec:
                   key: OPENAI_API_VERSION
           resources:
             requests:
-              cpu: 200m
-              memory: 500Mi
-            limits:
-              cpu: 1000m
+              cpu: 250m
               memory: 2Gi
+            limits:
+              cpu: 500m
+              memory: 3Gi
           ports:
             - containerPort: 8000
           securityContext:
@@ -60,10 +61,26 @@ spec:
                 - ALL
             privileged: false
             readOnlyRootFilesystem: false
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 8000
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8000
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
       securityContext:
         runAsUser: 1001 # Changed to 1001 as per request
         runAsNonRoot: true
         seccompProfile:
           type: RuntimeDefault
       serviceAccountName: stg-system-prompt-leakage
-      nodeSelector: null
+      volumes:
