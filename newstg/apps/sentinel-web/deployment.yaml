@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: stg-sentinel-web
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-web:17d8ddb8
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-web:5d008d8a
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
@@ -48,8 +48,12 @@ spec:
               value: "production"
             - name: SENTINEL_DB_SECRET
               value: "/dsaid/aig/stg/sentinel-web/db/sentinel"
+            - name: SENTINEL_UPTIME_KEY_LIST
+              value: "stg_sentinel--validate,stg_sentinel-root"
             - name: UAM_API_URL
               value: "http://stg-uam-api.stg-uam-api.svc.cluster.local:8000"
+            - name: UPTIME_API_URL
+              value: "http://stg-uptime-monitor.stg-uptime-monitor.svc.cluster.local:8080/api/v1"
             - name: AUTH_DIRECTORY_ID
               valueFrom:
                 secretKeyRef:
@@ -73,10 +77,10 @@ spec:
           resources:
             requests:
               cpu: 100m
-              memory: 200Mi
+              memory: 256Mi
             limits:
               cpu: 200m
-              memory: 400Mi
+              memory: 512Mi
           ports:
             - containerPort: 3010
           securityContext:
@@ -86,6 +90,22 @@ spec:
                 - ALL
             privileged: false
             readOnlyRootFilesystem: false
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 3010
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 3010
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
       securityContext:
         runAsUser: 1001 # Changed to 1001 as per request
         runAsNonRoot: true
