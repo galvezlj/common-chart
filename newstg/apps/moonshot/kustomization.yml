@@ -7,8 +7,8 @@ namespace: stg-moonshot
 resources:
   - deployment.yaml
   - service.yaml
-  - ingress.yaml
   - serviceaccount.yaml
+  - hpa.yaml
   - persistentvolume.yaml
   - persistentvolumeclaim.yaml
   - serviceentry.yaml
