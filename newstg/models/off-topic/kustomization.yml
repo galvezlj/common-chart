@@ -7,7 +7,7 @@ namespace: stg-off-topic
 resources:
   - deployment.yaml
   - service.yaml
-  - ingress.yaml
   - serviceaccount.yaml
+  - hpa.yaml
   - serviceentry.yaml
   - istio.yaml
