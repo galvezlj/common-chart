@@ -6,9 +6,8 @@ kind: Kustomization
 namespace: sit-off-topic
 resources:
   - deployment.yaml
-  - hpa.yaml
   - service.yaml
-  - ingress.yaml
   - serviceaccount.yaml
+  - hpa.yaml
   - serviceentry.yaml
   - istio.yaml
