@@ -80,3 +80,15 @@ data:
             failure-threshold: 1
             description: 'healthcheck failed for 5 mins'
             send-on-resolved: true
+    
+      - name: Sentinel dashboard
+        group: stg
+        url: 'https://sentinel.stg.aiguardian.gov.sg/dashboard'
+        interval: 5m
+        conditions:
+          - '[STATUS] == 200'
+        alerts:
+          - type: slack
+            failure-threshold: 6
+            description: 'healthcheck failed for 30 mins' # 5m * 6 = 30m
+            send-on-resolved: true

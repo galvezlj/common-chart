@@ -5,10 +5,11 @@ kind: Kustomization
 # namespace: "stg-stg-uptime-monitor"
 namespace: stg-uptime-monitor
 resources:
-  - configmap.yaml
   - deployment.yaml
   - service.yaml
-  - ingress.yaml
   - serviceaccount.yaml
+  - configmap.yaml
+  - ingress.yaml
   - secrets.yaml
   - serviceentry.yaml
+  - istio.yaml
