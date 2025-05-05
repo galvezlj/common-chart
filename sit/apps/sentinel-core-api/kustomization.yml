@@ -6,10 +6,9 @@ kind: Kustomization
 namespace: sit-sentinel-core-api
 resources:
   - deployment.yaml
-  - hpa.yaml
   - service.yaml
-  - ingress.yaml
   - serviceaccount.yaml
+  - hpa.yaml
   - secrets.yaml
   - serviceentry.yaml
   - istio.yaml
