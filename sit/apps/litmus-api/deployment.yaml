@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: sit-litmus-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:3f9efa13
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:16d2046b
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
@@ -31,7 +31,7 @@ spec:
             - name: ENV
               value: sit
             - name: ALLOWED_ORIGINS
-              value: "*.dev.aiguardian.gov.sg,*.sit.aiguardian.gov.sg,*.stg.aiguardian.gov.sg,*.aiguardian.gov.sg"
+              value: "*.dev.aiguardian.gov.sg,*.sit.aiguardian.gov.sg,*.stg.aiguardian.gov.sg,*.aiguardian.gov.sg,*.svc.cluster.local"
             - name: AUTH_LOGIN_URL
               value: "https://login.microsoftonline.com/{directoryId}/oauth2/v2.0/authorize?client_id={clientId}&response_type=code&scope=openid%20profile%20email%20offline_access&code_challenge_method=S256&redirect_uri={redirectUri}&code_challenge={codeChallenge}&state={state}"
             - name: AUTH_REDIRECT_PATH
