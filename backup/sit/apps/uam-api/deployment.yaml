@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: sit-uam-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/uam/uam-api:e7c7223b
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/uam/uam-api:02971d76
           imagePullPolicy: IfNotPresent
           volumeMounts:
           env:
