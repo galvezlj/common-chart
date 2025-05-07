@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: sit-litmus-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:50237e27
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:c2207d62
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
@@ -40,6 +40,8 @@ spec:
               value: "ap-southeast-1"
             - name: BASE_URL
               value: "https://litmus.sit.aiguardian.gov.sg"
+            - name: DEFAULT_SECRET_PREFIX
+              value: "dsaid-aig"
             - name: LITMUS_DB_SECRET
               value: "/dsaid/aig/sit/litmus-api/db/litmus"
             - name: LITMUS_ENDPOINT_PARAMETER_PREFIX
