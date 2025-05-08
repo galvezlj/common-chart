@@ -88,3 +88,6 @@ spec:
         - name: sit-moonshot
           persistentVolumeClaim:
             claimName: sit-moonshot
+        - name: sit-moonshot-xtra
+          persistentVolumeClaim:
+            claimName: sit-moonshot-xtra
