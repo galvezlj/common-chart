@@ -21,6 +21,8 @@ spec:
           volumeMounts:
             - mountPath: /common-efs
               name: sit-moonshot
+            - mountPath: /common-efs-xtra
+              name: sit-moonshot-xtra
           env:
             - name: APP_NAME
               value: sit-moonshot

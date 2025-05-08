@@ -12,3 +12,17 @@ spec:
   resources:
     requests:
       storage: 2Gi
+---
+# Source: common-chart/templates/persistentvolumeclaim.yaml
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: sit-moonshot-xtra
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: efs-sc
+  volumeName: sit-moonshot-xtra
+  resources:
+    requests:
+      storage: 2Gi
