@@ -21,8 +21,6 @@ spec:
           volumeMounts:
             - mountPath: /common-efs
               name: sit-moonshot
-            - mountPath: /common-efs-xtra
-              name: sit-moonshot-xtra
           env:
             - name: APP_NAME
               value: sit-moonshot
@@ -65,10 +63,10 @@ spec:
           resources:
             requests:
               cpu: 500m
-              memory: 1Gi
+              memory: 3Gi
             limits:
               cpu: 1
-              memory: 2Gi
+              memory: 4Gi
           ports:
             - containerPort: 5000
           securityContext:
@@ -88,6 +86,3 @@ spec:
         - name: sit-moonshot
           persistentVolumeClaim:
             claimName: sit-moonshot
-        - name: sit-moonshot-xtra
-          persistentVolumeClaim:
-            claimName: sit-moonshot-xtra
