@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: stg-litmus-web
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:5d008d8a
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:eb517e34
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
@@ -58,6 +58,8 @@ spec:
               value: "http://stg-moonshot.stg-moonshot.svc.cluster.local:5000"
             - name: NODE_ENV
               value: "production"
+            - name: UAM_API_URL
+              value: "http://stg-uam-api.stg-uam-api.svc.cluster.local:8000"
             - name: UAM_DB_SECRET
               value: "/dsaid/aig/stg/litmus-web/db/uam"
             - name: AUTH_DIRECTORY_ID
