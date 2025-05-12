@@ -82,7 +82,7 @@ spec:
             httpGet:
               path: {{ .Values.liveness_path }}
               port: {{ .Values.port }}
-            initialDelaySeconds: 30
+            initialDelaySeconds: 50
             periodSeconds: 10
             timeoutSeconds: 5
             failureThreshold: 3
@@ -92,7 +92,7 @@ spec:
             httpGet:
               path: {{ .Values.readiness_path }}
               port: {{ .Values.port }}
-            initialDelaySeconds: 30
+            initialDelaySeconds: 50
             periodSeconds: 10
             timeoutSeconds: 5
             failureThreshold: 3
