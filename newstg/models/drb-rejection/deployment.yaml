@@ -25,7 +25,7 @@ spec:
             - name: APP_PORT
               value: "8000"
             - name: BASE_PATH
-              value: # Set BASE_PATH based on the input path
+              value:  # Set BASE_PATH based on the input path
             - name: ENV
               value: stg
             - name: MAX_WORKERS
@@ -69,4 +69,3 @@ spec:
           type: RuntimeDefault
       serviceAccountName: stg-drb-rejection
       volumes:
-      nodeSelector: null
