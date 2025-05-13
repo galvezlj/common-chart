@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: sit-sentinel-web
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-web:eeafe52f
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-web:a92ced4e
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
@@ -94,7 +94,7 @@ spec:
             httpGet:
               path: /
               port: 3010
-            initialDelaySeconds: 30
+            initialDelaySeconds: 50
             periodSeconds: 10
             timeoutSeconds: 5
             failureThreshold: 3
@@ -102,7 +102,7 @@ spec:
             httpGet:
               path: /
               port: 3010
-            initialDelaySeconds: 30
+            initialDelaySeconds: 50
             periodSeconds: 10
             timeoutSeconds: 5
             failureThreshold: 3
