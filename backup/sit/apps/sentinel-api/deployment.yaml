@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: sit-sentinel-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:a92ced4e
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:f85837a8
           imagePullPolicy: IfNotPresent
           volumeMounts:
           env:
@@ -77,7 +77,7 @@ spec:
             httpGet:
               path: /
               port: 8000
-            initialDelaySeconds: 30
+            initialDelaySeconds: 50
             periodSeconds: 10
             timeoutSeconds: 5
             failureThreshold: 3
@@ -85,7 +85,7 @@ spec:
             httpGet:
               path: /
               port: 8000
-            initialDelaySeconds: 30
+            initialDelaySeconds: 50
             periodSeconds: 10
             timeoutSeconds: 5
             failureThreshold: 3
