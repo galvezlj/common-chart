@@ -58,6 +58,8 @@ spec:
   - dev-moonshot
   host: "dev-prompt-guard.dev-prompt-guard.svc.cluster.local"
   trafficPolicy:
+    loadBalancer:
+      simple: LEAST_REQUEST
     tls:
       mode: DISABLE
 ---
@@ -71,5 +73,7 @@ spec:
   - dev-sentinel-api
   host: "dev-prompt-guard.dev-prompt-guard.svc.cluster.local"
   trafficPolicy:
+    loadBalancer:
+      simple: LEAST_REQUEST
     tls:
       mode: DISABLE
