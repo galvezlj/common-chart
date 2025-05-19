@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: stg-litmus-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:a92ced4e
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:506f8cc2
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
@@ -100,7 +100,7 @@ spec:
             httpGet:
               path: /
               port: 8000
-            initialDelaySeconds: 30
+            initialDelaySeconds: 50
             periodSeconds: 10
             timeoutSeconds: 5
             failureThreshold: 3
@@ -108,7 +108,7 @@ spec:
             httpGet:
               path: /
               port: 8000
-            initialDelaySeconds: 30
+            initialDelaySeconds: 50
             periodSeconds: 10
             timeoutSeconds: 5
             failureThreshold: 3
