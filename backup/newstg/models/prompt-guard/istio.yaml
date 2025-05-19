@@ -1,5 +1,22 @@
 ---
 # Source: common-chart/templates/istio.yaml
+# Always allow ingress from Kong
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: "stg-prompt-guard-from-kong"
+spec:
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kong
+    ports:
+    - port: 8000
+      protocol: TCP
+  podSelector: {}
+---
+# Source: common-chart/templates/istio.yaml
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -41,6 +58,8 @@ spec:
   - stg-moonshot
   host: "stg-prompt-guard.stg-prompt-guard.svc.cluster.local"
   trafficPolicy:
+    loadBalancer:
+      simple: LEAST_REQUEST
     tls:
       mode: DISABLE
 ---
@@ -54,5 +73,7 @@ spec:
   - stg-sentinel-api
   host: "stg-prompt-guard.stg-prompt-guard.svc.cluster.local"
   trafficPolicy:
+    loadBalancer:
+      simple: LEAST_REQUEST
     tls:
       mode: DISABLE

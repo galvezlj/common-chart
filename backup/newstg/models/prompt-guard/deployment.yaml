@@ -18,24 +18,25 @@ spec:
         - name: stg-prompt-guard
           image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/prompt-guard:latest-gpu
           imagePullPolicy: Always
+          volumeMounts:
           env:
             - name: APP_NAME
               value: stg-prompt-guard
             - name: APP_PORT
               value: "8000"
             - name: BASE_PATH
-              value: "/meta-llama/Prompt-Guard-86M" # Set BASE_PATH based on the input path
+              value:  # Set BASE_PATH based on the input path
             - name: ENV
               value: stg
             - name: MAX_WORKERS
               value: "1"
           resources:
             requests:
-              cpu: 1000m
-              memory: 2Gi
+              cpu: 250m
+              memory: 512Mi
             limits:
-              cpu: 2000m
-              memory: 4Gi
+              cpu: 500m
+              memory: 1Gi
           ports:
             - containerPort: 8000
           securityContext:
@@ -46,16 +47,17 @@ spec:
             privileged: false
             readOnlyRootFilesystem: false
           startupProbe: 
-          failureThreshold: 20
-          httpGet:
-            path: /
-            port: 8000
-          initialDelaySeconds: 15
-          periodSeconds: 10
-          timeoutSeconds: 5
+            failureThreshold: 20
+            httpGet:
+              path: /
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            timeoutSeconds: 5
       securityContext:
         runAsUser: 1001 # Changed to 1001 as per request
         runAsNonRoot: true
         seccompProfile:
           type: RuntimeDefault
       serviceAccountName: stg-prompt-guard
+      volumes:
