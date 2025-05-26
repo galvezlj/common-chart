@@ -28,6 +28,7 @@ spec:
   - "*.openai.azure.com"
   - "digiwork-lta.net"
   - "*.sentosa.com.sg"
+  - "aiguardian-testapp.azurewebsites.net"
   ports:
   - name: https
     number: 443
