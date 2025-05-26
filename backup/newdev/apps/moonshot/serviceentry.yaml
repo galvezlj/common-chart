@@ -27,6 +27,7 @@ spec:
   - "*.gov.sg"
   - "*.openai.azure.com"
   - "digiwork-lta.net"
+  - "*.sentosa.com.sg"
   ports:
   - name: https
     number: 443
