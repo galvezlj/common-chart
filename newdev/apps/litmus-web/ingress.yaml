@@ -54,7 +54,7 @@ spec:
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: dev-litmus-web-internal-nlb
+  name: dev-litmus-web-internal-nlb2
   annotations:
     konghq.com/strip-path: "true"
 spec:
@@ -63,7 +63,7 @@ spec:
   - http:
       paths:
       - pathType: Prefix
-        path: /dev/litmus-nlb
+        path: /dev/litmus-nlb2
         backend:
           service:
             name: dev-litmus-web
