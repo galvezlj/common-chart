@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: sit-sentinel-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:2ce0d19a
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:f8b9654a-sit
           imagePullPolicy: IfNotPresent
           volumeMounts:
           env:
@@ -46,6 +46,8 @@ spec:
               value: "DEBUG"
             - name: MAX_WORKERS
               value: "1"
+            - name: PRODUCT
+              value: "sentinel-api"
             - name: SENTINEL_DB_SECRET
               value: "/dsaid/aig/sit/sentinel-api/db/sentinel"
             - name: SENTINEL_ENDPOINT
