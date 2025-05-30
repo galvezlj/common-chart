@@ -63,7 +63,7 @@ spec:
   - http:
       paths:
       - pathType: Prefix
-        path: /dev/litmus-nlb/nlb
+        path: /dev/litmus-nlb-disable/nlb
         backend:
           service:
             name: dev-litmus-web
