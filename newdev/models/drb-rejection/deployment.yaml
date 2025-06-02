@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: dev-drb-rejection
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/drb-rejection:2e264b4-python-3.13
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/drb-rejection:latest
           imagePullPolicy: Always
           volumeMounts:
           env:
