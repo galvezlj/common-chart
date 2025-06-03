@@ -17,3 +17,20 @@ spec:
   location: MESH_EXTERNAL
   exportTo:
   - "."
+---
+# Source: common-chart/templates/serviceentry.yaml
+apiVersion: networking.istio.io/v1beta1
+kind: ServiceEntry
+metadata:
+  name: dev-sentinel-api-rds
+spec:
+  hosts:
+  - "*.elb.ap-southeast-1.amazonaws.com"
+  ports:
+  - name: http
+    number: 80
+    protocol: TCP
+  resolution: NONE
+  location: MESH_EXTERNAL
+  exportTo:
+  - "."
