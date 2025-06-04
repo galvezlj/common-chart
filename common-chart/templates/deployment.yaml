@@ -62,11 +62,14 @@ spec:
             requests:
               cpu: {{ .Values.resources.requests.cpu }}
               memory: {{ .Values.resources.requests.memory }}
+              {{- if .Values.resources.requests.gpu }}
+              nvidia.com/gpu: {{ .Values.resources.requests.gpu }}
+              {{- end }}
             limits:
               cpu: {{ .Values.resources.limits.cpu }}
               memory: {{ .Values.resources.limits.memory }}
               {{- if .Values.resources.limits.gpu }}
-              nvidia.com/gpu: 1
+              nvidia.com/gpu: {{ .Values.resources.limits.gpu }}
               {{- end }}
           ports:
             - containerPort: {{ .Values.port }}
