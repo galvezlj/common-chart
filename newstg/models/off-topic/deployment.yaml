@@ -38,10 +38,10 @@ spec:
               value: "1"
           resources:
             requests:
-              cpu: 1500m
+              cpu: 1
               memory: 1700Mi
             limits:
-              cpu: 2500m
+              cpu: 2
               memory: 2500Mi
               nvidia.com/gpu: 1
           ports:
