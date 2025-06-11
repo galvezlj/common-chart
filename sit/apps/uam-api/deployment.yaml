@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: sit-uam-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/uam/uam-api:a4dba734
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/uam/uam-api:11a7655f
           imagePullPolicy: IfNotPresent
           volumeMounts:
           env:
@@ -64,6 +64,16 @@ spec:
                 secretKeyRef:
                   name: sit-uam-api-secrets
                   key: JWT_SECRET_KEY
+            - name: JWT_ACCESS_TOKEN_EXPIRE
+              valueFrom:
+                secretKeyRef:
+                  name: sit-uam-api-secrets
+                  key: JWT_ACCESS_TOKEN_EXPIRE
+            - name: JWT_REFRESH_TOKEN_EXPIRE
+              valueFrom:
+                secretKeyRef:
+                  name: sit-uam-api-secrets
+                  key: JWT_REFRESH_TOKEN_EXPIRE
           resources:
             requests:
               cpu: 100m
