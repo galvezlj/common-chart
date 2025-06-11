@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: dev-uam-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/uam/uam-api:6c4d28ed
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/uam/uam-api:aab6d2ab
           imagePullPolicy: IfNotPresent
           volumeMounts:
           env:
@@ -64,6 +64,16 @@ spec:
                 secretKeyRef:
                   name: dev-uam-api-secrets
                   key: JWT_SECRET_KEY
+            - name: JWT_ACCESS_TOKEN_EXPIRE
+              valueFrom:
+                secretKeyRef:
+                  name: dev-uam-api-secrets
+                  key: JWT_ACCESS_TOKEN_EXPIRE
+            - name: JWT_REFRESH_TOKEN_EXPIRE
+              valueFrom:
+                secretKeyRef:
+                  name: dev-uam-api-secrets
+                  key: JWT_REFRESH_TOKEN_EXPIRE
           resources:
             requests:
               cpu: 100m
