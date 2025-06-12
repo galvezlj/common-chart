@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: stg-uam-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/uam/uam-api:b0b08034
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/uam/uam-api:9dc86c01
           imagePullPolicy: IfNotPresent
           volumeMounts:
           env:
@@ -64,16 +64,6 @@ spec:
                 secretKeyRef:
                   name: stg-uam-api-secrets
                   key: JWT_SECRET_KEY
-            - name: JWT_ACCESS_TOKEN_EXPIRE
-              valueFrom:
-                secretKeyRef:
-                  name: stg-uam-api-secrets
-                  key: JWT_ACCESS_TOKEN_EXPIRE
-            - name: JWT_REFRESH_TOKEN_EXPIRE
-              valueFrom:
-                secretKeyRef:
-                  name: stg-uam-api-secrets
-                  key: JWT_REFRESH_TOKEN_EXPIRE
           resources:
             requests:
               cpu: 100m
