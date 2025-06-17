@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: dev-uam-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/uam/uam-api:8b17af51
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/uam/uam-api:d338882f
           imagePullPolicy: IfNotPresent
           volumeMounts:
           env:
@@ -30,6 +30,8 @@ spec:
               value: dev
             - name: ALLOWED_ORIGINS
               value: "*.dev.aiguardian.gov.sg,*.sit.aiguardian.gov.sg,*.stg.aiguardian.gov.sg,*.aiguardian.gov.sg"
+            - name: AUTH_ENABLE_LOGIN_PASSWORD
+              value: "true"
             - name: AUTH_LOGIN_URL
               value: "https://login.microsoftonline.com/{directoryId}/oauth2/v2.0/authorize?client_id={clientId}&response_type=code&scope=openid%20profile%20email%20offline_access&code_challenge_method=S256&redirect_uri={redirectUri}&code_challenge={codeChallenge}&state={state}"
             - name: AUTH_REDIRECT_PATH
