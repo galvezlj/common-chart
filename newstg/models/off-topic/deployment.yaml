@@ -14,12 +14,8 @@ spec:
       labels:
         app: stg-off-topic
     spec:
-      nodeSelector:
-        type: tenant_gpu
-      tolerations:
-        - key: nvidia.com/gpu
-          operator: Exists
-          effect: NoSchedule
+      nodeSelector: {}
+      tolerations: []
       containers:
         - name: stg-off-topic
           image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/off-topic:latest-gpu
@@ -31,7 +27,7 @@ spec:
             - name: APP_PORT
               value: "8000"
             - name: BASE_PATH
-              value:  # Set BASE_PATH based on the input path
+              value: # Set BASE_PATH based on the input path
             - name: ENV
               value: stg
             - name: MAX_WORKERS
@@ -43,7 +39,6 @@ spec:
             limits:
               cpu: 2
               memory: 2Gi
-              nvidia.com/gpu: 1
           ports:
             - containerPort: 8000
           securityContext:
