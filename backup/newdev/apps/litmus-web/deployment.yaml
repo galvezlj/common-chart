@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: dev-litmus-web
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:e6ca3fca
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:ac0265d1
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
@@ -34,6 +34,8 @@ spec:
               value: "*.dev.aiguardian.gov.sg,*.stg.aiguardian.gov.sg,*.aiguardian.gov.sg"
             - name: APP_NAME
               value: "litmus-web"
+            - name: AUTH_ENABLE_LOGIN_PASSWORD
+              value: "true"
             - name: AUTH_LOGIN_URL
               value: "https://login.microsoftonline.com/{directoryId}/oauth2/v2.0/authorize?client_id={clientId}&response_type=code&scope=openid%20profile%20email%20offline_access&code_challenge_method=S256&redirect_uri={redirectUri}&code_challenge={codeChallenge}&state={state}"
             - name: AUTH_REDIRECT_PATH
@@ -58,8 +60,6 @@ spec:
               value: "600"
             - name: MOONSHOT_URL
               value: "http://dev-moonshot.dev-moonshot.svc.cluster.local:5000"
-            - name: NEXT_PUBLIC_AUTH_ENABLE_LOGIN_PASSWORD
-              value: "true"
             - name: NODE_ENV
               value: "production"
             - name: UAM_API_URL
