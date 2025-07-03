@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: sit-litmus-web
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:main_c33127f4
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:main_910245cc
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
@@ -62,6 +62,8 @@ spec:
               value: "http://sit-moonshot.sit-moonshot.svc.cluster.local:5000"
             - name: NODE_ENV
               value: "production"
+            - name: SENTINEL_URL
+              value: "https://sentinel.sit.aiguardian.gov.sg"
             - name: UAM_API_URL
               value: "http://sit-uam-api.sit-uam-api.svc.cluster.local:8000"
             - name: UAM_DB_SECRET
