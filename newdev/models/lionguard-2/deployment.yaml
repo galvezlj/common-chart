@@ -1,0 +1,79 @@
+---
+# Source: common-chart/templates/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dev-lionguard-2
+spec:
+  revisionHistoryLimit: 1
+  selector:
+    matchLabels:
+      app: dev-lionguard-2
+  template:
+    metadata:
+      labels:
+        app: dev-lionguard-2
+    spec:
+      containers:
+        - name: dev-lionguard-2
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/lionguard-2:latest
+          imagePullPolicy: Always
+          volumeMounts:
+          env:
+            - name: APP_NAME
+              value: dev-lionguard-2
+            - name: APP_PORT
+              value: "8000"
+            - name: BASE_PATH
+              value:  # Set BASE_PATH based on the input path
+            - name: ENV
+              value: dev
+            - name: MAX_WORKERS
+              value: "1"
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              cpu: 500m
+              memory: 1Gi
+          ports:
+            - containerPort: 8000
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            privileged: false
+            readOnlyRootFilesystem: false
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 8000
+            initialDelaySeconds: 50
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8000
+            initialDelaySeconds: 50
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          startupProbe: 
+            failureThreshold: 20
+            httpGet:
+              path: /
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            timeoutSeconds: 5
+      securityContext:
+        runAsUser: 1001 # Changed to 1001 as per request
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: dev-lionguard-2
+      volumes:
