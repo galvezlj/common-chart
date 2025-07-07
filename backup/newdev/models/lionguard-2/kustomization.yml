@@ -9,5 +9,6 @@ resources:
   - service.yaml
   - serviceaccount.yaml
   - hpa.yaml
+  - secrets.yaml
   - serviceentry.yaml
   - istio.yaml
