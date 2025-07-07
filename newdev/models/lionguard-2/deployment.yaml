@@ -30,6 +30,8 @@ spec:
               value: dev
             - name: MAX_WORKERS
               value: "1"
+            - name: TEST_RESTART_POD
+              value: "1"
             - name: AZURE_OPENAI_API_KEY
               valueFrom:
                 secretKeyRef:
