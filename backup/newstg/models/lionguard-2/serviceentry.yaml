@@ -6,7 +6,7 @@ metadata:
   name: stg-lionguard-2-lionguard-2
 spec:
   hosts:
-  - "sit-lionguard-2.sit-lionguard-2.svc.cluster.local"
+  - "stg-lionguard-2.stg-lionguard-2.svc.cluster.local"
   ports:
   - name: http
     number: 8000
@@ -14,8 +14,8 @@ spec:
   resolution: DNS
   location: MESH_INTERNAL
   exportTo:
-  - sit-moonshot
-  - sit-sentinel-api
+  - stg-moonshot
+  - stg-sentinel-api
 ---
 # Source: common-chart/templates/serviceentry.yaml
 apiVersion: networking.istio.io/v1beta1
