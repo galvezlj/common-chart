@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: dev-litmus-web
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:2dd5b0e2
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:034a855a
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
@@ -63,7 +63,7 @@ spec:
             - name: NODE_ENV
               value: "production"
             - name: RENEW_ACCESS_TOKEN_INTERVAL
-              value: "540000"
+              value: "60 * 1000"
             - name: SENTINEL_URL
               value: "https://sentinel.dev.aiguardian.gov.sg"
             - name: UAM_API_URL
