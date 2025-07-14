@@ -29,22 +29,3 @@ spec:
             name: stg-uptime-monitor
             port:
               number: 8080
----
-apiVersion: networking.k8s.io/v1
-kind: Ingress
-metadata:
-  name: stg-uptime-monitor-internal-nlb
-  annotations:
-    konghq.com/strip-path: "true"
-spec:
-  ingressClassName: kong-internal
-  rules:
-  - http:
-      paths:
-      - pathType: Prefix
-        path: /stg/uptime-monitor
-        backend:
-          service:
-            name: stg-uptime-monitor
-            port:
-              number: 8080
