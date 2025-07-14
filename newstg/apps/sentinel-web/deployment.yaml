@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: stg-sentinel-web
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-web:v0.16.0rc5
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-web:v0.16.0rc7
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
@@ -48,6 +48,8 @@ spec:
               value: "DEBUG"
             - name: NODE_ENV
               value: "production"
+            - name: RENEW_ACCESS_TOKEN_INTERVAL
+              value: "540000"
             - name: SENTINEL_DB_SECRET
               value: "/dsaid/aig/stg/sentinel-web/db/sentinel"
             - name: SENTINEL_UPTIME_KEY_LIST
