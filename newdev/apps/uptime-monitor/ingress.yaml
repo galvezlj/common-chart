@@ -29,3 +29,23 @@ spec:
             name: dev-uptime-monitor
             port:
               number: 8080
+---
+# Source: common-chart/templates/ingress.yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: dev-uptime-monitor-internal-nlb
+  annotations:
+    konghq.com/strip-path: "true"
+spec:
+  ingressClassName: kong-internal
+  rules:
+  - http:
+      paths:
+      - pathType: Prefix
+        path: /dev/uptime-monitor
+        backend:
+          service:
+            name: dev-uptime-monitor
+            port:
+              number: 8080
