@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: stg-sentinel-core-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-core-api:v0.16.1rc2
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-core-api:v0.16.1
           imagePullPolicy: IfNotPresent
           volumeMounts:
           env:
