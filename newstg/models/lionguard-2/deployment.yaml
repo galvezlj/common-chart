@@ -25,7 +25,7 @@ spec:
             - name: APP_PORT
               value: "8000"
             - name: BASE_PATH
-              value:  # Set BASE_PATH based on the input path
+              value: # Set BASE_PATH based on the input path
             - name: ENV
               value: stg
             - name: MAX_WORKERS
@@ -77,7 +77,7 @@ spec:
             periodSeconds: 10
             timeoutSeconds: 5
             failureThreshold: 3
-          startupProbe: 
+          startupProbe:
             failureThreshold: 20
             httpGet:
               path: /
@@ -92,3 +92,4 @@ spec:
           type: RuntimeDefault
       serviceAccountName: stg-lionguard-2
       volumes:
+      nodeSelector: null
