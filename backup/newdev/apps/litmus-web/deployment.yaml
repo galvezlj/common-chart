@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: dev-litmus-web
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:c48c4069
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:604adf36
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
@@ -66,6 +66,8 @@ spec:
               value: "60000"
             - name: SENTINEL_URL
               value: "https://sentinel.dev.aiguardian.gov.sg"
+            - name: SERVICE
+              value: "litmus"
             - name: UAM_API_URL
               value: "http://dev-uam-api.dev-uam-api.svc.cluster.local:8000"
             - name: UAM_DB_SECRET
