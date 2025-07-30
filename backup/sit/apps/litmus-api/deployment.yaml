@@ -22,26 +22,26 @@ spec:
             - mountPath: /common-efs
               name: sit-litmus-api
           env:
-            - name: APP_NAME
-              value: sit-litmus-api
-            - name: APP_PORT
-              value: "8000"
-            - name: BASE_PATH
-              value: "/api/v1" # Set BASE_PATH based on the input path
-            - name: ENV
-              value: sit
             - name: ALLOWED_ORIGINS
               value: "*.dev.aiguardian.gov.sg,*.sit.aiguardian.gov.sg,*.stg.aiguardian.gov.sg,*.aiguardian.gov.sg,*.svc.cluster.local"
+            - name: APP_NAME
+              value: "sit-litmus-api"
+            - name: APP_PORT
+              value: "\"8000\""
             - name: AUTH_LOGIN_URL
               value: "https://login.microsoftonline.com/{directoryId}/oauth2/v2.0/authorize?client_id={clientId}&response_type=code&scope=openid%20profile%20email%20offline_access&code_challenge_method=S256&redirect_uri={redirectUri}&code_challenge={codeChallenge}&state={state}"
             - name: AUTH_REDIRECT_PATH
               value: "/auth/techpass/callback"
             - name: AWS_REGION
               value: "ap-southeast-1"
+            - name: BASE_PATH
+              value: "\"/api/v1\""
             - name: BASE_URL
               value: "https://litmus.sit.aiguardian.gov.sg"
             - name: DEFAULT_SECRET_PREFIX
               value: "dsaid-aig"
+            - name: ENV
+              value: "sit"
             - name: LITMUS_DB_SECRET
               value: "/dsaid/aig/sit/litmus-api/db/litmus"
             - name: LITMUS_ENDPOINT_PARAMETER_PREFIX
