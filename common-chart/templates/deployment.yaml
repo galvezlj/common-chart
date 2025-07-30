@@ -36,16 +36,15 @@ spec:
             - mountPath: {{ .dir }}
               name: {{ .name }}
             {{- end }}
+          {{- $defaultEnvs := dict
+              "APP_NAME" .Values.name
+              "APP_PORT" (.Values.port | quote)
+              "BASE_PATH" (.Values.path | quote)
+              "ENV" .Values.env
+          }}
+          {{- $envs := merge .Values.envs $defaultEnvs }}
           env:
-            - name: APP_NAME
-              value: {{ .Values.name }}
-            - name: APP_PORT
-              value: {{ .Values.port | quote }}
-            - name: BASE_PATH
-              value: {{ .Values.path | quote }} # Set BASE_PATH based on the input path
-            - name: ENV
-              value: {{ .Values.env }}
-            {{- range $key, $value := .Values.envs }}
+            {{- range $key, $value := $envs }}
             - name: {{ $key }}
               value: {{ quote $value }}
             {{- end }}
