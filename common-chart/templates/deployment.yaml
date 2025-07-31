@@ -38,15 +38,15 @@ spec:
             {{- end }}
           {{- $defaultEnvs := dict
               "APP_NAME" .Values.name
-              "APP_PORT" (.Values.port | quote)
-              "BASE_PATH" (.Values.path | quote)
+              "APP_PORT" (.Values.port )
+              "BASE_PATH" (.Values.path )
               "ENV" .Values.env
           }}
           {{- $envs := merge .Values.envs $defaultEnvs }}
           env:
             {{- range $key, $value := $envs }}
             - name: {{ $key }}
-              value: {{ quote $value }}
+              value: {{ $value }}
             {{- end }}
             {{- if .Values.secrets }}
             {{- range $index, $entry := .Values.secrets }}
