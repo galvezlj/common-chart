@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: sit-sentinel-web
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-web:main_2742c216
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-web:main_652726a0
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
@@ -27,7 +27,7 @@ spec:
             - name: APP_NAME
               value: "sentinel-web"
             - name: APP_PORT
-              value: "\"3010\""
+              value: "3010"
             - name: AUTH_LOGIN_URL
               value: "https://login.microsoftonline.com/{directoryId}/oauth2/v2.0/authorize?client_id={clientId}&response_type=code&scope=openid%20profile%20email%20offline_access&code_challenge_method=S256&redirect_uri={redirectUri}&code_challenge={codeChallenge}&state={state}"
             - name: AUTH_REDIRECT_PATH
@@ -37,7 +37,7 @@ spec:
             - name: BASE_API_URL
               value: "http://sit-sentinel-core-api.sit-sentinel-core-api.svc.cluster.local:5070"
             - name: BASE_PATH
-              value: "\"/\""
+              value: "/"
             - name: BASE_URL
               value: "https://sentinel.sit.aiguardian.gov.sg"
             - name: ENV
