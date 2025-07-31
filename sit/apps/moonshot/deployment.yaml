@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: sit-moonshot
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiverify/moonshot:main_2742c216
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiverify/moonshot:main_652726a0
           imagePullPolicy: Always
           volumeMounts:
             - mountPath: /common-efs
@@ -25,9 +25,9 @@ spec:
             - name: APP_NAME
               value: "sit-moonshot"
             - name: APP_PORT
-              value: "\"5000\""
+              value: "5000"
             - name: BASE_PATH
-              value: "\"/moonshot\""
+              value: "/moonshot"
             - name: CONNECTORS_ENDPOINTS
               value: "/common-efs/moonshot/data/connectors-endpoints"
             - name: DEFAULT_SENTINEL_GUARDRAILS
