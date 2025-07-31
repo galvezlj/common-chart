@@ -25,7 +25,7 @@ spec:
             - name: APP_NAME
               value: "dev-uam-api"
             - name: APP_PORT
-              value: "\"8000\""
+              value: "8000"
             - name: AUTH_ENABLE_LOGIN_PASSWORD
               value: "true"
             - name: AUTH_LOGIN_URL
@@ -35,7 +35,7 @@ spec:
             - name: AWS_REGION
               value: "ap-southeast-1"
             - name: BASE_PATH
-              value: "\"/api/v1\""
+              value: "/api/v1"
             - name: BASE_URL
               value: "https://uam.dev.aiguardian.gov.sg"
             - name: ENV
