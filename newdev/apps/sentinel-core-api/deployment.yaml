@@ -25,11 +25,11 @@ spec:
             - name: APP_NAME
               value: "dev-sentinel-core-api"
             - name: APP_PORT
-              value: "\"5070\""
+              value: "5070"
             - name: AWS_REGION
               value: "ap-southeast-1"
             - name: BASE_PATH
-              value: "\"/api/v1\""
+              value: "/api/v1"
             - name: BASE_URL
               value: "https://sentinel.dev.aiguardian.gov.sg"
             - name: ENV
