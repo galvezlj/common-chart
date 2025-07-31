@@ -16,24 +16,18 @@ spec:
     spec:
       containers:
         - name: sit-sentinel-web
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-web:main_253f00f9
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-web:main_2742c216
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
               name: sit-sentinel-web
           env:
-            - name: APP_NAME
-              value: sit-sentinel-web
-            - name: APP_PORT
-              value: "3010"
-            - name: BASE_PATH
-              value: "/" # Set BASE_PATH based on the input path
-            - name: ENV
-              value: sit
             - name: ALLOWED_ORIGINS
               value: "*.dev.aiguardian.gov.sg,*.sit.aiguardian.gov.sg,*.stg.aiguardian.gov.sg,*.aiguardian.gov.sg"
             - name: APP_NAME
               value: "sentinel-web"
+            - name: APP_PORT
+              value: "\"3010\""
             - name: AUTH_LOGIN_URL
               value: "https://login.microsoftonline.com/{directoryId}/oauth2/v2.0/authorize?client_id={clientId}&response_type=code&scope=openid%20profile%20email%20offline_access&code_challenge_method=S256&redirect_uri={redirectUri}&code_challenge={codeChallenge}&state={state}"
             - name: AUTH_REDIRECT_PATH
@@ -42,8 +36,12 @@ spec:
               value: "ap-southeast-1"
             - name: BASE_API_URL
               value: "http://sit-sentinel-core-api.sit-sentinel-core-api.svc.cluster.local:5070"
+            - name: BASE_PATH
+              value: "\"/\""
             - name: BASE_URL
               value: "https://sentinel.sit.aiguardian.gov.sg"
+            - name: ENV
+              value: "sit"
             - name: LOG_LEVEL
               value: "DEBUG"
             - name: NODE_ENV
