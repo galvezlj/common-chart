@@ -16,24 +16,24 @@ spec:
     spec:
       containers:
         - name: stg-sentinel-core-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-core-api:v0.16.1
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-core-api:v0.17.0rc2
           imagePullPolicy: IfNotPresent
           volumeMounts:
           env:
-            - name: APP_NAME
-              value: stg-sentinel-core-api
-            - name: APP_PORT
-              value: "5070"
-            - name: BASE_PATH
-              value: "/api/v1" # Set BASE_PATH based on the input path
-            - name: ENV
-              value: stg
             - name: ALLOWED_ORIGINS
               value: "*.stg.aiguardian.gov.sg,*.stg.aiguardian.gov.sg,*.aiguardian.gov.sg"
+            - name: APP_NAME
+              value: "stg-sentinel-core-api"
+            - name: APP_PORT
+              value: "5070"
             - name: AWS_REGION
               value: "ap-southeast-1"
+            - name: BASE_PATH
+              value: "/api/v1"
             - name: BASE_URL
               value: "https://sentinel.stg.aiguardian.gov.sg"
+            - name: ENV
+              value: "stg"
             - name: LOG_LEVEL
               value: "DEBUG"
             - name: NODE_ENV
