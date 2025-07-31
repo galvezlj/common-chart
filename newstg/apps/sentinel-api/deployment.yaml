@@ -16,22 +16,20 @@ spec:
     spec:
       containers:
         - name: stg-sentinel-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:v0.16.1
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:v0.17.0rc2
           imagePullPolicy: IfNotPresent
           volumeMounts:
           env:
-            - name: APP_NAME
-              value: stg-sentinel-api
-            - name: APP_PORT
-              value: "8000"
-            - name: BASE_PATH
-              value: "/api/v1" # Set BASE_PATH based on the input path
-            - name: ENV
-              value: stg
             - name: AIP_SENTINEL_ENDPOINT
               value: "https://gso6ohg3ek.execute-api.ap-southeast-1.amazonaws.com/prod/invoke"
+            - name: APP_NAME
+              value: "stg-sentinel-api"
+            - name: APP_PORT
+              value: "8000"
             - name: AWS_ACCOUNT_ID
               value: "183295447653"
+            - name: AWS_BUCKET
+              value: "dsaid-aig-stg-sentinel-api-extract"
             - name: AWS_GUARDRAILS
               value: "{\n  \"__all__\": {\"id\": \"zyoiy8c0n4j1\", \"version\": \"1\"},\n  \"HATE\": { \"id\": \"abhs558kocmt\", \"version\": \"1\" },\n  \"INSULTS\": { \"id\": \"p2ma0i2qv3cn\", \"version\": \"1\" },\n  \"SEXUAL\": { \"id\": \"dae89b8h1p01\", \"version\": \"1\" },\n  \"VIOLENCE\": { \"id\": \"j2d2gwov48o1\", \"version\": \"1\" },\n  \"MISCONDUCT\": { \"id\": \"049nj3wqa79t\", \"version\": \"1\" },\n  \"PROMPT_ATTACK\": {\"id\": \"dl7lehlzb4p1\", \"version\": \"1\" },\n  \"PII\": {\"id\": \"4ikxhtgo1ov4\", \"version\": \"3\"}\n}\n"
             - name: AWS_REGION
@@ -40,6 +38,8 @@ spec:
               value: "/"
             - name: ENV
               value: "stg"
+            - name: EXPORT_PREFIX
+              value: "exports/"
             - name: GOVTECH_GUARDRAILS
               value: "{\n  \"govtech/lionguard-1.1-cohere-multilingual-v3\": {\n    \"base_url\": \"http://stg-lionguard.stg-lionguard.svc.cluster.local:8000\", \"api_key\": \"dummy\"\n  },\n  \"govtech/lionguard-2-openai-te3l\": {\n    \"base_url\": \"http://stg-lionguard-2.stg-lionguard-2.svc.cluster.local:8000\", \"api_key\": \"dummy\"\n  },\n  \"govtech/stsb-roberta-base-off-topic\": {\n    \"base_url\": \"http://stg-off-topic.stg-off-topic.svc.cluster.local:8000\", \"api_key\": \"dummy\"\n  },\n  \"govtech/system-prompt-leakage\": {\n    \"base_url\": \"http://stg-system-prompt-leakage.stg-system-prompt-leakage.svc.cluster.local:8000\", \"api_key\": \"dummy\"\n  },\n  \"meta-llama/Prompt-Guard-86M\": {\n    \"base_url\": \"http://stg-prompt-guard.stg-prompt-guard.svc.cluster.local:8000\", \"api_key\": \"dummy\"\n  },\n  \"protectai/distilroberta-base-rejection-v1\": {\n    \"base_url\": \"http://stg-drb-rejection.stg-drb-rejection.svc.cluster.local:8000\", \"api_key\": \"dummy\"\n  }\n}\n"
             - name: LOG_LEVEL
