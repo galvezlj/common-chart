@@ -16,24 +16,18 @@ spec:
     spec:
       containers:
         - name: stg-litmus-web
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:v0.16.1
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:v0.17.0rc2
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
               name: stg-litmus-web
           env:
-            - name: APP_NAME
-              value: stg-litmus-web
-            - name: APP_PORT
-              value: "3000"
-            - name: BASE_PATH
-              value: "/" # Set BASE_PATH based on the input path
-            - name: ENV
-              value: stg
             - name: ALLOWED_ORIGINS
               value: "*.dev.aiguardian.gov.sg,*.stg.aiguardian.gov.sg,*.aiguardian.gov.sg"
             - name: APP_NAME
               value: "litmus-web"
+            - name: APP_PORT
+              value: "3000"
             - name: AUTH_ENABLE_LOGIN_PASSWORD
               value: "false"
             - name: AUTH_LOGIN_URL
@@ -44,8 +38,12 @@ spec:
               value: "ap-southeast-1"
             - name: BASE_API_URL
               value: "http://stg-litmus-api.stg-litmus-api.svc.cluster.local:8000"
+            - name: BASE_PATH
+              value: "/"
             - name: BASE_URL
               value: "https://litmus.stg.aiguardian.gov.sg"
+            - name: ENV
+              value: "stg"
             - name: LITMUS_DB_SECRET
               value: "/dsaid/aig/stg/litmus-web/db/litmus"
             - name: LITMUS_ENDPOINT_PARAMETER_PREFIX
@@ -66,6 +64,8 @@ spec:
               value: "540000"
             - name: SENTINEL_URL
               value: "https://sentinel.stg.aiguardian.gov.sg"
+            - name: SERVICE
+              value: "litmus"
             - name: UAM_API_URL
               value: "http://stg-uam-api.stg-uam-api.svc.cluster.local:8000"
             - name: UAM_DB_SECRET
