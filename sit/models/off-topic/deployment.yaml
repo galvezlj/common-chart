@@ -23,9 +23,7 @@ spec:
             - name: APP_NAME
               value: "sit-off-topic"
             - name: APP_PORT
-              value: "\"8000\""
-            - name: BASE_PATH
-              value: ""
+              value: "8000"
             - name: ENV
               value: "sit"
             - name: MAX_WORKERS
