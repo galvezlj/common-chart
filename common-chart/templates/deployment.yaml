@@ -46,7 +46,7 @@ spec:
           env:
             {{- range $key, $value := $envs }}
             - name: {{ $key }}
-              value: {{ $value }}
+              value: {{ quote $value }}
             {{- end }}
             {{- if .Values.secrets }}
             {{- range $index, $entry := .Values.secrets }}
