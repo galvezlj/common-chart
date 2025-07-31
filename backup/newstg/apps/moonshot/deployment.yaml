@@ -16,24 +16,24 @@ spec:
     spec:
       containers:
         - name: stg-moonshot
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiverify/moonshot:v0.16.1
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiverify/moonshot:v0.17.0rc2
           imagePullPolicy: Always
           volumeMounts:
             - mountPath: /common-efs
               name: stg-moonshot
           env:
             - name: APP_NAME
-              value: stg-moonshot
+              value: "stg-moonshot"
             - name: APP_PORT
               value: "5000"
             - name: BASE_PATH
-              value: "/moonshot" # Set BASE_PATH based on the input path
-            - name: ENV
-              value: stg
+              value: "/moonshot"
             - name: CONNECTORS_ENDPOINTS
               value: "/common-efs/moonshot/data/connectors-endpoints"
             - name: DEFAULT_SENTINEL_GUARDRAILS
               value: "{\"lionguard\": {}, \"aws/prompt_attack\": {}, \"off-topic\": {}}"
+            - name: ENV
+              value: "stg"
             - name: HTML_RESULTS
               value: "/common-efs/moonshot/data/generated-outputs/results/html"
             - name: LITMUS
