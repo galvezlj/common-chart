@@ -23,13 +23,13 @@ spec:
               name: config
           env:
             - name: APP_NAME
-              value: stg-uptime-monitor
+              value: "stg-uptime-monitor"
             - name: APP_PORT
               value: "8080"
             - name: BASE_PATH
-              value: "/" # Set BASE_PATH based on the input path
+              value: "/"
             - name: ENV
-              value: stg
+              value: "stg"
             - name: GATUS_CONFIG_PATH
               value: "/apps/uptime-monitor/config/config.yaml"
             - name: LITMUS_API_KEY
