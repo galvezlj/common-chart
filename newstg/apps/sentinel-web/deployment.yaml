@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: stg-sentinel-web
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-web:v0.16.1rc2
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-web:v0.17.0rc3
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
@@ -52,6 +52,8 @@ spec:
               value: "/dsaid/aig/stg/sentinel-web/db/sentinel"
             - name: SENTINEL_UPTIME_KEY_LIST
               value: "stg_sentinel--validate,stg_sentinel-root"
+            - name: SERVICE
+              value: "sentinel"
             - name: UAM_API_URL
               value: "http://stg-uam-api.stg-uam-api.svc.cluster.local:8000"
             - name: UPTIME_API_URL
