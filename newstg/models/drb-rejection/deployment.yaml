@@ -67,3 +67,4 @@ spec:
           type: RuntimeDefault
       serviceAccountName: stg-drb-rejection
       volumes:
+      nodeSelector: null
