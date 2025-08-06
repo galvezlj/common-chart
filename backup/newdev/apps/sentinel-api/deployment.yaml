@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: dev-sentinel-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:2742c216
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:228a8ad6
           imagePullPolicy: IfNotPresent
           volumeMounts:
           env:
@@ -25,7 +25,7 @@ spec:
             - name: APP_NAME
               value: "dev-sentinel-api"
             - name: APP_PORT
-              value: "\"8000\""
+              value: "8000"
             - name: AWS_ACCOUNT_ID
               value: "183295447653"
             - name: AWS_BUCKET
