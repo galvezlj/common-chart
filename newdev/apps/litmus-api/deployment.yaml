@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: dev-litmus-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:0bd157b7
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:0af4bd9a
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
