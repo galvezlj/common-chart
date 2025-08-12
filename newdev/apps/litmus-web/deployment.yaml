@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: dev-litmus-web
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:4604bb8a
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:fa44fe16
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
@@ -36,14 +36,6 @@ spec:
               value: "/auth/techpass/callback"
             - name: AWS_REGION
               value: "ap-southeast-1"
-            - name: BASELINE_ALL_PROMPTS_TIMEOUT
-              value: "180"
-            - name: BASELINE_PLUS_ALL_PROMPTS_TIMEOUT
-              value: "420"
-            - name: BASELINE_PLUS_QUICK_TEST_TIMEOUT
-              value: "30"
-            - name: BASELINE_QUICK_TEST_TIMEOUT
-              value: "10"
             - name: BASE_API_URL
               value: "http://dev-litmus-api.dev-litmus-api.svc.cluster.local:8000"
             - name: BASE_PATH
