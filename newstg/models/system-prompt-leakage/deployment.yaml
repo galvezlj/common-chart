@@ -82,4 +82,3 @@ spec:
           type: RuntimeDefault
       serviceAccountName: stg-system-prompt-leakage
       volumes:
-      nodeSelector: null
