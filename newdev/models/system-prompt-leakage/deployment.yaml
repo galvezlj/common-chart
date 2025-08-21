@@ -16,18 +16,16 @@ spec:
     spec:
       containers:
         - name: dev-system-prompt-leakage
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/system-prompt-leakage:latest
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/system-prompt-leakage:7c2b1c6a
           imagePullPolicy: Always
           volumeMounts:
           env:
             - name: APP_NAME
-              value: dev-system-prompt-leakage
+              value: "dev-system-prompt-leakage"
             - name: APP_PORT
               value: "8000"
-            - name: BASE_PATH
-              value:  # Set BASE_PATH based on the input path
             - name: ENV
-              value: dev
+              value: "dev"
             - name: MAX_WORKERS
               value: "1"
             - name: AZURE_OPENAI_API_KEY
