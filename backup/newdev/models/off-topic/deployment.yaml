@@ -22,18 +22,16 @@ spec:
           effect: NoSchedule
       containers:
         - name: dev-off-topic
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/off-topic:latest-gpu
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/off-topic:7c2b1c6a-gpu
           imagePullPolicy: Always
           volumeMounts:
           env:
             - name: APP_NAME
-              value: dev-off-topic
+              value: "dev-off-topic"
             - name: APP_PORT
               value: "8000"
-            - name: BASE_PATH
-              value:  # Set BASE_PATH based on the input path
             - name: ENV
-              value: dev
+              value: "dev"
             - name: MAX_WORKERS
               value: "1"
           resources:
