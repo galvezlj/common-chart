@@ -16,18 +16,16 @@ spec:
     spec:
       containers:
         - name: dev-lionguard-2
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/lionguard-2:latest
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/lionguard-2:7c2b1c6a
           imagePullPolicy: Always
           volumeMounts:
           env:
             - name: APP_NAME
-              value: dev-lionguard-2
+              value: "dev-lionguard-2"
             - name: APP_PORT
               value: "8000"
-            - name: BASE_PATH
-              value:  # Set BASE_PATH based on the input path
             - name: ENV
-              value: dev
+              value: "dev"
             - name: MAX_WORKERS
               value: "1"
             - name: TEST_RESTART_POD
