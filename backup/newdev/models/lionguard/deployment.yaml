@@ -21,13 +21,11 @@ spec:
           volumeMounts:
           env:
             - name: APP_NAME
-              value: dev-lionguard
+              value: "dev-lionguard"
             - name: APP_PORT
               value: "8000"
-            - name: BASE_PATH
-              value:  # Set BASE_PATH based on the input path
             - name: ENV
-              value: dev
+              value: "dev"
             - name: MAX_WORKERS
               value: "1"
           resources:
