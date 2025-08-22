@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: dev-litmus-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:12eca86d
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:be84c5ed
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
@@ -37,7 +37,7 @@ spec:
             - name: AWS_REGION
               value: "ap-southeast-1"
             - name: AWS_SES_FROM_EMAIL
-              value: "no-reply@aiguardian.gov.sg"
+              value: "no-reply@litmus.dev.aiguardian.gov.sg"
             - name: BASE_PATH
               value: "/api/v1"
             - name: BASE_URL
