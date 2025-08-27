@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: dev-sentinel-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:f2ab3e32
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:34800c56
           imagePullPolicy: IfNotPresent
           volumeMounts:
           env:
@@ -49,7 +49,7 @@ spec:
             - name: PRODUCT
               value: "sentinel-api"
             - name: SENTINEL_CORE_API_BASE_URL
-              value: "http://dev-sentinel-core-api.dev-sentinel-core-api.svc.cluster.local:8000"
+              value: "http://dev-sentinel-core-api.dev-sentinel-core-api.svc.cluster.local:5070"
             - name: SENTINEL_DB_SECRET
               value: "/dsaid/aig/dev/sentinel-api/db/sentinel"
             - name: SENTINEL_ENDPOINT
