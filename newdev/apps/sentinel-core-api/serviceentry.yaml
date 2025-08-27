@@ -51,4 +51,3 @@ spec:
   location: MESH_INTERNAL
   exportTo:
   - dev-sentinel-web
-  - dev-sentinel-api
