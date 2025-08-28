@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: dev-sentinel-core-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-core-api:3de91bc0
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-core-api:3530e83c
           imagePullPolicy: IfNotPresent
           volumeMounts:
           env:
@@ -40,6 +40,8 @@ spec:
               value: "production"
             - name: SENTINEL_DB_SECRET
               value: "/dsaid/aig/dev/sentinel-core-api/db/sentinel"
+            - name: UAM_DB_SECRET
+              value: "/dsaid/aig/dev/sentinel-core-api/db/uam"
             - name: JWT_SECRET_KEY
               valueFrom:
                 secretKeyRef:
