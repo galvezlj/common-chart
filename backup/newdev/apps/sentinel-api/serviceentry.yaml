@@ -68,3 +68,20 @@ spec:
   location: MESH_INTERNAL
   exportTo:
   - dev-moonshot
+---
+# Source: common-chart/templates/serviceentry.yaml
+apiVersion: networking.istio.io/v1beta1
+kind: ServiceEntry
+metadata:
+  name: dev-sentinel-api-sentinel-core-api
+spec:
+  hosts:
+  - "dev-sentinel-core-api.dev-sentinel-core-api.svc.cluster.local"
+  ports:
+  - name: http
+    number: 8000
+    protocol: http
+  resolution: DNS
+  location: MESH_INTERNAL
+  exportTo:
+  - "."
