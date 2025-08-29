@@ -60,7 +60,7 @@ spec:
             periodSeconds: 10
             timeoutSeconds: 5
             failureThreshold: 3
-          startupProbe: 
+          startupProbe:
             failureThreshold: 20
             httpGet:
               path: /
@@ -75,3 +75,4 @@ spec:
           type: RuntimeDefault
       serviceAccountName: stg-lionguard
       volumes:
+      nodeSelector: null
