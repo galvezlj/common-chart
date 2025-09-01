@@ -36,7 +36,7 @@ spec:
               value: "1"
           resources:
             requests:
-              cpu: 1
+              cpu: 500m
               memory: 1536Mi
             limits:
               nvidia.com/gpu: 1
