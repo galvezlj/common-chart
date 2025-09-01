@@ -25,7 +25,6 @@ metadata:
 spec:
   hosts:
   - "ai-aiguardiannprodhub243940247067.openai.azure.com"
-  - "huggingface.co"
   ports:
   - name: https
     number: 443
