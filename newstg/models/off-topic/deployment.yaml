@@ -14,12 +14,8 @@ spec:
       labels:
         app: stg-off-topic
     spec:
-      nodeSelector:
-        type: tenant_gpu
-      tolerations:
-        - key: nvidia.com/gpu
-          operator: Exists
-          effect: NoSchedule
+      nodeSelector: {}
+      tolerations: []
       containers:
         - name: stg-off-topic
           image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/off-topic:61572aa2-gpu
@@ -38,8 +34,7 @@ spec:
             requests:
               cpu: 500m
               memory: 1536Mi
-            limits:
-              nvidia.com/gpu: 1
+            limits: {}
           ports:
             - containerPort: 8000
           securityContext:
