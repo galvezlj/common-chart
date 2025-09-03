@@ -27,6 +27,7 @@ spec:
   - "*.gov.sg"
   - "*.openai.azure.com"
   - "*.cognitiveservices.azure.com"
+  - "*.services.ai.azure.com"
   - "digiwork-lta.net"
   - "*.sentosa.com.sg"
   - "aiguardian-testapp.azurewebsites.net"
