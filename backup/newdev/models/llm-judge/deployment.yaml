@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: dev-llm-judge
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/llm-judge:4eca61fb
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/llm-judge:fa9a03dd
           imagePullPolicy: Always
           volumeMounts:
           env:
