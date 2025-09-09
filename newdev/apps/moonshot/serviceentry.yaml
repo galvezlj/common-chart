@@ -28,7 +28,7 @@ spec:
   - "*.openai.azure.com"
   - "*.cognitiveservices.azure.com"
   - "*.services.ai.azure.com"
-  - "*.southeastasia.inference.ml.azure.com"
+  - "*.inference.ml.azure.com"
   - "digiwork-lta.net"
   - "*.sentosa.com.sg"
   - "aiguardian-testapp.azurewebsites.net"
