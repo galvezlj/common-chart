@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: sit-moonshot
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiverify/moonshot:main_b7542635
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiverify/moonshot:main_0555f8b0
           imagePullPolicy: Always
           volumeMounts:
             - mountPath: /common-efs
