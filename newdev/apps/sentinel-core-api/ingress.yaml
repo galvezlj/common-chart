@@ -1,0 +1,31 @@
+---
+# Source: common-chart/templates/ingress.yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: dev-sentinel-core-api
+  annotations:
+    konghq.com/strip-path: "true"
+spec:
+  ingressClassName: kong-alb-default
+  rules:
+---
+# Source: common-chart/templates/ingress.yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: dev-sentinel-core-api-internal-nlb
+  annotations:
+    konghq.com/strip-path: "true"
+spec:
+  ingressClassName: kong-internal
+  rules:
+  - http:
+      paths:
+      - pathType: Prefix
+        path: /dev/sentinel/api/v1/core
+        backend:
+          service:
+            name: dev-sentinel-core-api
+            port:
+              number: 5070
