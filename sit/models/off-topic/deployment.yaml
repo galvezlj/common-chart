@@ -30,11 +30,11 @@ spec:
               value: "1"
           resources:
             requests:
-              cpu: 500m
-              memory: 768Mi
+              cpu: 1500m
+              memory: 1536Mi
             limits:
-              cpu: 1
-              memory: 1Gi
+              cpu: 2
+              memory: 2Gi
           ports:
             - containerPort: 8000
           securityContext:
@@ -48,7 +48,7 @@ spec:
             httpGet:
               path: /
               port: 8000
-            initialDelaySeconds: 50
+            initialDelaySeconds: 300
             periodSeconds: 10
             timeoutSeconds: 5
             failureThreshold: 3
@@ -56,7 +56,7 @@ spec:
             httpGet:
               path: /
               port: 8000
-            initialDelaySeconds: 50
+            initialDelaySeconds: 300
             periodSeconds: 10
             timeoutSeconds: 5
             failureThreshold: 3
