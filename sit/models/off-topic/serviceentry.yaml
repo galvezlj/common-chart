@@ -21,7 +21,7 @@ spec:
 apiVersion: networking.istio.io/v1beta1
 kind: ServiceEntry
 metadata:
-  name: sit-prompt-injection-external-whitelist
+  name: sit-off-topic-external-whitelist
 spec:
   hosts:
   - "huggingface.co"
