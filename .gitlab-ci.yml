@@ -25,6 +25,7 @@ stages:
 variables:
   HELM_VERSION: "v3.16.2" # Update to the desired Helm version
   PACKAGE_VERSION: "$CI_COMMIT_TAG"
+  BASE_DIRS: "newstg/models newdev/models"  # Space-delimited list of all model base dirs with gpu
 
 build_chart:
   stage: build
@@ -70,72 +71,61 @@ before_script:
   # - git config --global commit.gpgsign true  # Ensure all commits are signed
   - git remote set-url origin "https://${GITLAB_ACCESS}@sgts.gitlab-dedicated.com/wog/gvt/cstack/groups/tenants/dedicated/gvt/aig/cstack-manifests.git"
 
-variables:
-  # GIT_USER: 
-  # GIT_EMAIL: 
-  BASE_DIR: "newstg/models"
-  BACKUP_DIR: "backup/newstg/models"
-  # GPG_KEY: 
-  # GPG_PASSPHRASE: 
-
 modify_yaml:
   image: registry.sgts.gitlab-dedicated.com/wog/gvt/dsaid-snt-account-1/dsaid-snt/llm/aiguardian/devops/dockers/iac-tools-aws-n-test-server:v0.0.54
   stage: modify
   script:
     - echo "Starting modification process for GPU removal"
     - |
-      for folder in "$BASE_DIR"/*/; do
-        folder="${folder%/}"
-        folder_name=$(basename "$folder")
-        backup_folder="$BACKUP_DIR/$folder_name"
-        
-        # Check if the backup folder exists
-        if [ ! -d "$backup_folder" ]; then
-          echo "Skipping $folder_name, no backup found."
-          continue
-        fi
-        
-        echo "Checking $folder_name..."
-
-        # Loop through all YAML files and modify tolerations
-        find "$folder" -type f -name "deployment.yaml" -print0 | while IFS= read -r -d '' file; do
-          # Process only if deployment file contains nvidia.com/gpu
-          if ! grep -q 'nvidia\.com/gpu' "$file"; then
-            echo "Skipping $file (no nvidia.com/gpu references)"
+      for BASE in $BASE_DIRS; do
+        echo "Processing base dir: $BASE_DIR"
+        for folder in "$BASE_DIR"/*/; do
+          folder="${folder%/}"
+          folder_name=$(basename "$folder")
+          backup_folder="backup/$BASE_DIR/$folder_name"
+          
+          # Check if the backup folder exists
+          if [ ! -d "$backup_folder" ]; then
+            echo "Skipping $folder_name, no backup at $backup_folder"
             continue
           fi
+          
+          echo "Checking $folder_name..."
 
-          # Use yq to delete the specific tolerations block
+          # Loop through all YAML files and modify tolerations
+          find "$folder" -type f -name "deployment.yaml" -print0 | while IFS= read -r -d '' file; do
+            # Process only if file contains nvidia.com/gpu
+            if ! grep -q 'nvidia\.com/gpu' "$file"; then
+              echo "Skipping $file (no nvidia.com/gpu references)"
+              continue
+            fi
 
-          echo "Modifying $file"
-          cat $file
-          echo "end of $file original content pulled"
+            # Use yq to delete the specific tolerations block
 
-          # Remove matching tolerations
-          yq eval 'del(.spec.template.spec.tolerations[] | select(.key == "nvidia.com/gpu" and .operator == "Exists" and .effect == "NoSchedule"))' -i "$file"
+            echo "Modifying $file"
+            # Remove matching tolerations
+            yq eval 'del(.spec.template.spec.tolerations[] | select(.key == "nvidia.com/gpu" and .operator == "Exists" and .effect == "NoSchedule"))' -i "$file"
 
-          git diff $file
+            git diff $file
 
-          echo "that was the file after the first yq"
+            echo "that was the file after the first yq"
 
-          # Remove nodeSelector.type == tenant_gpu (only the key)
-          yq eval '(.spec.template.spec.nodeSelector | select(.type == "tenant_gpu")) |= del(.type)' -i "$file"
+            # Remove nodeSelector.type == tenant_gpu
+            yq eval '(.spec.template.spec.nodeSelector | select(.type == "tenant_gpu")) |= del(.type)' -i "$file"
 
-          git diff $file
-          echo "that was the file after the second yq"
+           git diff $file
+           echo "that was the file after the second yq"
 
-          # Remove gpu resource requests/limits
-          yq eval 'with(.spec.template.spec.containers[]; del(.resources.requests."nvidia.com/gpu") | del(.resources.limits."nvidia.com/gpu"))' -i "$file"
+            # Remove gpu resource requests/limits
+            yq eval 'with(.spec.template.spec.containers[]; del(.resources.requests."nvidia.com/gpu") | del(.resources.limits."nvidia.com/gpu"))' -i "$file"
 
-          git diff $file
-          echo "that was the file after the third yq"
-
-          git add "$file"
-          echo "Modified $file"
+            git add "$file"
+            echo "Modified $file"
+          done
         done
       done
     - echo "Commit and push the changes back to the repository"
-    - git diff-index --quiet HEAD || git commit -m "Remove GPU tolerations from deployment files"
+    - git diff-index --quiet HEAD || git commit -m "Remove GPU requests from deployment files by pipelines/${CI_PIPELINE_ID}"
     - git push origin HEAD:"$CI_COMMIT_REF_NAME" || echo "No changes to push"
   rules:
     - if: '$CI_PIPELINE_SOURCE == "web" && "$[[ inputs.pipeline ]]" == "disable-gpu"'
@@ -157,26 +147,29 @@ restore_yaml:
   stage: restore
   script:
     - |
-      for folder in "$BASE_DIR"/*/; do
-        folder="${folder%/}";  
-        folder_name=$(basename "$folder");
-        backup_folder="$BACKUP_DIR/$folder_name";
+      for BASE in $BASE_DIRS; do
+        echo "Restoring base dir: $BASE_DIR"
+        for folder in "$BASE_DIR"/*/; do
+          folder="${folder%/}"
+          folder_name=$(basename "$folder")
+          backup_folder="backup/$BASE_DIR/$folder_name"
 
-        if [ ! -d "$backup_folder" ]; then echo "Skipping $folder_name, no backup found."; continue; fi;
+          if [ ! -d "$backup_folder" ]; then echo "Skipping $folder_name, no backup found at $backup_folder"; continue; fi
 
-        # Process only if deployment file contains nvidia.com/gpu
-        if ! grep -q 'nvidia\.com/gpu' "$backup_folder/deployment.yaml"; then
-          echo "Skipping $backup_folder (no nvidia.com/gpu references)"
-          continue
-        fi
+          # Process only if deployment file contains nvidia.com/gpu
+          if [ ! -f "$backup_folder/deployment.yaml" ] || ! grep -q 'nvidia\.com/gpu' "$backup_folder/deployment.yaml"; then
+            echo "Skipping $folder_name (no gpu refs in backup)"
+            continue
+          fi
 
-        echo "Restoring $folder_name...";
-        rm -rf "$folder";
-        cp -r "$backup_folder" "$folder";
-        git add "$folder";
+          echo "Restoring $folder_name..."
+          rm -rf "$folder"
+          cp -r "$backup_folder" "$folder"
+          git add "$folder"
+        done
       done
     - echo "Signing commit..."
-    - git commit -m "Restore folders from backup at $(date)" || echo "No changes to commit"
+    - git commit -m "Restore GPU requests from backup by pipelines/${CI_PIPELINE_ID}" || echo "No changes to commit"
     - git push origin HEAD:"$CI_COMMIT_REF_NAME" || echo "No changes to push"
   rules:
     - if: '$CI_PIPELINE_SOURCE == "web" && "$[[ inputs.pipeline ]]" == "enable-gpu"'
