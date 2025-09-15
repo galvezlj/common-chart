@@ -77,7 +77,7 @@ modify_yaml:
   script:
     - echo "Starting modification process for GPU removal"
     - |
-      for BASE in $BASE_DIRS; do
+      for BASE_DIR in $BASE_DIRS; do
         echo "Processing base dir: $BASE_DIR"
         for folder in "$BASE_DIR"/*/; do
           folder="${folder%/}"
@@ -147,7 +147,7 @@ restore_yaml:
   stage: restore
   script:
     - |
-      for BASE in $BASE_DIRS; do
+      for BASE_DIR in $BASE_DIRS; do
         echo "Restoring base dir: $BASE_DIR"
         for folder in "$BASE_DIR"/*/; do
           folder="${folder%/}"
