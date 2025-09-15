@@ -18,6 +18,11 @@ variables:
   HELM_VERSION: "v3.16.2" # Update to the desired Helm version
   PACKAGE_VERSION: "$CI_COMMIT_TAG"
 
+spec:
+  inputs:
+    pipeline:
+      options: ["enable-gpu", "disable-gpu"]
+
 build_chart:
   stage: build
   image: $NEXUSREPO_DOCKER_PROXY_HOSTNAME/alpine/helm:latest
@@ -124,7 +129,7 @@ modify_yaml:
         git push origin HEAD:"$CI_COMMIT_REF_NAME"
       done
   rules:
-    - if: '$CI_PIPELINE_SOURCE == "web"'
+    - if: '$CI_PIPELINE_SOURCE == "web" && $[[ inputs.pipeline ]] == "disable-gpu"'
     - if: '$CI_PIPELINE_SCHEDULE_ID == "modify_schedule"'
 
 terminate_gpu:
@@ -135,7 +140,7 @@ terminate_gpu:
     - sleep 30
     - ./scripts/kill-gpu.sh
   rules:
-    - if: '$CI_PIPELINE_SOURCE == "web"'
+    - if: '$CI_PIPELINE_SOURCE == "web" && $[[ inputs.pipeline ]] == "disable-gpu"'
     - if: '$CI_PIPELINE_SCHEDULE_ID == "modify_schedule"'
   needs: [modify_yaml]
 
@@ -157,5 +162,6 @@ restore_yaml:
     - git commit -m "Restore folders from backup at $(date)" || echo "No changes to commit"
     - git push origin HEAD:"$CI_COMMIT_REF_NAME" || echo "No changes to push"
   rules:
+    - if: '$CI_PIPELINE_SOURCE == "web" && $[[ inputs.pipeline ]] == "enable-gpu"'
     - if: '$CI_PIPELINE_SCHEDULE_ID == "restore_schedule"'
     - if: '$CI_PIPELINE_SOURCE == "api"'
