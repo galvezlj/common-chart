@@ -71,7 +71,7 @@ variables:
   # GPG_PASSPHRASE: 
 
 modify_yaml:
-  image: registry.sgts.gitlab-dedicated.com/wog/gvt/dsaid-snt-account-1/dsaid-snt/llm/aiguardian/devops/dockers/iac-tools-aws-n-test-server:v0.0.25
+  image: registry.sgts.gitlab-dedicated.com/wog/gvt/dsaid-snt-account-1/dsaid-snt/llm/aiguardian/devops/dockers/iac-tools-aws-n-test-server:v0.0.54
   stage: modify
   script:
     - echo "Starting modification process for GPU removal"
@@ -139,7 +139,7 @@ terminate_gpu:
   needs: [modify_yaml]
 
 restore_yaml:
-  image: registry.sgts.gitlab-dedicated.com/wog/gvt/dsaid-snt-account-1/dsaid-snt/llm/aiguardian/devops/dockers/iac-tools-aws-n-test-server:v0.0.25
+  image: registry.sgts.gitlab-dedicated.com/wog/gvt/dsaid-snt-account-1/dsaid-snt/llm/aiguardian/devops/dockers/iac-tools-aws-n-test-server:v0.0.54
   stage: restore
   script:
     - for folder in "$BASE_DIR"/*/; do
