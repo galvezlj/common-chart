@@ -18,7 +18,7 @@ spec:
       tolerations: []
       containers:
         - name: dev-off-topic
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/off-topic:e032677a-gpu
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/off-topic:e032677a
           imagePullPolicy: Always
           volumeMounts:
           env:
