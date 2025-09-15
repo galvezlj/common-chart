@@ -67,4 +67,3 @@ spec:
           type: RuntimeDefault
       serviceAccountName: stg-prompt-injection
       volumes:
-      nodeSelector: null
