@@ -99,51 +99,56 @@ modify_yaml:
 
         # Loop through all YAML files and modify tolerations
         find "$folder" -type f -name "deployment.yaml" -print0 | while IFS= read -r -d '' file; do
+          # Process only if deployment file contains nvidia.com/gpu
+          if ! grep -q 'nvidia\.com/gpu' "$file"; then
+            echo "Skipping $file (no nvidia.com/gpu references)"
+            continue
+          fi
+
           # Use yq to delete the specific tolerations block
 
           echo "Modifying $file"
           cat $file
           echo "end of $file original content pulled"
 
+          # Remove matching tolerations
           yq eval 'del(.spec.template.spec.tolerations[] | select(.key == "nvidia.com/gpu" and .operator == "Exists" and .effect == "NoSchedule"))' -i "$file"
 
           git diff $file
 
           echo "that was the file after the first yq"
 
-          # yq eval 'select(.spec.template.spec.nodeSelector.type == "tenant_gpu") | del(.spec.template.spec.nodeSelector)' -i "$file"
+          # Remove nodeSelector.type == tenant_gpu (only the key)
           yq eval '(.spec.template.spec.nodeSelector | select(.type == "tenant_gpu")) |= del(.type)' -i "$file"
 
           git diff $file
           echo "that was the file after the second yq"
 
+          # Remove gpu resource requests/limits
           yq eval 'with(.spec.template.spec.containers[]; del(.resources.requests."nvidia.com/gpu") | del(.resources.limits."nvidia.com/gpu"))' -i "$file"
 
           git diff $file
           echo "that was the file after the third yq"
 
-          # Optionally, you can add a commit here to save changes before pushing
           git add "$file"
           echo "Modified $file"
         done
-        
-        # Commit and push the changes back to the repository
-        git diff-index --quiet HEAD || git commit -m "Remove GPU tolerations from deployment files"
-        git push origin HEAD:"$CI_COMMIT_REF_NAME"
       done
+    - echo "Commit and push the changes back to the repository"
+    - git diff-index --quiet HEAD || git commit -m "Remove GPU tolerations from deployment files"
+    - git push origin HEAD:"$CI_COMMIT_REF_NAME" || echo "No changes to push"
   rules:
-    - if: '$CI_PIPELINE_SOURCE == "web" && $[[ inputs.pipeline ]] == "disable-gpu"'
+    - if: '$CI_PIPELINE_SOURCE == "web" && "$[[ inputs.pipeline ]]" == "disable-gpu"'
     - if: '$CI_PIPELINE_SCHEDULE_ID == "modify_schedule"'
 
 terminate_gpu:
   extends: .invoke-awscli-commands-with-assumerole
   stage: modify
   script:
-  script:
     - sleep 30
     - ./scripts/kill-gpu.sh
   rules:
-    - if: '$CI_PIPELINE_SOURCE == "web" && $[[ inputs.pipeline ]] == "disable-gpu"'
+    - if: '$CI_PIPELINE_SOURCE == "web" && "$[[ inputs.pipeline ]]" == "disable-gpu"'
     - if: '$CI_PIPELINE_SCHEDULE_ID == "modify_schedule"'
   needs: [modify_yaml]
 
@@ -151,11 +156,20 @@ restore_yaml:
   image: registry.sgts.gitlab-dedicated.com/wog/gvt/dsaid-snt-account-1/dsaid-snt/llm/aiguardian/devops/dockers/iac-tools-aws-n-test-server:v0.0.54
   stage: restore
   script:
-    - for folder in "$BASE_DIR"/*/; do
+    - |
+      for folder in "$BASE_DIR"/*/; do
         folder="${folder%/}";  
         folder_name=$(basename "$folder");
         backup_folder="$BACKUP_DIR/$folder_name";
+
         if [ ! -d "$backup_folder" ]; then echo "Skipping $folder_name, no backup found."; continue; fi;
+
+        # Process only if deployment file contains nvidia.com/gpu
+        if ! grep -q 'nvidia\.com/gpu' "$backup_folder/deployment.yaml"; then
+          echo "Skipping $backup_folder (no nvidia.com/gpu references)"
+          continue
+        fi
+
         echo "Restoring $folder_name...";
         rm -rf "$folder";
         cp -r "$backup_folder" "$folder";
@@ -165,6 +179,6 @@ restore_yaml:
     - git commit -m "Restore folders from backup at $(date)" || echo "No changes to commit"
     - git push origin HEAD:"$CI_COMMIT_REF_NAME" || echo "No changes to push"
   rules:
-    - if: '$CI_PIPELINE_SOURCE == "web" && $[[ inputs.pipeline ]] == "enable-gpu"'
+    - if: '$CI_PIPELINE_SOURCE == "web" && "$[[ inputs.pipeline ]]" == "enable-gpu"'
     - if: '$CI_PIPELINE_SCHEDULE_ID == "restore_schedule"'
     - if: '$CI_PIPELINE_SOURCE == "api"'
