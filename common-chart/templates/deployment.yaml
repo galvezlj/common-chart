@@ -57,6 +57,11 @@ spec:
             - mountPath: {{ .Values.efs_volume.path }}
               name: {{ .Values.name }}
             {{- end }}
+            {{- if .Values.cacerts }}
+            - name: certs-out
+              mountPath: /etc/ssl/certs/ca-certificates.crt
+              subPath: ca-certificates.crt
+            {{- end }}
             {{- range .Values.mappedfiles }}
             - mountPath: {{ .dir }}
               name: {{ .name }}
