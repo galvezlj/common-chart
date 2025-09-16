@@ -32,8 +32,3 @@ spec:
 
 ---
 
-volumes:
-- name: ca-cert-cpfb-toolscentral-dev
-  secret:
-    secretName: ca-cert-cpfb-toolscentral-dev
-
