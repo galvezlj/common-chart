@@ -13,3 +13,4 @@ resources:
   - persistentvolumeclaim.yaml
   - serviceentry.yaml
   - istio.yaml
+  - spiking.yaml

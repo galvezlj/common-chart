@@ -1,0 +1,31 @@
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  name: ca-cert-cpfb-toolscentral-dev
+spec:
+  refreshInterval: 1h
+  secretStoreRef:
+    name: aws-secrets
+    kind: SecretStore
+  target:
+    name: ca-cert-cpfb-toolscentral-dev
+  data:
+    - secretKey: CACERT
+      remoteRef:
+        key: /dsaid/aig/stg/moonshot/certs/cpfb-toolscentral-dev
+
+---
+
+apiVersion: external-secrets.io/v1beta1
+kind: SecretStore
+metadata:
+  name: aws-secrets
+spec:
+  provider:
+    aws:
+      service: SecretsManager
+      region: ap-southeast-1
+      auth:
+        jwt:
+          serviceAccountRef:
+            name: stg-moonshot
