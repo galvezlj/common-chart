@@ -44,6 +44,9 @@ spec:
           volumeMounts:
             - mountPath: /common-efs
               name: dev-moonshot
+            - name: certs-out
+              mountPath: /etc/ssl/certs/ca-certificates.crt
+              subPath: ca-certificates.crt
           env:
             - name: APP_NAME
               value: "dev-moonshot"
