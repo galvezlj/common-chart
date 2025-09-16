@@ -22,8 +22,7 @@ spec:
             - mountPath: /common-efs
               name: stg-moonshot
             - name: ca-cert-cpfb-toolscentral-dev
-              mountPath: /etc/ssl/certs/ca.crt
-              subPath: ca.crt
+              mountPath: /etc/ssl/certs/ca-cpfb.crt
               readOnly: true
           env:
             - name: APP_NAME
