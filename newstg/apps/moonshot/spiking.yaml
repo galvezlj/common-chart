@@ -10,7 +10,8 @@ spec:
   target:
     name: ca-cert-cpfb-toolscentral-dev
   data:
-    - remoteRef:
+    - secretKey: ca.crt
+      remoteRef:
         key: /dsaid/aig/stg/moonshot/certs/cpfb-toolscentral-dev
 
 ---

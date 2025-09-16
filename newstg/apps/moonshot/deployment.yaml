@@ -23,6 +23,7 @@ spec:
               name: stg-moonshot
             - name: ca-cert-cpfb-toolscentral-dev
               mountPath: /etc/ssl/certs/ca-cpfb.crt
+              subPath: ca.crt 
               readOnly: true
           env:
             - name: APP_NAME
