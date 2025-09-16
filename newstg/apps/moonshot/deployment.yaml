@@ -23,6 +23,14 @@ spec:
         - |
           echo "[Init] Merging certs..."
           cat /etc/ssl/certs/ca-certificates.crt /certs/cacert-cpfb.crt > /work/ca-certificates.crt
+        securityContext:
+          allowPrivilegeEscalation: false
+          runAsNonRoot: true
+          runAsUser: 1000
+          capabilities:
+            drop: ["ALL"]
+          seccompProfile:
+            type: RuntimeDefault
         volumeMounts:
         - name: certs-out
           mountPath: /work
