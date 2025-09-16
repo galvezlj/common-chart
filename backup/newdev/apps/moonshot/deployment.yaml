@@ -14,9 +14,32 @@ spec:
       labels:
         app: dev-moonshot
     spec:
+      initContainers:
+      - name: cert-merge
+        image: alpine:3.20
+        command:
+        - sh
+        - -c
+        - |
+          echo "[Init] Merging certs..."
+          cat /etc/ssl/certs/ca-certificates.crt /certs/ca.crt > /work/ca-certificates.crt
+        securityContext:
+          allowPrivilegeEscalation: false
+          runAsNonRoot: true
+          runAsUser: 1000
+          capabilities:
+            drop: ["ALL"]
+          seccompProfile:
+            type: RuntimeDefault
+        volumeMounts:
+        - name: certs-out
+          mountPath: /work
+        - name: dev-moonshot-cacert
+          mountPath: /certs/ca.crt
+          subPath: ca.crt
       containers:
         - name: dev-moonshot
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiverify/moonshot:33243e1e
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiverify/moonshot:25dadcab
           imagePullPolicy: Always
           volumeMounts:
             - mountPath: /common-efs
@@ -88,3 +111,8 @@ spec:
         - name: dev-moonshot
           persistentVolumeClaim:
             claimName: dev-moonshot
+        - name: dev-moonshot-cacert
+          secret:
+            secretName: dev-moonshot-cacert
+        - name: certs-out
+          emptyDir: {}
