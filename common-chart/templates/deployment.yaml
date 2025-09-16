@@ -23,6 +23,31 @@ spec:
           operator: Exists
           effect: NoSchedule
       {{- end }}
+      {{- if .Values.cacerts }}
+      initContainers:
+      - name: cert-merge
+        image: alpine:3.20
+        command:
+        - sh
+        - -c
+        - |
+          echo "[Init] Merging certs..."
+          cat /etc/ssl/certs/ca-certificates.crt /certs/ca.crt > /work/ca-certificates.crt
+        securityContext:
+          allowPrivilegeEscalation: false
+          runAsNonRoot: true
+          runAsUser: 1000
+          capabilities:
+            drop: ["ALL"]
+          seccompProfile:
+            type: RuntimeDefault
+        volumeMounts:
+        - name: certs-out
+          mountPath: /work
+        - name: {{ .Values.name }}-cacert
+          mountPath: /certs/ca.crt
+          subPath: ca.crt
+      {{- end }}
       containers:
         - name: {{ .Values.name }}
           image: {{ .Values.image }}
@@ -113,6 +138,13 @@ spec:
         - name: {{ .Values.name }}
           persistentVolumeClaim:
             claimName: {{ .Values.name }}
+        {{- end }}
+        {{- if .Values.cacerts }}
+        - name: {{ .Values.name }}-cacert
+          secret:
+            secretName: {{ .Values.name }}-cacert
+        - name: certs-out
+          emptyDir: {}
         {{- end }}
         {{- range .Values.mappedfiles }}
         - name: {{ .name }}
