@@ -22,7 +22,7 @@ resources:
   - persistentvolume.yaml
   - persistentvolumeclaim.yaml
 {{- end }}
-{{- if .Values.secrets }}
+{{- if or .Values.secrets .Values.cacerts }}
   - secrets.yaml
 {{- end }}
 {{- if .Values.discovery }}
