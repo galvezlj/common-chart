@@ -22,7 +22,7 @@ spec:
         - -c
         - |
           echo "[Init] Merging certs..."
-          cat /etc/ssl/certs/ca-certificates.crt /certs/cacert-cpfb.crt > /etc/ssl/certs/ca-certificates.crt
+          cat /etc/ssl/certs/ca-certificates.crt /certs/cacert-cpfb.crt > /work/ca-certificates.crt
         volumeMounts:
         - name: certs-out
           mountPath: /work
@@ -40,6 +40,9 @@ spec:
               mountPath: /etc/ssl/certs/ca-cpfb.crt
               subPath: ca.crt 
               readOnly: true
+            - name: certs-out
+              mountPath: /etc/ssl/certs/ca-certificates.crt
+              subPath: ca-certificates.crt
           env:
             - name: APP_NAME
               value: "stg-moonshot"
@@ -110,3 +113,5 @@ spec:
         - name: ca-cert-cpfb-toolscentral-dev
           secret:
             secretName: ca-cert-cpfb-toolscentral-dev
+        - name: certs-out
+          emptyDir: {}
