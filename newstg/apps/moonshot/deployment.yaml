@@ -14,6 +14,21 @@ spec:
       labels:
         app: stg-moonshot
     spec:
+      initContainers:
+      - name: cert-merge
+        image: alpine:3.20
+        command:
+        - sh
+        - -c
+        - |
+          echo "[Init] Merging certs..."
+          cat /etc/ssl/certs/ca-certificates.crt /certs/cacert-cpfb.crt > /etc/ssl/certs/ca-certificates.crt
+        volumeMounts:
+        - name: certs-out
+          mountPath: /work
+        - name: ca-cert-cpfb-toolscentral-dev
+          mountPath: /certs/cacert-cpfb.crt
+          subPath: ca.crt
       containers:
         - name: stg-moonshot
           image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiverify/moonshot:v0.20.0rc3
