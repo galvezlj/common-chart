@@ -11,6 +11,5 @@ resources:
   - hpa.yaml
   - persistentvolume.yaml
   - persistentvolumeclaim.yaml
-  - secrets.yaml
   - serviceentry.yaml
   - istio.yaml
