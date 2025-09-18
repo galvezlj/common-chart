@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: sit-off-topic
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/off-topic:6565b2e1-gpu
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/off-topic:044a2801-gpu
           imagePullPolicy: Always
           volumeMounts:
           env:
@@ -26,6 +26,8 @@ spec:
               value: "8000"
             - name: ENV
               value: "sit"
+            - name: HF_HUB_OFFLINE
+              value: "1"
             - name: MAX_WORKERS
               value: "1"
           resources:
