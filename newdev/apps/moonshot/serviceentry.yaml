@@ -32,7 +32,6 @@ spec:
   - "digiwork-lta.net"
   - "*.sentosa.com.sg"
   - "aiguardian-testapp.azurewebsites.net"
-  - "*.mol-vica.com"
   ports:
   - name: https
     number: 443
