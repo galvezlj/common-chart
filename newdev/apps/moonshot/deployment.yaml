@@ -39,7 +39,7 @@ spec:
           subPath: ca.crt
       containers:
         - name: dev-moonshot
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiverify/moonshot:cad670d0
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiverify/moonshot:d33fed1e
           imagePullPolicy: Always
           volumeMounts:
             - mountPath: /common-efs
@@ -80,6 +80,8 @@ spec:
               value: "/common-efs/moonshot/data/generated-outputs/results"
             - name: SENTINEL_API_KEY
               value: "dummy"
+            - name: SENTINEL_AUTH_HEADERS
+              value: "{\"x-api-key-id\":\"8qxtk79qq8\"}"
             - name: SENTINEL_BASE_URL
               value: "http://dev-sentinel-api.dev-sentinel-api.svc.cluster.local:8000"
             - name: SENTINEL_DRB_REJECTION_URL
