@@ -22,7 +22,7 @@ spec:
           effect: NoSchedule
       containers:
         - name: dev-off-topic
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/off-topic:21e24d14-gpu
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/off-topic:1be0b8ae-gpu
           imagePullPolicy: Always
           volumeMounts:
           env:
