@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: sit-sentinel-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:main_010575ff
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:main_f2e9fa08
           imagePullPolicy: IfNotPresent
           volumeMounts:
           env:
@@ -36,6 +36,8 @@ spec:
               value: "ap-southeast-1"
             - name: BASE_PATH
               value: "/"
+            - name: DOCS_URL
+              value: "https://www.sit.aiguardian.gov.sg/docs/wiki/Sentinel-Guardrails"
             - name: ENV
               value: "sit"
             - name: EXPORT_PREFIX
