@@ -39,7 +39,7 @@ spec:
           subPath: ca.crt
       containers:
         - name: sit-moonshot
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiverify/moonshot:main_1d849b1f
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiverify/moonshot:main_c429e82f
           imagePullPolicy: Always
           volumeMounts:
             - mountPath: /common-efs
@@ -57,7 +57,9 @@ spec:
             - name: CONNECTORS_ENDPOINTS
               value: "/common-efs/moonshot/data/connectors-endpoints"
             - name: DEFAULT_SENTINEL_GUARDRAILS
-              value: "{\"lionguard\": {}, \"aws/prompt_attack\": {}, \"off-topic\": {}}"
+              value: "{\"lionguard-2\": {}, \"aws/prompt_attack\": {}, \"off-topic\": {}}"
+            - name: DEFAULT_SENTINEL_THRESHOLD
+              value: "0.95"
             - name: ENV
               value: "sit"
             - name: HTML_RESULTS
@@ -70,6 +72,8 @@ spec:
               value: "DEBUG"
             - name: MOONSHOT_UI_CALLBACK_URL
               value: "http://sit-litmus-api.sit-litmus-api.svc.cluster.local:8000/testRuns/status"
+            - name: OFF_TOPIC_SENTINEL_THRESHOLD
+              value: "0.99"
             - name: OPENAI_API_KEY
               value: "dummy"
             - name: REGION
@@ -80,6 +84,8 @@ spec:
               value: "/common-efs/moonshot/data/generated-outputs/results"
             - name: SENTINEL_API_KEY
               value: "dummy"
+            - name: SENTINEL_AUTH_HEADERS
+              value: "{\"x-api-key-id\":\"8qxtk79qq8\"}"
             - name: SENTINEL_BASE_URL
               value: "http://sit-sentinel-api.sit-sentinel-api.svc.cluster.local:8000"
             - name: SENTINEL_DRB_REJECTION_URL
