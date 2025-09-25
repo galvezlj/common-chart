@@ -39,7 +39,7 @@ spec:
           subPath: ca.crt
       containers:
         - name: sit-moonshot
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiverify/moonshot:main_c429e82f
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiverify/moonshot:main_d42e47e4
           imagePullPolicy: Always
           volumeMounts:
             - mountPath: /common-efs
