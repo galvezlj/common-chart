@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: stg-sentinel-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:v0.20.0rc3
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:v0.22.0rc3
           imagePullPolicy: IfNotPresent
           volumeMounts:
           env:
@@ -36,6 +36,8 @@ spec:
               value: "ap-southeast-1"
             - name: BASE_PATH
               value: "/"
+            - name: DOCS_URL
+              value: "https://www.stg.aiguardian.gov.sg/docs/wiki/Sentinel-Guardrails"
             - name: ENV
               value: "stg"
             - name: EXPORT_PREFIX
