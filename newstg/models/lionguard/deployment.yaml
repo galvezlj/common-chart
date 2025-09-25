@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: stg-lionguard
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/lionguard:v0.20.0rc3
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/lionguard:v0.22.0rc3
           imagePullPolicy: Always
           volumeMounts:
           env:
@@ -60,7 +60,7 @@ spec:
             periodSeconds: 10
             timeoutSeconds: 5
             failureThreshold: 3
-          startupProbe:
+          startupProbe: 
             failureThreshold: 20
             httpGet:
               path: /
@@ -75,4 +75,3 @@ spec:
           type: RuntimeDefault
       serviceAccountName: stg-lionguard
       volumes:
-      nodeSelector: null
