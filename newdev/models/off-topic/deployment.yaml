@@ -22,7 +22,7 @@ spec:
           effect: NoSchedule
       containers:
         - name: dev-off-topic
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/off-topic:f0383f7d-gpu
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/off-topic:6e61639e-gpu
           imagePullPolicy: Always
           volumeMounts:
           env:
@@ -32,6 +32,8 @@ spec:
               value: "8000"
             - name: ENV
               value: "dev"
+            - name: HF_HUB_OFFLINE
+              value: "1"
             - name: MAX_WORKERS
               value: "1"
           resources:
