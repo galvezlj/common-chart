@@ -39,7 +39,7 @@ spec:
           subPath: ca.crt
       containers:
         - name: dev-moonshot
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiverify/moonshot:3b310625
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiverify/moonshot:d42e47e4
           imagePullPolicy: Always
           volumeMounts:
             - mountPath: /common-efs
@@ -57,7 +57,7 @@ spec:
             - name: CONNECTORS_ENDPOINTS
               value: "/common-efs/moonshot/data/connectors-endpoints"
             - name: DEFAULT_SENTINEL_GUARDRAILS
-              value: "{\"lionguard-2\": {}, \"aws/prompt_attack\": {}, \"off-topic\": {}}"
+              value: "{\"lionguard-2\": {}, \"aws/prompt_attack\": {}}"
             - name: DEFAULT_SENTINEL_THRESHOLD
               value: "0.95"
             - name: ENV
