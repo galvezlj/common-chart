@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: stg-uam-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/uam/uam-api:v0.22.0rc3
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/uam/uam-api:v0.21.0rc3
           imagePullPolicy: IfNotPresent
           volumeMounts:
           env:
