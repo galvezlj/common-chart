@@ -14,11 +14,15 @@ spec:
       labels:
         app: dev-off-topic
     spec:
-      nodeSelector: {}
-      tolerations: []
+      nodeSelector:
+        type: tenant_arm
+      tolerations:
+        - key: kubernetes.io/arch
+          value: arm64
+          effect: NoSchedule
       containers:
         - name: dev-off-topic
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/off-topic:737aa882-gpu
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/off-topic:737aa882
           imagePullPolicy: Always
           volumeMounts:
           env:
@@ -34,9 +38,6 @@ spec:
             requests:
               cpu: 1
               memory: 1536Mi
-            limits:
-              cpu: 2
-              memory: 2Gi
           ports:
             - containerPort: 8000
           securityContext:
