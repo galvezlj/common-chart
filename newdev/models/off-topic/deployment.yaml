@@ -36,6 +36,8 @@ spec:
               value: "dev"
             - name: MAX_WORKERS
               value: "1"
+            - name: HF_HUB_OFFLINE
+              value: "1"
           resources:
             requests:
               cpu: 1
