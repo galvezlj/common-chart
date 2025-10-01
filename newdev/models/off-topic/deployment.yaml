@@ -13,6 +13,8 @@ spec:
     metadata:
       labels:
         app: dev-off-topic
+      annotations:
+        sidecar.istio.io/proxyImage: istio/proxyv2:1.25.3
     spec:
       nodeSelector:
         type: tenant_arm
