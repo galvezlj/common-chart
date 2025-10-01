@@ -1,0 +1,13 @@
+---
+# Source: common-chart/templates/pdb.yaml
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: sit-litmus-api
+  labels:
+    app: sit-litmus-api
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: sit-litmus-api
