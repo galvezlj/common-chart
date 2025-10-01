@@ -1,0 +1,13 @@
+---
+# Source: common-chart/templates/pdb.yaml
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: dev-off-topic
+  labels:
+    app: dev-off-topic
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: dev-off-topic
