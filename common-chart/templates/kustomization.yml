@@ -6,6 +6,7 @@ resources:
   - deployment.yaml
   - service.yaml
   - serviceaccount.yaml
+  - pdb.yaml
 {{- if .Values.mappedfiles }}
   - configmap.yaml
 {{- end }}

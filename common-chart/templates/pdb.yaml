@@ -1,0 +1,11 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ .Values.name }}
+  labels:
+    app: {{ .Values.name }}
+spec:
+  minAvailable: {{ .Values.scaling.min | default 1 }}
+  selector:
+    matchLabels:
+      app: {{ .Values.name }}
