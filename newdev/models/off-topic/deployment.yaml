@@ -15,14 +15,14 @@ spec:
         app: dev-off-topic
     spec:
       nodeSelector:
-        type: tenant_arm
+        type: tenant_gpu
       tolerations:
-        - key: kubernetes.io/arch
-          value: arm64
+        - key: nvidia.com/gpu
+          operator: Exists
           effect: NoSchedule
       containers:
         - name: dev-off-topic
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/off-topic:737aa882
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/off-topic:737aa882-gpu
           imagePullPolicy: Always
           volumeMounts:
           env:
@@ -38,6 +38,10 @@ spec:
             requests:
               cpu: 1
               memory: 1536Mi
+            limits:
+              cpu: 2
+              memory: 2Gi
+              nvidia.com/gpu: 1
           ports:
             - containerPort: 8000
           securityContext:
