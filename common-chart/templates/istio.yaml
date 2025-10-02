@@ -14,6 +14,18 @@ spec:
       protocol: TCP
   podSelector: {}
 
+---
+
+apiVersion: networking.istio.io/v1beta1
+kind: DestinationRule
+metadata:
+  name: "{{ $.Values.name }}-to-local-services"
+spec:
+  host: "*.svc.cluster.local"
+  trafficPolicy:
+    tls:
+      mode: ISTIO_MUTUAL
+
 {{- if .Values.callers }}
 {{- range $index, $caller := .Values.callers }}
 
