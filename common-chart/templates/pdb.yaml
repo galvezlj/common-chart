@@ -5,7 +5,7 @@ metadata:
   labels:
     app: {{ .Values.name }}
 spec:
-  minAvailable: {{ .Values.scaling.min | default 1 }}
+  maxUnavailable: 0
   selector:
     matchLabels:
       app: {{ .Values.name }}
