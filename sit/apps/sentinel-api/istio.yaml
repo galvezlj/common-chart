@@ -47,12 +47,12 @@ spec:
     tls:
       mode: DISABLE
 ---
-# apiVersion: networking.istio.io/v1beta1
-# kind: DestinationRule
-# metadata:
-#   name: sit-sentinel-api-to-local-services
-# spec:
-#   host: "*.svc.cluster.local"
-#   trafficPolicy:
-#     tls:
-#       mode: ISTIO_MUTUAL
+apiVersion: networking.istio.io/v1beta1
+kind: DestinationRule
+metadata:
+  name: sit-sentinel-api-to-local-services
+spec:
+  host: "*.svc.cluster.local"
+  trafficPolicy:
+    tls:
+      mode: ISTIO_MUTUAL
