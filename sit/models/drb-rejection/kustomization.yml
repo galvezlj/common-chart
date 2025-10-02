@@ -8,6 +8,7 @@ resources:
   - deployment.yaml
   - service.yaml
   - serviceaccount.yaml
+  - mtls.yaml
   - hpa.yaml
   - serviceentry.yaml
   - istio.yaml
