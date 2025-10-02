@@ -46,3 +46,13 @@ spec:
       simple: LEAST_REQUEST
     tls:
       mode: DISABLE
+---
+apiVersion: networking.istio.io/v1beta1
+kind: DestinationRule
+metadata:
+  name: sit-sentinel-api-to-sit-lionguard-2
+spec:
+  host: sit-lionguard-2.sit-lionguard-2.svc.cluster.local
+  trafficPolicy:
+    tls:
+      mode: ISTIO_MUTUAL
