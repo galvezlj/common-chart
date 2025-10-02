@@ -40,7 +40,7 @@ metadata:
 spec:
   exportTo:
   - sit-moonshot
-  host: *.svc.cluster.local
+  host: "sit-sentinel-api.sit-sentinel-api.svc.cluster.local"
   trafficPolicy:
     loadBalancer:
       simple: LEAST_REQUEST
@@ -50,9 +50,9 @@ spec:
 apiVersion: networking.istio.io/v1beta1
 kind: DestinationRule
 metadata:
-  name: sit-sentinel-api-to-sit-lionguard-2
+  name: sit-sentinel-api-to-local-services
 spec:
-  host: sit-lionguard-2.sit-lionguard-2.svc.cluster.local
+  host: *.svc.cluster.local
   trafficPolicy:
     tls:
       mode: ISTIO_MUTUAL
