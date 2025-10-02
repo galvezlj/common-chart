@@ -52,7 +52,7 @@ kind: DestinationRule
 metadata:
   name: sit-sentinel-api-to-local-services
 spec:
-  host: *.svc.cluster.local
+  host: "*.svc.cluster.local"
   trafficPolicy:
     tls:
       mode: ISTIO_MUTUAL
