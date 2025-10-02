@@ -40,7 +40,7 @@ metadata:
 spec:
   exportTo:
   - sit-moonshot
-  host: "sit-sentinel-api.sit-sentinel-api.svc.cluster.local"
+  host: *.svc.cluster.local
   trafficPolicy:
     loadBalancer:
       simple: LEAST_REQUEST
