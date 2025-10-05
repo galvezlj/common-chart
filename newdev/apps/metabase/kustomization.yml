@@ -1,0 +1,15 @@
+---
+# Source: common-chart/templates/kustomization.yml
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+# namespace: "dev-dev-metabase"
+namespace: dev-metabase
+resources:
+  - deployment.yaml
+  - service.yaml
+  - serviceaccount.yaml
+  - pdb.yaml
+  - mtls.yaml
+  - ingress.yaml
+  - secrets.yaml
+  - serviceentry.yaml

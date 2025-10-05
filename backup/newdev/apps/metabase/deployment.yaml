@@ -1,0 +1,80 @@
+---
+# Source: common-chart/templates/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dev-metabase
+spec:
+  revisionHistoryLimit: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  selector:
+    matchLabels:
+      app: dev-metabase
+  template:
+    metadata:
+      labels:
+        app: dev-metabase
+    spec:
+      containers:
+        - name: dev-metabase
+          image: metabase/metabase
+          imagePullPolicy: IfNotPresent
+          volumeMounts:
+          env:
+            - name: APP_NAME
+              value: "dev-metabase"
+            - name: APP_PORT
+              value: "3000"
+            - name: BASE_PATH
+              value: "/metabase"
+            - name: ENV
+              value: "dev"
+            - name: TEST
+              value: "test"
+            - name: MB_DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: dev-metabase-secrets
+                  key: MB_DB_USER
+            - name: MB_DB_PASS
+              valueFrom:
+                secretKeyRef:
+                  name: dev-metabase-secrets
+                  key: MB_DB_PASS
+            - name: MB_DB_TYPE
+              valueFrom:
+                secretKeyRef:
+                  name: dev-metabase-secrets
+                  key: MB_DB_TYPE
+            - name: MB_DB_CONNECTION_URI
+              valueFrom:
+                secretKeyRef:
+                  name: dev-metabase-secrets
+                  key: MB_DB_CONNECTION_URI
+          resources:
+            requests:
+              cpu: 100m
+              memory: 200Mi
+            limits:
+              cpu: 200m
+              memory: 400Mi
+          ports:
+            - containerPort: 3000
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            privileged: false
+            readOnlyRootFilesystem: false
+      securityContext:
+        runAsUser: 1001 # Changed to 1001 as per request
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: dev-metabase
+      volumes:

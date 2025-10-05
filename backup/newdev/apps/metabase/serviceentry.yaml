@@ -1,0 +1,17 @@
+---
+# Source: common-chart/templates/serviceentry.yaml
+apiVersion: networking.istio.io/v1beta1
+kind: ServiceEntry
+metadata:
+  name: dev-metabase-metabase
+spec:
+  hosts:
+  - "dev-metabase.dev-metabase.svc.cluster.local"
+  ports:
+  - name: http
+    number: 3000
+    protocol: http
+  resolution: DNS
+  location: MESH_INTERNAL
+  exportTo:
+  - dev-sentinel-web
