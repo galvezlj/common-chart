@@ -5,4 +5,4 @@
       namespace: istio-system
     spec:
       mtls:
-        mode: {{ .Values.mtls.server | default "PERMISSIVE" }}
+        mode: {{ (.Values.mtls).server | default "PERMISSIVE" }}
