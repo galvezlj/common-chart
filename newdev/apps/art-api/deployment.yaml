@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: dev-art-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiguardian/art-api:553f9817
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiguardian/art-api:0ebd599e
           imagePullPolicy: Always
           volumeMounts:
           env:
@@ -37,6 +37,8 @@ spec:
               value: "dev"
             - name: FAILURE_LOGGING_PATH
               value: "/common-efs/art/failure"
+            - name: MAX_WORKERS
+              value: "1"
             - name: SENTINEL_API_KEY
               value: "dummy"
             - name: SUCCESS_LOGGING_PATH
