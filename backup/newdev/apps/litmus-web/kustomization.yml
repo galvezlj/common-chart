@@ -8,6 +8,8 @@ resources:
   - deployment.yaml
   - service.yaml
   - serviceaccount.yaml
+  - pdb.yaml
+  - mtls.yaml
   - hpa.yaml
   - ingress.yaml
   - persistentvolume.yaml

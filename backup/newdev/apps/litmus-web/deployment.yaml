@@ -6,6 +6,11 @@ metadata:
   name: dev-litmus-web
 spec:
   revisionHistoryLimit: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
   selector:
     matchLabels:
       app: dev-litmus-web
@@ -16,7 +21,7 @@ spec:
     spec:
       containers:
         - name: dev-litmus-web
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:6e61639e
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:d90166c9
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
