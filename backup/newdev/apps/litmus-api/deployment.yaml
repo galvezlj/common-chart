@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: dev-litmus-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:2abccd66
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:1c7c9574
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
@@ -67,6 +67,8 @@ spec:
               value: "http://dev-moonshot.dev-moonshot.svc.cluster.local:5000"
             - name: NODE_ENV
               value: "production"
+            - name: RED_TEAMING_URL
+              value: "http://dev-art-api.dev-art-api.svc.cluster.local:8000"
             - name: UAM_DB_SECRET
               value: "/dsaid/aig/dev/litmus-api/db/uam"
             - name: AUTH_DIRECTORY_ID
