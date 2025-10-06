@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: dev-art-api
-          image: <placeholder-ecr-url>/art-api:latest
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiguardian/art-api:latest
           imagePullPolicy: Always
           volumeMounts:
           env:
@@ -36,9 +36,9 @@ spec:
             - name: ENV
               value: "dev"
             - name: FAILURE_LOGGING_PATH
-              value: "<placeholder-failure-path>"
+              value: "/common-efs/art/failure"
             - name: SUCCESS_LOGGING_PATH
-              value: "<placeholder-success-path>"
+              value: "/common-efs/art/success"
             - name: USE_LANGFUSE_TRACING
               value: "False"
             - name: OPENAI_API_KEY
