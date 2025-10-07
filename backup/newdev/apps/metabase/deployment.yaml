@@ -59,11 +59,11 @@ spec:
                   key: MB_DB_CONNECTION_URI
           resources:
             requests:
-              cpu: 100m
-              memory: 200Mi
+              cpu: 300m
+              memory: 1000Mi
             limits:
-              cpu: 200m
-              memory: 400Mi
+              cpu: 500m
+              memory: 2000Mi
           ports:
             - containerPort: 3000
           securityContext:
