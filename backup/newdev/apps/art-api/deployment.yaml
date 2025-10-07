@@ -21,9 +21,11 @@ spec:
     spec:
       containers:
         - name: dev-art-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiguardian/art-api:ad005df0
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiguardian/art-api:b64321a1
           imagePullPolicy: Always
           volumeMounts:
+            - mountPath: /art-api-efs
+              name: dev-art-api
           env:
             - name: APP_NAME
               value: "dev-art-api"
@@ -36,13 +38,13 @@ spec:
             - name: ENV
               value: "dev"
             - name: FAILURE_LOGGING_PATH
-              value: "/common-efs/art/failure"
+              value: "/art-api-efs/art/failure"
             - name: MAX_WORKERS
               value: "1"
             - name: SENTINEL_API_KEY
               value: "dummy"
             - name: SUCCESS_LOGGING_PATH
-              value: "/common-efs/art/success"
+              value: "/art-api-efs/art/success"
             - name: USE_LANGFUSE_TRACING
               value: "False"
             - name: OPENAI_API_KEY
@@ -97,3 +99,6 @@ spec:
           type: RuntimeDefault
       serviceAccountName: dev-art-api
       volumes:
+        - name: dev-art-api
+          persistentVolumeClaim:
+            claimName: dev-art-api
