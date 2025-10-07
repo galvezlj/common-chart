@@ -9,6 +9,7 @@ resources:
   - service.yaml
   - serviceaccount.yaml
   - pdb.yaml
+  - mtls.yaml
   - hpa.yaml
   - secrets.yaml
   - serviceentry.yaml
