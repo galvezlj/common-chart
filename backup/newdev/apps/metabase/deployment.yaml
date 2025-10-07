@@ -35,28 +35,12 @@ spec:
               value: "/"
             - name: ENV
               value: "dev"
+            - name: MB_DB_FILE
+              value: "/metabase/metabase.db"
+            - name: MB_DB_TYPE
+              value: "h2"
             - name: TEST
               value: "test"
-            - name: MB_DB_USER
-              valueFrom:
-                secretKeyRef:
-                  name: dev-metabase-secrets
-                  key: MB_DB_USER
-            - name: MB_DB_PASS
-              valueFrom:
-                secretKeyRef:
-                  name: dev-metabase-secrets
-                  key: MB_DB_PASS
-            - name: MB_DB_TYPE
-              valueFrom:
-                secretKeyRef:
-                  name: dev-metabase-secrets
-                  key: MB_DB_TYPE
-            - name: MB_DB_CONNECTION_URI
-              valueFrom:
-                secretKeyRef:
-                  name: dev-metabase-secrets
-                  key: MB_DB_CONNECTION_URI
           resources:
             requests:
               cpu: 300m
