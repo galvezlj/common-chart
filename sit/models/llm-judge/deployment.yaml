@@ -6,6 +6,11 @@ metadata:
   name: sit-llm-judge
 spec:
   revisionHistoryLimit: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
   selector:
     matchLabels:
       app: sit-llm-judge
@@ -16,7 +21,7 @@ spec:
     spec:
       containers:
         - name: sit-llm-judge
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/llm-judge:4d4cd616
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/llm-judge:52871141
           imagePullPolicy: Always
           volumeMounts:
           env:
