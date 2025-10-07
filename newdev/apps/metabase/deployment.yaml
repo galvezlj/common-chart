@@ -32,7 +32,7 @@ spec:
             - name: APP_PORT
               value: "3000"
             - name: BASE_PATH
-              value: "/metabase"
+              value: "/"
             - name: ENV
               value: "dev"
             - name: TEST
