@@ -11,5 +11,7 @@ resources:
   - pdb.yaml
   - mtls.yaml
   - ingress.yaml
+  - persistentvolume.yaml
+  - persistentvolumeclaim.yaml
   - secrets.yaml
   - serviceentry.yaml

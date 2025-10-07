@@ -9,7 +9,7 @@ metadata:
 spec:
   ingressClassName: kong-alb-default
   rules:
-  - host: tools.dev.aiguardian.gov.sg
+  - host: metabase.dev.aiguardian.gov.sg
     http:
       paths:
       - path: /metabase

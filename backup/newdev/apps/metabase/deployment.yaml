@@ -24,6 +24,8 @@ spec:
           image: metabase/metabase
           imagePullPolicy: IfNotPresent
           volumeMounts:
+            - mountPath: /metabase
+              name: dev-metabase
           env:
             - name: APP_NAME
               value: "dev-metabase"
@@ -78,3 +80,6 @@ spec:
           type: RuntimeDefault
       serviceAccountName: dev-metabase
       volumes:
+        - name: dev-metabase
+          persistentVolumeClaim:
+            claimName: dev-metabase
