@@ -36,6 +36,17 @@ spec:
 apiVersion: networking.istio.io/v1beta1
 kind: DestinationRule
 metadata:
+  name: "sit-sentinel-api-to-local-services"
+spec:
+  host: "*.svc.cluster.local"
+  trafficPolicy:
+    tls:
+      mode: ISTIO_MUTUAL
+---
+# Source: common-chart/templates/istio.yaml
+apiVersion: networking.istio.io/v1beta1
+kind: DestinationRule
+metadata:
   name: "sit-sentinel-api-from-sit-moonshot"
 spec:
   exportTo:
@@ -46,13 +57,3 @@ spec:
       simple: LEAST_REQUEST
     tls:
       mode: DISABLE
----
-apiVersion: networking.istio.io/v1beta1
-kind: DestinationRule
-metadata:
-  name: sit-sentinel-api-to-local-services
-spec:
-  host: "*.svc.cluster.local"
-  trafficPolicy:
-    tls:
-      mode: ISTIO_MUTUAL
