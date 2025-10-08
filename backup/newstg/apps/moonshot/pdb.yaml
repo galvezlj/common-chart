@@ -1,0 +1,13 @@
+---
+# Source: common-chart/templates/pdb.yaml
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: stg-moonshot
+  labels:
+    app: stg-moonshot
+spec:
+  maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: stg-moonshot

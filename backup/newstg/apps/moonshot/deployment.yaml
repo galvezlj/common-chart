@@ -6,6 +6,11 @@ metadata:
   name: stg-moonshot
 spec:
   revisionHistoryLimit: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
   selector:
     matchLabels:
       app: stg-moonshot
@@ -39,7 +44,7 @@ spec:
           subPath: ca.crt
       containers:
         - name: stg-moonshot
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiverify/moonshot:v0.22.0rc4
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiverify/moonshot:v0.22.0rc5
           imagePullPolicy: Always
           volumeMounts:
             - mountPath: /common-efs
