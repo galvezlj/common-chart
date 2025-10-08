@@ -52,6 +52,17 @@ spec:
 apiVersion: networking.istio.io/v1beta1
 kind: DestinationRule
 metadata:
+  name: "stg-system-prompt-leakage-to-local-services"
+spec:
+  host: "*.svc.cluster.local"
+  trafficPolicy:
+    tls:
+      mode: ISTIO_MUTUAL
+---
+# Source: common-chart/templates/istio.yaml
+apiVersion: networking.istio.io/v1beta1
+kind: DestinationRule
+metadata:
   name: "stg-system-prompt-leakage-from-stg-moonshot"
 spec:
   exportTo:
