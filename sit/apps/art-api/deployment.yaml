@@ -21,9 +21,11 @@ spec:
     spec:
       containers:
         - name: sit-art-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiguardian/art-api:main_5505d323
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiguardian/art-api:main_defd0747
           imagePullPolicy: Always
           volumeMounts:
+            - mountPath: /art-api-efs
+              name: sit-art-api
           env:
             - name: APP_NAME
               value: "sit-art-api"
@@ -97,3 +99,6 @@ spec:
           type: RuntimeDefault
       serviceAccountName: sit-art-api
       volumes:
+        - name: sit-art-api
+          persistentVolumeClaim:
+            claimName: sit-art-api
