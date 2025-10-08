@@ -6,6 +6,11 @@ metadata:
   name: dev-moonshot
 spec:
   revisionHistoryLimit: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
   selector:
     matchLabels:
       app: dev-moonshot
@@ -39,7 +44,7 @@ spec:
           subPath: ca.crt
       containers:
         - name: dev-moonshot
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiverify/moonshot:a55f35a0
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiverify/moonshot:5505d323
           imagePullPolicy: Always
           volumeMounts:
             - mountPath: /common-efs
