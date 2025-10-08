@@ -1,0 +1,13 @@
+---
+# Source: common-chart/templates/pdb.yaml
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: stg-uam-api
+  labels:
+    app: stg-uam-api
+spec:
+  maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: stg-uam-api
