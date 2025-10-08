@@ -6,6 +6,11 @@ metadata:
   name: stg-drb-rejection
 spec:
   revisionHistoryLimit: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
   selector:
     matchLabels:
       app: stg-drb-rejection
@@ -16,7 +21,7 @@ spec:
     spec:
       containers:
         - name: stg-drb-rejection
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/drb-rejection:v0.21.0rc3
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/drb-rejection:v0.22.0rc5
           imagePullPolicy: Always
           volumeMounts:
           env:
