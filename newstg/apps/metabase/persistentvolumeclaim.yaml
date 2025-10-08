@@ -1,0 +1,14 @@
+---
+# Source: common-chart/templates/persistentvolumeclaim.yaml
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: stg-metabase
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: efs-sc
+  volumeName: stg-metabase
+  resources:
+    requests:
+      storage: 2Gi

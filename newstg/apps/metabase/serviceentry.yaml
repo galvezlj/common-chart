@@ -1,0 +1,36 @@
+---
+# Source: common-chart/templates/serviceentry.yaml
+apiVersion: networking.istio.io/v1beta1
+kind: ServiceEntry
+metadata:
+  name: stg-metabase-metabase
+spec:
+  hosts:
+  - "stg-metabase.stg-metabase.svc.cluster.local"
+  ports:
+  - name: http
+    number: 3000
+    protocol: http
+  resolution: DNS
+  location: MESH_INTERNAL
+  exportTo:
+  - stg-sentinel-web
+---
+# Source: common-chart/templates/serviceentry.yaml
+apiVersion: networking.istio.io/v1beta1
+kind: ServiceEntry
+metadata:
+  name: stg-metabase-rds
+spec:
+  hosts:
+  - "*.cpacmmgwsybp.ap-southeast-1.rds.amazonaws.com"
+  - "*.cluster-cpacmmgwsybp.ap-southeast-1.rds.amazonaws.com"
+  - "*.cluster-ro-cpacmmgwsybp.ap-southeast-1.rds.amazonaws.com"
+  ports:
+  - name: postgresql
+    number: 5432
+    protocol: TCP
+  resolution: NONE
+  location: MESH_EXTERNAL
+  exportTo:
+  - "."
