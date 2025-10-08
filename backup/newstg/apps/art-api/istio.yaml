@@ -1,0 +1,59 @@
+---
+# Source: common-chart/templates/istio.yaml
+# Always allow ingress from Kong
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: "stg-art-api-from-kong"
+spec:
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kong
+    ports:
+    - port: 8000
+      protocol: TCP
+  podSelector: {}
+---
+# Source: common-chart/templates/istio.yaml
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: "stg-art-api-from-stg-litmus-api"
+spec:
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: stg-litmus-api
+    ports:
+    - port: 8000
+      protocol: TCP
+  podSelector: {}
+---
+# Source: common-chart/templates/istio.yaml
+apiVersion: networking.istio.io/v1beta1
+kind: DestinationRule
+metadata:
+  name: "stg-art-api-to-local-services"
+spec:
+  host: "*.svc.cluster.local"
+  trafficPolicy:
+    tls:
+      mode: ISTIO_MUTUAL
+---
+# Source: common-chart/templates/istio.yaml
+apiVersion: networking.istio.io/v1beta1
+kind: DestinationRule
+metadata:
+  name: "stg-art-api-from-stg-litmus-api"
+spec:
+  exportTo:
+  - stg-litmus-api
+  host: "stg-art-api.stg-art-api.svc.cluster.local"
+  trafficPolicy:
+    loadBalancer:
+      simple: LEAST_REQUEST
+    tls:
+      mode: DISABLE

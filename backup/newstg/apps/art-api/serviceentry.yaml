@@ -1,0 +1,36 @@
+---
+# Source: common-chart/templates/serviceentry.yaml
+apiVersion: networking.istio.io/v1beta1
+kind: ServiceEntry
+metadata:
+  name: stg-art-api-art-api
+spec:
+  hosts:
+  - "stg-art-api.stg-art-api.svc.cluster.local"
+  ports:
+  - name: http
+    number: 8000
+    protocol: http
+  resolution: DNS
+  location: MESH_INTERNAL
+  exportTo:
+  - stg-litmus-api
+---
+# Source: common-chart/templates/serviceentry.yaml
+apiVersion: networking.istio.io/v1beta1
+kind: ServiceEntry
+metadata:
+  name: stg-art-api-external-whitelist
+spec:
+  hosts:
+  - "*.govtext.gov.sg"
+  - "*.openai.azure.com"
+  - "*.cognitiveservices.azure.com"
+  ports:
+  - name: https
+    number: 443
+    protocol: https
+  resolution: NONE
+  location: MESH_EXTERNAL
+  exportTo:
+  - "."
