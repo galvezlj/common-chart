@@ -6,6 +6,11 @@ metadata:
   name: sit-litmus-api
 spec:
   revisionHistoryLimit: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
   selector:
     matchLabels:
       app: sit-litmus-api
@@ -16,7 +21,7 @@ spec:
     spec:
       containers:
         - name: sit-litmus-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:main_a55f35a0
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:main_f474ea16
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
@@ -62,6 +67,8 @@ spec:
               value: "http://sit-moonshot.sit-moonshot.svc.cluster.local:5000"
             - name: NODE_ENV
               value: "production"
+            - name: RED_TEAMING_URL
+              value: "http://sit-art-api.sit-art-api.svc.cluster.local:8000"
             - name: UAM_DB_SECRET
               value: "/dsaid/aig/sit/litmus-api/db/uam"
             - name: AUTH_DIRECTORY_ID
