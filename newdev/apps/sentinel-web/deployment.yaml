@@ -6,6 +6,11 @@ metadata:
   name: dev-sentinel-web
 spec:
   revisionHistoryLimit: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
   selector:
     matchLabels:
       app: dev-sentinel-web
@@ -16,7 +21,7 @@ spec:
     spec:
       containers:
         - name: dev-sentinel-web
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-web:71964c89
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-web:20ee78a1
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
