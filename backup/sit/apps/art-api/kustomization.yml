@@ -1,0 +1,16 @@
+---
+# Source: common-chart/templates/kustomization.yml
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+# namespace: "sit-sit-art-api"
+namespace: sit-art-api
+resources:
+  - deployment.yaml
+  - service.yaml
+  - serviceaccount.yaml
+  - pdb.yaml
+  - mtls.yaml
+  - hpa.yaml
+  - secrets.yaml
+  - serviceentry.yaml
+  - istio.yaml

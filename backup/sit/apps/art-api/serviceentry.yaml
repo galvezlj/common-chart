@@ -1,0 +1,36 @@
+---
+# Source: common-chart/templates/serviceentry.yaml
+apiVersion: networking.istio.io/v1beta1
+kind: ServiceEntry
+metadata:
+  name: sit-art-api-art-api
+spec:
+  hosts:
+  - "sit-art-api.sit-art-api.svc.cluster.local"
+  ports:
+  - name: http
+    number: 8000
+    protocol: http
+  resolution: DNS
+  location: MESH_INTERNAL
+  exportTo:
+  - sit-litmus-api
+---
+# Source: common-chart/templates/serviceentry.yaml
+apiVersion: networking.istio.io/v1beta1
+kind: ServiceEntry
+metadata:
+  name: sit-art-api-external-whitelist
+spec:
+  hosts:
+  - "*.govtext.gov.sg"
+  - "*.openai.azure.com"
+  - "*.cognitiveservices.azure.com"
+  ports:
+  - name: https
+    number: 443
+    protocol: https
+  resolution: NONE
+  location: MESH_EXTERNAL
+  exportTo:
+  - "."

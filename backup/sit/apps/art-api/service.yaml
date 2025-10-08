@@ -1,0 +1,13 @@
+---
+# Source: common-chart/templates/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: sit-art-api
+spec:
+  selector:
+    app: sit-art-api
+  ports:
+  - protocol: TCP
+    port: 8000
+    targetPort: 8000
