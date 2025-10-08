@@ -21,9 +21,11 @@ spec:
     spec:
       containers:
         - name: stg-art-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiguardian/art-api:v0.22.0rc5
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiguardian/art-api:v0.22.0rc6
           imagePullPolicy: Always
           volumeMounts:
+            - mountPath: /art-api-efs
+              name: stg-art-api
           env:
             - name: APP_NAME
               value: "stg-art-api"
@@ -97,3 +99,6 @@ spec:
           type: RuntimeDefault
       serviceAccountName: stg-art-api
       volumes:
+        - name: stg-art-api
+          persistentVolumeClaim:
+            claimName: stg-art-api
