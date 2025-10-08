@@ -1,0 +1,13 @@
+---
+# Source: common-chart/templates/pdb.yaml
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: stg-litmus-api
+  labels:
+    app: stg-litmus-api
+spec:
+  maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: stg-litmus-api

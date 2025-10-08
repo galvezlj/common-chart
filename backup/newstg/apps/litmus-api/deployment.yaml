@@ -6,6 +6,11 @@ metadata:
   name: stg-litmus-api
 spec:
   revisionHistoryLimit: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
   selector:
     matchLabels:
       app: stg-litmus-api
@@ -16,7 +21,7 @@ spec:
     spec:
       containers:
         - name: stg-litmus-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:v0.21.0rc3
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:v0.22.0rc5
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
@@ -62,6 +67,8 @@ spec:
               value: "http://stg-moonshot.stg-moonshot.svc.cluster.local:5000"
             - name: NODE_ENV
               value: "production"
+            - name: RED_TEAMING_URL
+              value: "http://stg-art-api.stg-art-api.svc.cluster.local:8000"
             - name: UAM_DB_SECRET
               value: "/dsaid/aig/stg/litmus-api/db/uam"
             - name: AUTH_DIRECTORY_ID
