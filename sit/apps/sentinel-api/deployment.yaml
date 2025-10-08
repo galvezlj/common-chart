@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: sit-sentinel-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:main_fc3ea10b
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:main_cfb883de
           imagePullPolicy: IfNotPresent
           volumeMounts:
           env:
@@ -48,7 +48,7 @@ spec:
             - name: EXPORT_PREFIX
               value: "exports/"
             - name: GOVTECH_GUARDRAILS
-              value: "{\n  \"govtech/lionguard-1.1-cohere-multilingual-v3\": {\n    \"base_url\": \"http://sit-lionguard.sit-lionguard.svc.cluster.local:8000\", \"api_key\": \"dummy\"\n  },\n  \"govtech/lionguard-2-openai-te3l\": {\n    \"base_url\": \"http://sit-lionguard-2.sit-lionguard-2.svc.cluster.local:8000\", \"api_key\": \"dummy\"\n  },\n  \"govtech/stsb-roberta-base-off-topic\": {\n    \"base_url\": \"http://sit-off-topic.sit-off-topic.svc.cluster.local:8000\", \"api_key\": \"dummy\"\n  },\n  \"govtech/system-prompt-leakage\": {\n    \"base_url\": \"http://sit-system-prompt-leakage.sit-system-prompt-leakage.svc.cluster.local:8000\", \"api_key\": \"dummy\"\n  },\n  \"govtech/llm-judge\": {\n    \"base_url\": \"http://sit-llm-judge.sit-llm-judge.svc.cluster.local:8000\", \"api_key\": \"dummy\"\n  },\n  \"meta-llama/Prompt-Guard-86M\": {\n    \"base_url\": \"http://sit-prompt-guard.sit-prompt-guard.svc.cluster.local:8000\", \"api_key\": \"dummy\"\n  },\n  \"protectai/distilroberta-base-rejection-v1\": {\n    \"base_url\": \"http://sit-drb-rejection.sit-drb-rejection.svc.cluster.local:8000\", \"api_key\": \"dummy\"\n  },\n  \"protectai/deberta-v3-base-prompt-injection-v2\": {\n    \"base_url\": \"http://sit-prompt-injection.sit-prompt-injection.svc.cluster.local:8000\", \"api_key\": \"dummy\"\n  }\n}\n"
+              value: "{\n  \"govtech/lionguard-1.1-cohere-multilingual-v3\": {\n    \"base_url\": \"http://sit-lionguard.sit-lionguard.svc.cluster.local:8000\", \"api_key\": \"dummy\"\n  },\n  \"govtech/lionguard-2-openai-te3l\": {\n    \"base_url\": \"http://sit-lionguard-2.sit-lionguard-2.svc.cluster.local:8000\", \"api_key\": \"dummy\"\n  },\n  \"govtech/stsb-roberta-base-off-topic\": {\n    \"base_url\": \"http://sit-off-topic.sit-off-topic.svc.cluster.local:8000\", \"api_key\": \"dummy\"\n  },\n  \"govtech/system-prompt-leakage\": {\n    \"base_url\": \"http://sit-system-prompt-leakage.sit-system-prompt-leakage.svc.cluster.local:8000\", \"api_key\": \"dummy\"\n  },\n  \"govtech/llm-judge\": {\n    \"base_url\": \"http://sit-llm-judge.sit-llm-judge.svc.cluster.local:8000\", \"api_key\": \"dummy\",\n    \"prompt-attack\": {\"judge_model\": \"gemini-2.0-flash-lite-001\"}\n  },\n  \"meta-llama/Prompt-Guard-86M\": {\n    \"base_url\": \"http://sit-prompt-guard.sit-prompt-guard.svc.cluster.local:8000\", \"api_key\": \"dummy\"\n  },\n  \"protectai/distilroberta-base-rejection-v1\": {\n    \"base_url\": \"http://sit-drb-rejection.sit-drb-rejection.svc.cluster.local:8000\", \"api_key\": \"dummy\"\n  },\n  \"protectai/deberta-v3-base-prompt-injection-v2\": {\n    \"base_url\": \"http://sit-prompt-injection.sit-prompt-injection.svc.cluster.local:8000\", \"api_key\": \"dummy\"\n  }\n}\n"
             - name: LOG_LEVEL
               value: "DEBUG"
             - name: MAX_WORKERS
