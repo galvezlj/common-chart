@@ -1,0 +1,67 @@
+---
+# Source: common-chart/templates/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sit-metabase
+spec:
+  revisionHistoryLimit: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  selector:
+    matchLabels:
+      app: sit-metabase
+  template:
+    metadata:
+      labels:
+        app: sit-metabase
+    spec:
+      containers:
+        - name: sit-metabase
+          image: metabase/metabase
+          imagePullPolicy: IfNotPresent
+          volumeMounts:
+            - mountPath: /metabase
+              name: sit-metabase
+          env:
+            - name: APP_NAME
+              value: "sit-metabase"
+            - name: APP_PORT
+              value: "3000"
+            - name: BASE_PATH
+              value: "/"
+            - name: ENV
+              value: "sit"
+            - name: MB_DB_FILE
+              value: "/metabase/metabase.db"
+            - name: MB_DB_TYPE
+              value: "h2"
+          resources:
+            requests:
+              cpu: 300m
+              memory: 1000Mi
+            limits:
+              cpu: 500m
+              memory: 2000Mi
+          ports:
+            - containerPort: 3000
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            privileged: false
+            readOnlyRootFilesystem: false
+      securityContext:
+        runAsUser: 1001 # Changed to 1001 as per request
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: sit-metabase
+      volumes:
+        - name: sit-metabase
+          persistentVolumeClaim:
+            claimName: sit-metabase

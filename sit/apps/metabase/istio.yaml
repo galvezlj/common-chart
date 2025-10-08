@@ -1,0 +1,28 @@
+---
+# Source: common-chart/templates/istio.yaml
+# Always allow ingress from Kong
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: "sit-metabase-from-kong"
+spec:
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kong
+    ports:
+    - port: 3000
+      protocol: TCP
+  podSelector: {}
+---
+# Source: common-chart/templates/istio.yaml
+apiVersion: networking.istio.io/v1beta1
+kind: DestinationRule
+metadata:
+  name: "sit-metabase-to-local-services"
+spec:
+  host: "*.svc.cluster.local"
+  trafficPolicy:
+    tls:
+      mode: ISTIO_MUTUAL
