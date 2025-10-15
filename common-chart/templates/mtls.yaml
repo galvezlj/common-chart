@@ -1,7 +1,7 @@
 apiVersion: security.istio.io/v1
 kind: PeerAuthentication
 metadata:
-  name: default
+  name: {{ .Values.name }}
   namespace: istio-system
 spec:
   mtls:
