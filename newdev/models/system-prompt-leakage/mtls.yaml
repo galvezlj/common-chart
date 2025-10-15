@@ -3,8 +3,8 @@
 apiVersion: security.istio.io/v1
 kind: PeerAuthentication
 metadata:
-  name: default
+  name: dev-system-prompt-leakage
   namespace: istio-system
 spec:
   mtls:
-    mode: PERMISSIVE
+    mode: STRICT
