@@ -60,4 +60,4 @@ spec:
     loadBalancer:
       simple: LEAST_REQUEST
     tls:
-      mode: ISTIO_MUTUAL
+      mode: DISABLE
