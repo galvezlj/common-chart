@@ -39,8 +39,6 @@ spec:
               value: "/metabase/metabase.db"
             - name: MB_DB_TYPE
               value: "h2"
-            - name: TEST
-              value: "test"
           resources:
             requests:
               cpu: 300m

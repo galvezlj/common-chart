@@ -34,3 +34,20 @@ spec:
   location: MESH_EXTERNAL
   exportTo:
   - "."
+---
+# Source: common-chart/templates/serviceentry.yaml
+apiVersion: networking.istio.io/v1beta1
+kind: ServiceEntry
+metadata:
+  name: dev-metabase-googleauth
+spec:
+  hosts:
+  - "www.googleapis.com"
+  ports:
+  - name: https
+    number: 443
+    protocol: https
+  resolution: NONE
+  location: MESH_EXTERNAL
+  exportTo:
+  - "."
