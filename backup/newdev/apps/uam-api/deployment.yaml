@@ -6,6 +6,11 @@ metadata:
   name: dev-uam-api
 spec:
   revisionHistoryLimit: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
   selector:
     matchLabels:
       app: dev-uam-api
@@ -16,7 +21,7 @@ spec:
     spec:
       containers:
         - name: dev-uam-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/uam/uam-api:a483b969
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/uam/uam-api:3e3f7f94
           imagePullPolicy: IfNotPresent
           volumeMounts:
           env:
