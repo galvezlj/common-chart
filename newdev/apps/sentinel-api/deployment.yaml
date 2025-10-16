@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: dev-sentinel-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:3e3f7f94
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:3175908a
           imagePullPolicy: IfNotPresent
           volumeMounts:
           env:
@@ -64,7 +64,7 @@ spec:
             - name: TIMEOUT_MEDIUM
               value: "30"
             - name: TIMEOUT_SHORT
-              value: "3"
+              value: "1"
             - name: UAM_DB_SECRET
               value: "/dsaid/aig/dev/sentinel-api/db/uam"
             - name: OPENAI_API_KEY
