@@ -11,6 +11,7 @@ resources:
   - pdb.yaml
   - mtls.yaml
   - hpa.yaml
+  - ingress.yaml
   - secrets.yaml
   - serviceentry.yaml
   - istio.yaml
