@@ -43,7 +43,7 @@ spec:
   - http:
       paths:
       - pathType: Prefix
-        path: /dev/sentinel/api/v1
+        path: /dev/uam/api/v1
         backend:
           service:
             name: dev-uam-api
