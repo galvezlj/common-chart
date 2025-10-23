@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: dev-uam-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/uam/uam-api:71c91c2a
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/uam/uam-api:2c950fe2
           imagePullPolicy: IfNotPresent
           volumeMounts:
           env:
@@ -81,6 +81,11 @@ spec:
                 secretKeyRef:
                   name: dev-uam-api-secrets
                   key: JWT_REFRESH_TOKEN_EXPIRE
+            - name: WEBHOOK_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: dev-uam-api-secrets
+                  key: WEBHOOK_SECRET
           resources:
             requests:
               cpu: 100m
