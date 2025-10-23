@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: sit-sentinel-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:main_bdf4eb05
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:main_b2eaf355
           imagePullPolicy: IfNotPresent
           volumeMounts:
           env:
@@ -59,6 +59,12 @@ spec:
               value: "/dsaid/aig/sit/sentinel-api/db/sentinel"
             - name: SENTINEL_ENDPOINT
               value: "http://sit-promptguard.sit-promptguard.svc.cluster.local:8000"
+            - name: TIMEOUT_LONG
+              value: "60"
+            - name: TIMEOUT_MEDIUM
+              value: "30"
+            - name: TIMEOUT_SHORT
+              value: "3"
             - name: UAM_DB_SECRET
               value: "/dsaid/aig/sit/sentinel-api/db/uam"
             - name: OPENAI_API_KEY
