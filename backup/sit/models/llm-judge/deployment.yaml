@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: sit-llm-judge
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/llm-judge:f4496874
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/llm-judge:fcdaf501
           imagePullPolicy: Always
           volumeMounts:
           env:
@@ -31,8 +31,14 @@ spec:
               value: "8000"
             - name: ENV
               value: "sit"
+            - name: HF_HUB_OFFLINE
+              value: "1"
             - name: MAX_WORKERS
               value: "1"
+            - name: PROMPT_ATTACK_MAX_MESSAGES
+              value: "5"
+            - name: PROMPT_ATTACK_MAX_TOKENS
+              value: "10000"
             - name: OPENAI_API_KEY
               valueFrom:
                 secretKeyRef:
@@ -48,6 +54,21 @@ spec:
                 secretKeyRef:
                   name: sit-llm-judge-secrets
                   key: OPENAI_API_VERSION
+            - name: GOOGLE_CLOUD_PROJECT
+              valueFrom:
+                secretKeyRef:
+                  name: sit-llm-judge-secrets
+                  key: GOOGLE_CLOUD_PROJECT
+            - name: GOOGLE_CLOUD_LOCATION
+              valueFrom:
+                secretKeyRef:
+                  name: sit-llm-judge-secrets
+                  key: GOOGLE_CLOUD_LOCATION
+            - name: GOOGLE_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: sit-llm-judge-secrets
+                  key: GOOGLE_API_KEY
           resources:
             requests:
               cpu: 500m
