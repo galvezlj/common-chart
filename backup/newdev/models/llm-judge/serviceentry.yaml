@@ -25,6 +25,7 @@ metadata:
 spec:
   hosts:
   - "*.govtext.gov.sg"
+  - "generativelanguage.googleapis.com"
   ports:
   - name: https
     number: 443
