@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: sit-uam-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/uam/uam-api:main_3adb8a11
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/uam/uam-api:main_fcdaf501
           imagePullPolicy: IfNotPresent
           volumeMounts:
           env:
@@ -81,6 +81,11 @@ spec:
                 secretKeyRef:
                   name: sit-uam-api-secrets
                   key: JWT_REFRESH_TOKEN_EXPIRE
+            - name: WEBHOOK_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: sit-uam-api-secrets
+                  key: WEBHOOK_SECRET
           resources:
             requests:
               cpu: 100m
