@@ -3,7 +3,7 @@
 apiVersion: security.istio.io/v1
 kind: PeerAuthentication
 metadata:
-  name: default
+  name: stg-prompt-injection
   namespace: istio-system
 spec:
   mtls:
