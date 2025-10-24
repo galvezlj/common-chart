@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: stg-sentinel-web
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-web:v0.23.0rc1
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-web:v0.23.0rc2
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
