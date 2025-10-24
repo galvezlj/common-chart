@@ -26,8 +26,8 @@ spec:
 #     tls:
 #       mode: ISTIO_MUTUAL
 
-# {{- if .Values.callers }}
-# {{- range $index, $caller := .Values.callers }}
+{{- if .Values.callers }}
+{{- range $index, $caller := .Values.callers }}
 
 ---
 
