@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: stg-uam-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/uam/uam-api:v0.22.0rc5
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/uam/uam-api:v0.23.0rc1
           imagePullPolicy: IfNotPresent
           volumeMounts:
           env:
@@ -81,6 +81,11 @@ spec:
                 secretKeyRef:
                   name: stg-uam-api-secrets
                   key: JWT_REFRESH_TOKEN_EXPIRE
+            - name: WEBHOOK_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: stg-uam-api-secrets
+                  key: WEBHOOK_SECRET
           resources:
             requests:
               cpu: 100m
