@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: stg-art-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiguardian/art-api:v0.22.0rc6
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiguardian/art-api:v0.23.0rc1
           imagePullPolicy: Always
           volumeMounts:
             - mountPath: /art-api-efs
