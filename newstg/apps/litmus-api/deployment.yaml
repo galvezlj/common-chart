@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: stg-litmus-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:v0.22.0rc8
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:v0.23.0rc1
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - mountPath: /common-efs
