@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: dev-prompt-injection
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/prompt-injection:30a820b5
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/prompt-injection:e531edb5
           imagePullPolicy: Always
           volumeMounts:
           env:
