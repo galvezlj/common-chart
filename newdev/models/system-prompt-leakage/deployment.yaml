@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: dev-system-prompt-leakage
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/system-prompt-leakage:05413413
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/system-prompt-leakage:30a820b5
           imagePullPolicy: Always
           volumeMounts:
           env:
