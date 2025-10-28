@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: dev-lionguard-2
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/lionguard-2:e9aa78eb
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/lionguard-2:2ec145b8
           imagePullPolicy: Always
           volumeMounts:
           env:
