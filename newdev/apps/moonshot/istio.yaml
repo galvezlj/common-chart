@@ -27,9 +27,6 @@ spec:
 #   trafficPolicy:
 #     tls:
 #       mode: ISTIO_MUTUAL
-
-#
-#
 ---
 # Source: common-chart/templates/istio.yaml
 apiVersion: networking.k8s.io/v1
