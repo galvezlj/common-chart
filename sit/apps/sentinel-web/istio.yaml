@@ -27,5 +27,3 @@ spec:
 #   trafficPolicy:
 #     tls:
 #       mode: ISTIO_MUTUAL
-
-#
