@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: sit-lionguard-2
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/lionguard-2:fdcbd619
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/lionguard-2:717399c1
           imagePullPolicy: Always
           volumeMounts:
           env:
@@ -94,4 +94,3 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       serviceAccountName: sit-lionguard-2
-      volumes:
