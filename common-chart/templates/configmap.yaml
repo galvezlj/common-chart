@@ -2,7 +2,7 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: mapped-files
+  name: {{ .Values.name }}
 data:
   {{- range .Values.mappedfiles }}
   {{ .filename }}: |
