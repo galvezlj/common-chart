@@ -20,35 +20,36 @@ spec:
         app: sit-moonshot
     spec:
       initContainers:
-      - name: cert-merge
-        image: alpine:3.20
-        command:
-        - sh
-        - -c
-        - |
-          echo "[Init] Merging certs..."
-          cat /etc/ssl/certs/ca-certificates.crt /certs/ca.crt > /work/ca-certificates.crt
-        securityContext:
-          allowPrivilegeEscalation: false
-          runAsNonRoot: true
-          runAsUser: 1000
-          capabilities:
-            drop: ["ALL"]
-          seccompProfile:
-            type: RuntimeDefault
-        volumeMounts:
-        - name: certs-out
-          mountPath: /work
-        - name: sit-moonshot-cacert
-          mountPath: /certs/ca.crt
-          subPath: ca.crt
+        - name: cert-merge
+          image: alpine:3.20
+          command:
+            - sh
+            - -c
+            - |
+              echo "[Init] Merging certs..."
+              cat /etc/ssl/certs/ca-certificates.crt /certs/ca.crt > /work/ca-certificates.crt
+          securityContext:
+            allowPrivilegeEscalation: false
+            runAsNonRoot: true
+            runAsUser: 1001
+            capabilities:
+              drop:
+                - ALL
+            seccompProfile:
+              type: RuntimeDefault
+          volumeMounts:
+            - name: certs-out
+              mountPath: /work
+            - name: cacert
+              mountPath: /certs/ca.crt
+              subPath: ca.crt
       containers:
         - name: sit-moonshot
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiverify/moonshot:main_fdcbd619
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiverify/moonshot:main_717399c1
           imagePullPolicy: Always
           volumeMounts:
-            - mountPath: /common-efs
-              name: sit-moonshot
+            - name: efs
+              mountPath: /common-efs
             - name: certs-out
               mountPath: /etc/ssl/certs/ca-certificates.crt
               subPath: ca-certificates.crt
@@ -122,10 +123,10 @@ spec:
           type: RuntimeDefault
       serviceAccountName: sit-moonshot
       volumes:
-        - name: sit-moonshot
+        - name: efs
           persistentVolumeClaim:
             claimName: sit-moonshot
-        - name: sit-moonshot-cacert
+        - name: cacert
           secret:
             secretName: sit-moonshot-cacert
         - name: certs-out
