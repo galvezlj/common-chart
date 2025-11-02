@@ -27,7 +27,7 @@ spec:
           effect: NoSchedule
       containers:
         - name: dev-off-topic
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/off-topic:d62189d5-gpu
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/off-topic:fbb8b612-gpu
           imagePullPolicy: Always
           volumeMounts:
           env:
@@ -80,4 +80,3 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       serviceAccountName: dev-off-topic
-      volumes:
