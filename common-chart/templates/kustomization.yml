@@ -3,10 +3,14 @@ kind: Kustomization
 # namespace: "{{ .Values.env }}-{{ .Values.name }}"
 namespace: {{ .Values.name }}
 resources:
+{{- if eq .Values.type "deployment" }}
   - deployment.yaml
   - service.yaml
-  - serviceaccount.yaml
   - pdb.yaml
+{{- else if eq .Values.type "cron" }}
+  - cron.yaml
+{{- end }}
+  - serviceaccount.yaml
   - mtls.yaml
 {{- if .Values.mappedfiles }}
   - configmap.yaml

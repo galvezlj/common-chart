@@ -1,6 +1,6 @@
 # common-chart
 
-This Helm chart provides a set of reusable Kubernetes resources for deploying common application configurations, including **Deployment**, **Service**, **Ingress**, **ServiceAccount**, and **ServiceEntry**.
+This Helm chart provides a set of reusable Kubernetes resources for deploying common application configurations, including **Deployment**, **Service**, **Ingress**, **ServiceAccount**, **ServiceEntry**, and **CronJob**.
 
 ## How to Use
 
@@ -18,8 +18,11 @@ Each service can be customized by modifying the values.yaml file. Example config
 The following variables can be customized in the values.yaml file:
 
 - name: Name of the application. This will be used for naming all resources and is also set as the APP_NAME environment variable in the deployment.
+- type: Type of workload to deploy. Options: "deployment" (default) or "cron".
 - port: Port for the application. This will be set as the APP_PORT environment variable in the deployment.
 - image: Docker image for the application.
+- schedule: Cron schedule expression (only used when type="cron"). Default: "0 2 * * *"
+- command: Command to run in the container (only used when type="cron"). If provided, uses busybox:alpine image with the specified command.
 - path: Path for Ingress routing and also set as BASE_PATH environment variable in the deployment.
 For example, if path: "/sample-web", the environment variable BASE_PATH will be set to /sample-web.
 - host: Host for the Ingress rule.
@@ -101,3 +104,46 @@ allowed_dests: []
 ```
 
 If allowed_dests contains values, the ServiceEntry resource will be created, allowing traffic to the specified external hosts.
+
+### 6. CronJob Configuration
+
+#### Example 3: CronJob with Custom Image
+
+```yaml
+name: "data-backup-job"
+type: "cron"
+schedule: "0 2 * * *"  # Daily at 2 AM
+image: "my-backup-image:latest"
+resources:
+  requests:
+    cpu: "100m"
+    memory: "200Mi"
+  limits:
+    cpu: "500m"
+    memory: "1Gi"
+envs:
+  BACKUP_LOCATION: "/data/backup"
+  AWS_REGION: "ap-southeast-1"
+```
+
+#### Example 4: CronJob with Command (uses busybox)
+
+```yaml
+name: "cleanup-job"
+type: "cron"
+schedule: "0 0 * * 0"  # Weekly on Sunday at midnight
+command: "find /tmp -type f -mtime +7 -delete && echo 'Cleanup completed'"
+resources:
+  requests:
+    cpu: "50m"
+    memory: "64Mi"
+  limits:
+    cpu: "100m"
+    memory: "128Mi"
+```
+
+**Note**: When `type: "cron"` is used:
+- Only `cron.yaml` and `serviceaccount.yaml` are included in the kustomization
+- `deployment.yaml`, `service.yaml`, and `pdb.yaml` are excluded
+- If `command` is provided, it uses `busybox:alpine` image
+- If `image` is provided without `command`, it uses the specified image

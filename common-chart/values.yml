@@ -1,8 +1,11 @@
 # Default values for common-chart
 
 name: "myapp"                        # The name for the app (e.g., dev-sample-web, dev-litmus-web)
+type: "deployment"                   # Type of workload: "deployment" or "cron"
 port: 8080                            # Port for the app
 image: "nginx:latest"                 # Container image for the app
+schedule: "0 2 * * *"                # Cron schedule (only used when type=cron)
+command: ""                          # Command to run (only used when type=cron, uses busybox if specified)
 path: "/"                             # Path for Ingress routing
 host: "example.com"                   # Host for Ingress rule
 role_arn: "arn:aws:iam::123456789012:role/myapp"  # Full IAM role ARN (overrides dynamic ARN construction)

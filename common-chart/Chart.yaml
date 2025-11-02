@@ -1,5 +1,5 @@
 apiVersion: v2
 name: common-chart
-description: A Helm chart for Kubernetes resources such as Deployment, Service, Ingress, and more for the AI Guardian project.
+description: A Helm chart for Kubernetes resources such as CronJobs, Deployment, Service, Ingress, and more for the AI Guardian project.
 version: 0.1.0
 appVersion: "1.0"
