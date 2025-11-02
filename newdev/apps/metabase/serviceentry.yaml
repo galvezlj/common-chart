@@ -46,7 +46,7 @@ spec:
   ports:
   - name: https
     number: 443
-    protocol: https
+    protocol: HTTPS
   resolution: NONE
   location: MESH_EXTERNAL
   exportTo:
