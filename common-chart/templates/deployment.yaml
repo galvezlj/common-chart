@@ -1,4 +1,4 @@
-{{- if eq .Values.type "deployment" }}
+{{- if eq (.Values.type | default "deployment") "deployment" }}
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -34,18 +34,18 @@ spec:
         - name: cert-merge
           image: alpine:3.20
           command:
-          - sh
-          - -c
-          - |
-            echo "[Init] Merging certs..."
-            cat /etc/ssl/certs/ca-certificates.crt /certs/ca.crt > /work/ca-certificates.crt
+            - sh
+            - -c
+            - |
+              echo "[Init] Merging certs..."
+              cat /etc/ssl/certs/ca-certificates.crt /certs/ca.crt > /work/ca-certificates.crt
           securityContext:
             allowPrivilegeEscalation: false
             runAsNonRoot: true
             runAsUser: 1001
             capabilities:
-                drop:
-                  - ALL
+              drop:
+                - ALL
             seccompProfile:
               type: RuntimeDefault
           volumeMounts:

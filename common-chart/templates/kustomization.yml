@@ -3,7 +3,7 @@ kind: Kustomization
 # namespace: "{{ .Values.env }}-{{ .Values.name }}"
 namespace: {{ .Values.name }}
 resources:
-{{- if eq .Values.type "deployment" }}
+{{- if eq (.Values.type | default "deployment") "deployment" }}
   - deployment.yaml
   - service.yaml
   - pdb.yaml
