@@ -21,11 +21,11 @@ spec:
     spec:
       containers:
         - name: dev-litmus-web
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:fdcbd619
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:fbb8b612
           imagePullPolicy: IfNotPresent
           volumeMounts:
-            - mountPath: /common-efs
-              name: dev-litmus-web
+            - name: efs
+              mountPath: /common-efs
           env:
             - name: ALLOWED_ORIGINS
               value: "*.dev.aiguardian.gov.sg,*.stg.aiguardian.gov.sg,*.aiguardian.gov.sg"
@@ -142,6 +142,6 @@ spec:
           type: RuntimeDefault
       serviceAccountName: dev-litmus-web
       volumes:
-        - name: dev-litmus-web
+        - name: efs
           persistentVolumeClaim:
             claimName: dev-litmus-web
