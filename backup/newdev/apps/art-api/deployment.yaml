@@ -21,11 +21,11 @@ spec:
     spec:
       containers:
         - name: dev-art-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiguardian/art-api:d62189d5
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiguardian/art-api:ce0a191d
           imagePullPolicy: Always
           volumeMounts:
-            - mountPath: /art-api-efs
-              name: dev-art-api
+            - name: efs
+              mountPath: /art-api-efs
           env:
             - name: APP_NAME
               value: "dev-art-api"
@@ -99,6 +99,6 @@ spec:
           type: RuntimeDefault
       serviceAccountName: dev-art-api
       volumes:
-        - name: dev-art-api
+        - name: efs
           persistentVolumeClaim:
             claimName: dev-art-api
