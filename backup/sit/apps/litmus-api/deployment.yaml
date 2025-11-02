@@ -21,11 +21,11 @@ spec:
     spec:
       containers:
         - name: sit-litmus-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:main_fdcbd619
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:main_717399c1
           imagePullPolicy: IfNotPresent
           volumeMounts:
-            - mountPath: /common-efs
-              name: sit-litmus-api
+            - name: efs
+              mountPath: /common-efs
           env:
             - name: ALLOWED_ORIGINS
               value: "*.dev.aiguardian.gov.sg,*.sit.aiguardian.gov.sg,*.stg.aiguardian.gov.sg,*.aiguardian.gov.sg,*.svc.cluster.local"
@@ -130,6 +130,6 @@ spec:
           type: RuntimeDefault
       serviceAccountName: sit-litmus-api
       volumes:
-        - name: sit-litmus-api
+        - name: efs
           persistentVolumeClaim:
             claimName: sit-litmus-api
