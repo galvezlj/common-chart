@@ -7,7 +7,9 @@ namespace: dev-lionguard
 resources:
   - deployment.yaml
   - service.yaml
+  - pdb.yaml
   - serviceaccount.yaml
+  - mtls.yaml
   - hpa.yaml
   - serviceentry.yaml
   - istio.yaml

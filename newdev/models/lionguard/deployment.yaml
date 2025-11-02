@@ -6,6 +6,11 @@ metadata:
   name: dev-lionguard
 spec:
   revisionHistoryLimit: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
   selector:
     matchLabels:
       app: dev-lionguard
@@ -16,7 +21,7 @@ spec:
     spec:
       containers:
         - name: dev-lionguard
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/lionguard:4bcc6ddc
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/lionguard:720759fb
           imagePullPolicy: Always
           volumeMounts:
           env:
@@ -74,4 +79,3 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       serviceAccountName: dev-lionguard
-      volumes:
