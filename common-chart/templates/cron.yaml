@@ -1,0 +1,125 @@
+{{- if eq .Values.type "cron" }}
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: {{ .Values.name }}
+spec:
+  schedule: "{{ .Values.schedule }}"
+  jobTemplate:
+    spec:
+      template:
+        metadata:
+          labels:
+            app: {{ .Values.name }}
+        spec:
+          restartPolicy: OnFailure
+          {{- if .Values.cacerts }}
+          initContainers:
+            - name: cert-merge
+              image: alpine:3.20
+              command:
+              - sh
+              - -c
+              - |
+                echo "[Init] Merging certs..."
+                cat /etc/ssl/certs/ca-certificates.crt /certs/ca.crt > /work/ca-certificates.crt
+              securityContext:
+                allowPrivilegeEscalation: false
+                runAsNonRoot: true
+                runAsUser: 1001
+                capabilities:
+                  drop:
+                    - ALL
+                seccompProfile:
+                  type: RuntimeDefault
+              volumeMounts:
+              - name: certs-out
+                mountPath: /work
+              - name: cacert
+                mountPath: /certs/ca.crt
+                subPath: ca.crt
+          {{- end }}
+          containers:
+            - name: {{ .Values.name }}
+              {{- if .Values.image }}
+              image: {{ .Values.image }}
+              {{- else if .Values.command }}
+              image: alpine/curl
+              command: ["/bin/sh", "-c"]
+              args: ["{{ .Values.command }}"]
+              {{- end }}
+              imagePullPolicy: {{ .Values.imagePullPolicy | default "IfNotPresent" }}
+              volumeMounts:
+                {{- if .Values.efs_volume }}
+                - name: efs
+                  mountPath: {{ .Values.efs_volume.path }}
+                {{- end }}
+                {{- if .Values.cacerts }}
+                - name: certs-out
+                  mountPath: /etc/ssl/certs/ca-certificates.crt
+                  subPath: ca-certificates.crt
+                {{- end }}
+                {{- range .Values.mappedfiles }}
+                - name: {{ .name }}
+                  mountPath: {{ .dir }}
+                {{- end }}
+                {{- $defaultEnvs := dict 
+                    "APP_NAME" .Values.name 
+                    "ENV" .Values.env 
+                }}
+                {{- $envs := merge .Values.envs $defaultEnvs }}
+              env:
+                {{- range $key, $value := $envs }}
+                - name: {{ $key }}
+                  value: {{ quote $value }}
+                {{- end }}
+                {{- range $index, $entry := .Values.secrets }}
+                - name: {{ $entry.name }}
+                  valueFrom:
+                    secretKeyRef:
+                      name: {{ $.Values.name }}-secrets
+                      key: {{ $entry.name }}
+                {{- end }}
+              resources:
+                requests:
+                  cpu: {{ .Values.resources.requests.cpu }}
+                  memory: {{ .Values.resources.requests.memory }}
+                limits:
+                  cpu: {{ .Values.resources.limits.cpu }}
+                  memory: {{ .Values.resources.limits.memory }}
+              securityContext:
+                allowPrivilegeEscalation: false
+                runAsNonRoot: true
+                runAsUser: 1001
+                capabilities:
+                  drop:
+                    - ALL
+                seccompProfile:
+                  type: RuntimeDefault
+                privileged: false
+                readOnlyRootFilesystem: false
+          serviceAccountName: {{ .Values.name }}
+          {{- if or .Values.cacerts .Values.efs_volume .Values.mappedfiles }}
+          volumes:
+            {{- if .Values.efs_volume }}
+            - name: efs
+              persistentVolumeClaim:
+                claimName: {{ .Values.name }}
+            {{- end }}
+            {{- if .Values.cacerts }}
+            - name: cacert
+              secret:
+                secretName: {{ .Values.name }}-cacert
+            - name: certs-out
+              emptyDir: {}
+            {{- end }}
+            {{- range .Values.mappedfiles }}
+            - name: {{ .name }}
+              configMap:
+                name: {{ .Values.name }}
+                items:
+                  - key: {{ .filename }}
+                    path: {{ .filename }}
+            {{- end }}
+          {{- end }}
+{{- end }}
