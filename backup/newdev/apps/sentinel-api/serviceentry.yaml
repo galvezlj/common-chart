@@ -68,4 +68,3 @@ spec:
   location: MESH_INTERNAL
   exportTo:
   - dev-moonshot
-  - dev-reporter
