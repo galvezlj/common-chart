@@ -21,11 +21,11 @@ spec:
     spec:
       containers:
         - name: dev-sentinel-web
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-web:b7946663
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-web:fbb8b612
           imagePullPolicy: IfNotPresent
           volumeMounts:
-            - mountPath: /common-efs
-              name: dev-sentinel-web
+            - name: efs
+              mountPath: /common-efs
           env:
             - name: ALLOWED_ORIGINS
               value: "*.dev.aiguardian.gov.sg,*.stg.aiguardian.gov.sg,*.aiguardian.gov.sg"
@@ -122,6 +122,6 @@ spec:
           type: RuntimeDefault
       serviceAccountName: dev-sentinel-web
       volumes:
-        - name: dev-sentinel-web
+        - name: efs
           persistentVolumeClaim:
             claimName: dev-sentinel-web
