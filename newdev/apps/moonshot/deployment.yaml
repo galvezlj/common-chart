@@ -20,35 +20,36 @@ spec:
         app: dev-moonshot
     spec:
       initContainers:
-      - name: cert-merge
-        image: alpine:3.20
-        command:
-        - sh
-        - -c
-        - |
-          echo "[Init] Merging certs..."
-          cat /etc/ssl/certs/ca-certificates.crt /certs/ca.crt > /work/ca-certificates.crt
-        securityContext:
-          allowPrivilegeEscalation: false
-          runAsNonRoot: true
-          runAsUser: 1000
-          capabilities:
-            drop: ["ALL"]
-          seccompProfile:
-            type: RuntimeDefault
-        volumeMounts:
-        - name: certs-out
-          mountPath: /work
-        - name: dev-moonshot-cacert
-          mountPath: /certs/ca.crt
-          subPath: ca.crt
+        - name: cert-merge
+          image: alpine:3.20
+          command:
+            - sh
+            - -c
+            - |
+              echo "[Init] Merging certs..."
+              cat /etc/ssl/certs/ca-certificates.crt /certs/ca.crt > /work/ca-certificates.crt
+          securityContext:
+            allowPrivilegeEscalation: false
+            runAsNonRoot: true
+            runAsUser: 1001
+            capabilities:
+              drop:
+                - ALL
+            seccompProfile:
+              type: RuntimeDefault
+          volumeMounts:
+            - name: certs-out
+              mountPath: /work
+            - name: cacert
+              mountPath: /certs/ca.crt
+              subPath: ca.crt
       containers:
         - name: dev-moonshot
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiverify/moonshot:d62189d5
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiverify/moonshot:fbb8b612
           imagePullPolicy: Always
           volumeMounts:
-            - mountPath: /common-efs
-              name: dev-moonshot
+            - name: efs
+              mountPath: /common-efs
             - name: certs-out
               mountPath: /etc/ssl/certs/ca-certificates.crt
               subPath: ca-certificates.crt
@@ -122,10 +123,10 @@ spec:
           type: RuntimeDefault
       serviceAccountName: dev-moonshot
       volumes:
-        - name: dev-moonshot
+        - name: efs
           persistentVolumeClaim:
             claimName: dev-moonshot
-        - name: dev-moonshot-cacert
+        - name: cacert
           secret:
             secretName: dev-moonshot-cacert
         - name: certs-out
