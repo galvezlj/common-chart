@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: stg-drb-rejection
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/drb-rejection:v0.23.0rc1
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/drb-rejection:v0.24.0rc1
           imagePullPolicy: Always
           volumeMounts:
           env:
@@ -71,4 +71,3 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       serviceAccountName: stg-drb-rejection
-      volumes:
