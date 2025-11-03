@@ -24,8 +24,8 @@ spec:
           image: metabase/metabase
           imagePullPolicy: IfNotPresent
           volumeMounts:
-            - mountPath: /metabase
-              name: stg-metabase
+            - name: efs
+              mountPath: /metabase
           env:
             - name: APP_NAME
               value: "stg-metabase"
@@ -39,6 +39,11 @@ spec:
               value: "/metabase/metabase.db"
             - name: MB_DB_TYPE
               value: "h2"
+            - name: MB_ENCRYPTION_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: stg-metabase-secrets
+                  key: MB_ENCRYPTION_SECRET_KEY
           resources:
             requests:
               cpu: 300m
@@ -62,6 +67,6 @@ spec:
           type: RuntimeDefault
       serviceAccountName: stg-metabase
       volumes:
-        - name: stg-metabase
+        - name: efs
           persistentVolumeClaim:
             claimName: stg-metabase

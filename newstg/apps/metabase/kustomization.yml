@@ -7,10 +7,11 @@ namespace: stg-metabase
 resources:
   - deployment.yaml
   - service.yaml
-  - serviceaccount.yaml
   - pdb.yaml
+  - serviceaccount.yaml
   - mtls.yaml
   - ingress.yaml
   - persistentvolume.yaml
   - persistentvolumeclaim.yaml
+  - secrets.yaml
   - serviceentry.yaml
