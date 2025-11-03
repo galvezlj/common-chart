@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: stg-sentinel-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:v0.23.0rc2
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:v0.24.0rc1
           imagePullPolicy: IfNotPresent
           volumeMounts:
           env:
@@ -110,4 +110,3 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       serviceAccountName: stg-sentinel-api
-      volumes:
