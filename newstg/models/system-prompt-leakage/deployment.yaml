@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: stg-system-prompt-leakage
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/system-prompt-leakage:v0.23.0rc1
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/system-prompt-leakage:v0.24.0rc1
           imagePullPolicy: Always
           volumeMounts:
           env:
@@ -86,4 +86,3 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       serviceAccountName: stg-system-prompt-leakage
-      volumes:
