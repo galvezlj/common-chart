@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: stg-uam-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/uam/uam-api:v0.23.0rc3
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/uam/uam-api:v0.24.0rc1
           imagePullPolicy: IfNotPresent
           volumeMounts:
           env:
@@ -108,4 +108,3 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       serviceAccountName: stg-uam-api
-      volumes:
