@@ -24,8 +24,8 @@ spec:
           image: metabase/metabase
           imagePullPolicy: IfNotPresent
           volumeMounts:
-            - mountPath: /metabase
-              name: sit-metabase
+            - name: efs
+              mountPath: /metabase
           env:
             - name: APP_NAME
               value: "sit-metabase"
@@ -67,6 +67,6 @@ spec:
           type: RuntimeDefault
       serviceAccountName: sit-metabase
       volumes:
-        - name: sit-metabase
+        - name: efs
           persistentVolumeClaim:
             claimName: sit-metabase
