@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: sit-sentinel-web
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-web:main_e1f3ce88
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-web:main_fddc1d5c
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - name: efs
