@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: dev-sentinel-core-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-core-api:fddc1d5c
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-core-api:bff57a64
           imagePullPolicy: IfNotPresent
           volumeMounts:
           env:
@@ -35,6 +35,8 @@ spec:
               value: "dsaid-aig-dev-sentinel-api-extract"
             - name: AWS_REGION
               value: "ap-southeast-1"
+            - name: AWS_SES_FROM_EMAIL
+              value: "no-reply@sentinel.dev.aiguardian.gov.sg"
             - name: BASE_PATH
               value: "/api/v1/core"
             - name: BASE_URL
