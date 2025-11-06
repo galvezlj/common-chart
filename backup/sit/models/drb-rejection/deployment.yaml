@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: sit-drb-rejection
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/drb-rejection:e5d381de
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/drb-rejection:f369e82f
           imagePullPolicy: Always
           volumeMounts:
           env:
