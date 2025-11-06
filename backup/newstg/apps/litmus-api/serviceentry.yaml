@@ -52,3 +52,4 @@ spec:
   exportTo:
   - stg-litmus-web
   - stg-moonshot
+  - stg-reporter
