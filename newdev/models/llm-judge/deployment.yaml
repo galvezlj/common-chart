@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: dev-llm-judge
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/llm-judge:8e57a8ed
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/llm-judge:a1408a2f
           imagePullPolicy: Always
           volumeMounts:
           env:
@@ -39,6 +39,8 @@ spec:
               value: "5"
             - name: PROMPT_ATTACK_MAX_TOKENS
               value: "10000"
+            - name: TEST_RESTART_POD
+              value: "1"
             - name: OPENAI_API_KEY
               valueFrom:
                 secretKeyRef:
