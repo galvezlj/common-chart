@@ -12,6 +12,8 @@ spec:
         metadata:
           labels:
             app: dev-reporter
+          podAnnotations:
+            sidecar.istio.io/inject: "false"
         spec:
           restartPolicy: OnFailure
           containers:
