@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: sit-art-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiguardian/art-api:main_4c570407
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiguardian/art-api:main_50c0ee32
           imagePullPolicy: Always
           volumeMounts:
             - name: efs
