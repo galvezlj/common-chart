@@ -68,3 +68,4 @@ spec:
   location: MESH_INTERNAL
   exportTo:
   - sit-moonshot
+  - sit-reporter
