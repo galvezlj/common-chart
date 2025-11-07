@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: sit-sentinel-core-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-core-api:main_da3c4c2f
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-core-api:main_50c0ee32
           imagePullPolicy: IfNotPresent
           volumeMounts:
           env:
