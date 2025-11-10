@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: dev-sentinel-core-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-core-api:65895c89
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-core-api:b94bcb0f
           imagePullPolicy: IfNotPresent
           volumeMounts:
           env:
@@ -49,6 +49,8 @@ spec:
               value: "production"
             - name: SENTINEL_DB_SECRET
               value: "/dsaid/aig/dev/sentinel-core-api/db/sentinel"
+            - name: SENTINEL_REPORT_BCC
+              value: "david.nguyen@gt.tech.gov.sg,megan.pham@gt.tech.gov.sg"
             - name: UAM_DB_SECRET
               value: "/dsaid/aig/dev/sentinel-core-api/db/uam"
             - name: JWT_SECRET_KEY
