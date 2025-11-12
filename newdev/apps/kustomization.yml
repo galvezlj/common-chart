@@ -2,9 +2,18 @@
 # Source: common-chart/templates/kustomization.yml
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
-# namespace: "dev-dev-reporter"
-namespace: dev-reporter
+# namespace: "dev-dev-litmus-api"
+namespace: dev-litmus-api
 resources:
-  - cron.yaml
+  - deployment.yaml
+  - service.yaml
+  - pdb.yaml
   - serviceaccount.yaml
   - mtls.yaml
+  - hpa.yaml
+  - ingress.yaml
+  - persistentvolume.yaml
+  - persistentvolumeclaim.yaml
+  - secrets.yaml
+  - serviceentry.yaml
+  - istio.yaml

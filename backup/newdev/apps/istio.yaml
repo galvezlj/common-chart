@@ -4,7 +4,7 @@
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: "dev-reporter-from-kong"
+  name: "dev-litmus-api-from-kong"
 spec:
   ingress:
   - from:
@@ -12,7 +12,7 @@ spec:
         matchLabels:
           kubernetes.io/metadata.name: kong
     ports:
-    - port: 
+    - port: 8000
       protocol: TCP
   podSelector: {}
 
@@ -21,9 +21,102 @@ spec:
 # apiVersion: networking.istio.io/v1beta1
 # kind: DestinationRule
 # metadata:
-#   name: "dev-reporter-to-local-services"
+#   name: "dev-litmus-api-to-local-services"
 # spec:
 #   host: "*.svc.cluster.local"
 #   trafficPolicy:
 #     tls:
 #       mode: ISTIO_MUTUAL
+---
+# Source: common-chart/templates/istio.yaml
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: "dev-litmus-api-from-dev-litmus-web"
+spec:
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: dev-litmus-web
+    ports:
+    - port: 8000
+      protocol: TCP
+  podSelector: {}
+---
+# Source: common-chart/templates/istio.yaml
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: "dev-litmus-api-from-dev-moonshot"
+spec:
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: dev-moonshot
+    ports:
+    - port: 8000
+      protocol: TCP
+  podSelector: {}
+---
+# Source: common-chart/templates/istio.yaml
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: "dev-litmus-api-from-dev-reporter"
+spec:
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: dev-reporter
+    ports:
+    - port: 8000
+      protocol: TCP
+  podSelector: {}
+---
+# Source: common-chart/templates/istio.yaml
+apiVersion: networking.istio.io/v1beta1
+kind: DestinationRule
+metadata:
+  name: "dev-litmus-api-from-dev-litmus-web"
+spec:
+  exportTo:
+  - dev-litmus-web
+  host: "dev-litmus-api.dev-litmus-api.svc.cluster.local"
+  trafficPolicy:
+    loadBalancer:
+      simple: LEAST_REQUEST
+    tls:
+      mode: ISTIO_MUTUAL
+---
+# Source: common-chart/templates/istio.yaml
+apiVersion: networking.istio.io/v1beta1
+kind: DestinationRule
+metadata:
+  name: "dev-litmus-api-from-dev-moonshot"
+spec:
+  exportTo:
+  - dev-moonshot
+  host: "dev-litmus-api.dev-litmus-api.svc.cluster.local"
+  trafficPolicy:
+    loadBalancer:
+      simple: LEAST_REQUEST
+    tls:
+      mode: ISTIO_MUTUAL
+---
+# Source: common-chart/templates/istio.yaml
+apiVersion: networking.istio.io/v1beta1
+kind: DestinationRule
+metadata:
+  name: "dev-litmus-api-from-dev-reporter"
+spec:
+  exportTo:
+  - dev-reporter
+  host: "dev-litmus-api.dev-litmus-api.svc.cluster.local"
+  trafficPolicy:
+    loadBalancer:
+      simple: LEAST_REQUEST
+    tls:
+      mode: ISTIO_MUTUAL

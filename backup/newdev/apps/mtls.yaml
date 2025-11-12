@@ -3,7 +3,7 @@
 apiVersion: security.istio.io/v1
 kind: PeerAuthentication
 metadata:
-  name: dev-reporter
+  name: dev-litmus-api
   namespace: istio-system
 spec:
   mtls:
