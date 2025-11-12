@@ -3,19 +3,39 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: dev-tester-api
+  name: dev-metabase
   annotations:
     konghq.com/strip-path: "true"
 spec:
   ingressClassName: kong-alb-default
   rules:
-  - host: litmusalb.dev.aiguardian.gov.sg
+  - host: metabase.dev.aiguardian.gov.sg
     http:
       paths:
-      - path: /tester
+      - path: /
         pathType: Prefix
         backend:
           service:
-            name: dev-tester-api
+            name: dev-metabase
             port:
-              number: 8000
+              number: 3000
+---
+# Source: common-chart/templates/ingress.yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: dev-metabase-internal-nlb
+  annotations:
+    konghq.com/strip-path: "true"
+spec:
+  ingressClassName: kong-internal
+  rules:
+  - http:
+      paths:
+      - pathType: Prefix
+        path: /dev/metabase
+        backend:
+          service:
+            name: dev-metabase
+            port:
+              number: 3000
