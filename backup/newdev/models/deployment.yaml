@@ -3,7 +3,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: dev-lionguard
+  name: dev-lionguard-2
 spec:
   revisionHistoryLimit: 1
   strategy:
@@ -13,26 +13,43 @@ spec:
       maxSurge: 1
   selector:
     matchLabels:
-      app: dev-lionguard
+      app: dev-lionguard-2
   template:
     metadata:
       labels:
-        app: dev-lionguard
+        app: dev-lionguard-2
     spec:
       containers:
-        - name: dev-lionguard
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/lionguard:7c5621ad
+        - name: dev-lionguard-2
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/lionguard-2:b62b8529
           imagePullPolicy: Always
           volumeMounts:
           env:
             - name: APP_NAME
-              value: "dev-lionguard"
+              value: "dev-lionguard-2"
             - name: APP_PORT
               value: "8000"
             - name: ENV
               value: "dev"
             - name: MAX_WORKERS
               value: "1"
+            - name: TEST_RESTART_POD
+              value: "1"
+            - name: AZURE_OPENAI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: dev-lionguard-2-secrets
+                  key: AZURE_OPENAI_API_KEY
+            - name: AZURE_OPENAI_ENDPOINT
+              valueFrom:
+                secretKeyRef:
+                  name: dev-lionguard-2-secrets
+                  key: AZURE_OPENAI_ENDPOINT
+            - name: OPENAI_API_VERSION
+              valueFrom:
+                secretKeyRef:
+                  name: dev-lionguard-2-secrets
+                  key: OPENAI_API_VERSION
           resources:
             requests:
               cpu: 250m
@@ -78,4 +95,4 @@ spec:
         runAsNonRoot: true
         seccompProfile:
           type: RuntimeDefault
-      serviceAccountName: dev-lionguard
+      serviceAccountName: dev-lionguard-2
