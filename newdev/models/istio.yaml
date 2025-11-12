@@ -4,7 +4,7 @@
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: "dev-drb-rejection-from-kong"
+  name: "dev-off-topic-from-kong"
 spec:
   ingress:
   - from:
@@ -21,7 +21,7 @@ spec:
 # apiVersion: networking.istio.io/v1beta1
 # kind: DestinationRule
 # metadata:
-#   name: "dev-drb-rejection-to-local-services"
+#   name: "dev-off-topic-to-local-services"
 # spec:
 #   host: "*.svc.cluster.local"
 #   trafficPolicy:
@@ -32,7 +32,7 @@ spec:
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: "dev-drb-rejection-from-dev-moonshot"
+  name: "dev-off-topic-from-dev-moonshot"
 spec:
   ingress:
   - from:
@@ -48,7 +48,7 @@ spec:
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: "dev-drb-rejection-from-dev-sentinel-api"
+  name: "dev-off-topic-from-dev-sentinel-api"
 spec:
   ingress:
   - from:
@@ -64,11 +64,11 @@ spec:
 apiVersion: networking.istio.io/v1beta1
 kind: DestinationRule
 metadata:
-  name: "dev-drb-rejection-from-dev-moonshot"
+  name: "dev-off-topic-from-dev-moonshot"
 spec:
   exportTo:
   - dev-moonshot
-  host: "dev-drb-rejection.dev-drb-rejection.svc.cluster.local"
+  host: "dev-off-topic.dev-off-topic.svc.cluster.local"
   trafficPolicy:
     loadBalancer:
       simple: LEAST_REQUEST
@@ -79,11 +79,11 @@ spec:
 apiVersion: networking.istio.io/v1beta1
 kind: DestinationRule
 metadata:
-  name: "dev-drb-rejection-from-dev-sentinel-api"
+  name: "dev-off-topic-from-dev-sentinel-api"
 spec:
   exportTo:
   - dev-sentinel-api
-  host: "dev-drb-rejection.dev-drb-rejection.svc.cluster.local"
+  host: "dev-off-topic.dev-off-topic.svc.cluster.local"
   trafficPolicy:
     loadBalancer:
       simple: LEAST_REQUEST

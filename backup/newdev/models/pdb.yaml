@@ -3,11 +3,11 @@
 apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
-  name: dev-drb-rejection
+  name: dev-off-topic
   labels:
-    app: dev-drb-rejection
+    app: dev-off-topic
 spec:
   maxUnavailable: 0
   selector:
     matchLabels:
-      app: dev-drb-rejection
+      app: dev-off-topic

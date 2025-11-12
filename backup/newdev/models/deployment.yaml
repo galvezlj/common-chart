@@ -3,7 +3,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: dev-drb-rejection
+  name: dev-off-topic
 spec:
   revisionHistoryLimit: 1
   strategy:
@@ -13,33 +13,42 @@ spec:
       maxSurge: 1
   selector:
     matchLabels:
-      app: dev-drb-rejection
+      app: dev-off-topic
   template:
     metadata:
       labels:
-        app: dev-drb-rejection
+        app: dev-off-topic
     spec:
+      nodeSelector:
+        type: tenant_gpu
+      tolerations:
+        - key: nvidia.com/gpu
+          operator: Exists
+          effect: NoSchedule
       containers:
-        - name: dev-drb-rejection
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/drb-rejection:b62b8529
+        - name: dev-off-topic
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/off-topic:b62b8529-gpu
           imagePullPolicy: Always
           volumeMounts:
           env:
             - name: APP_NAME
-              value: "dev-drb-rejection"
+              value: "dev-off-topic"
             - name: APP_PORT
               value: "8000"
             - name: ENV
               value: "dev"
+            - name: HF_HUB_OFFLINE
+              value: "1"
             - name: MAX_WORKERS
               value: "1"
           resources:
             requests:
-              cpu: 500m
-              memory: 1Gi
-            limits:
               cpu: 1
+              memory: 1536Mi
+            limits:
+              cpu: 2
               memory: 2Gi
+              nvidia.com/gpu: 1
           ports:
             - containerPort: 8000
           securityContext:
@@ -70,4 +79,4 @@ spec:
         runAsNonRoot: true
         seccompProfile:
           type: RuntimeDefault
-      serviceAccountName: dev-drb-rejection
+      serviceAccountName: dev-off-topic

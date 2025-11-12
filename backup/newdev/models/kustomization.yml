@@ -2,8 +2,8 @@
 # Source: common-chart/templates/kustomization.yml
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
-# namespace: "dev-dev-drb-rejection"
-namespace: dev-drb-rejection
+# namespace: "dev-dev-off-topic"
+namespace: dev-off-topic
 resources:
   - deployment.yaml
   - service.yaml
