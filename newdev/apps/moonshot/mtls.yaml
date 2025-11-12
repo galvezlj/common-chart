@@ -1,0 +1,10 @@
+---
+# Source: common-chart/templates/mtls.yaml
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata:
+  name: dev-moonshot
+  namespace: istio-system
+spec:
+  mtls:
+    mode: STRICT
