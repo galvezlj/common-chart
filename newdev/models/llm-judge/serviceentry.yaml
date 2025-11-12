@@ -1,0 +1,36 @@
+---
+# Source: common-chart/templates/serviceentry.yaml
+apiVersion: networking.istio.io/v1beta1
+kind: ServiceEntry
+metadata:
+  name: dev-llm-judge-llm-judge
+spec:
+  hosts:
+  - "dev-llm-judge.dev-llm-judge.svc.cluster.local"
+  ports:
+  - name: http
+    number: 8000
+    protocol: http
+  resolution: DNS
+  location: MESH_INTERNAL
+  exportTo:
+  - dev-moonshot
+  - dev-sentinel-api
+---
+# Source: common-chart/templates/serviceentry.yaml
+apiVersion: networking.istio.io/v1beta1
+kind: ServiceEntry
+metadata:
+  name: dev-llm-judge-external-whitelist
+spec:
+  hosts:
+  - "*.govtext.gov.sg"
+  - "generativelanguage.googleapis.com"
+  ports:
+  - name: https
+    number: 443
+    protocol: https
+  resolution: NONE
+  location: MESH_EXTERNAL
+  exportTo:
+  - .
