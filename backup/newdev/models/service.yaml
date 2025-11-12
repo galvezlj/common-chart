@@ -3,10 +3,10 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: dev-lionguard-2
+  name: dev-llm-judge
 spec:
   selector:
-    app: dev-lionguard-2
+    app: dev-llm-judge
   ports:
   - protocol: TCP
     port: 8000

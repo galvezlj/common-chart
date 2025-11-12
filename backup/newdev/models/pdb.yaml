@@ -3,11 +3,11 @@
 apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
-  name: dev-lionguard-2
+  name: dev-llm-judge
   labels:
-    app: dev-lionguard-2
+    app: dev-llm-judge
 spec:
   maxUnavailable: 0
   selector:
     matchLabels:
-      app: dev-lionguard-2
+      app: dev-llm-judge

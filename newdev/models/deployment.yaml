@@ -3,7 +3,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: dev-lionguard-2
+  name: dev-llm-judge
 spec:
   revisionHistoryLimit: 1
   strategy:
@@ -13,50 +13,71 @@ spec:
       maxSurge: 1
   selector:
     matchLabels:
-      app: dev-lionguard-2
+      app: dev-llm-judge
   template:
     metadata:
       labels:
-        app: dev-lionguard-2
+        app: dev-llm-judge
     spec:
       containers:
-        - name: dev-lionguard-2
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/lionguard-2:b62b8529
+        - name: dev-llm-judge
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/llm-judge:b62b8529
           imagePullPolicy: Always
           volumeMounts:
           env:
             - name: APP_NAME
-              value: "dev-lionguard-2"
+              value: "dev-llm-judge"
             - name: APP_PORT
               value: "8000"
             - name: ENV
               value: "dev"
+            - name: HF_HUB_OFFLINE
+              value: "1"
             - name: MAX_WORKERS
               value: "1"
+            - name: PROMPT_ATTACK_MAX_MESSAGES
+              value: "5"
+            - name: PROMPT_ATTACK_MAX_TOKENS
+              value: "10000"
             - name: TEST_RESTART_POD
               value: "1"
-            - name: AZURE_OPENAI_API_KEY
+            - name: OPENAI_API_KEY
               valueFrom:
                 secretKeyRef:
-                  name: dev-lionguard-2-secrets
-                  key: AZURE_OPENAI_API_KEY
-            - name: AZURE_OPENAI_ENDPOINT
+                  name: dev-llm-judge-secrets
+                  key: OPENAI_API_KEY
+            - name: OPENAI_BASE_URL
               valueFrom:
                 secretKeyRef:
-                  name: dev-lionguard-2-secrets
-                  key: AZURE_OPENAI_ENDPOINT
+                  name: dev-llm-judge-secrets
+                  key: OPENAI_BASE_URL
             - name: OPENAI_API_VERSION
               valueFrom:
                 secretKeyRef:
-                  name: dev-lionguard-2-secrets
+                  name: dev-llm-judge-secrets
                   key: OPENAI_API_VERSION
+            - name: GOOGLE_CLOUD_PROJECT
+              valueFrom:
+                secretKeyRef:
+                  name: dev-llm-judge-secrets
+                  key: GOOGLE_CLOUD_PROJECT
+            - name: GOOGLE_CLOUD_LOCATION
+              valueFrom:
+                secretKeyRef:
+                  name: dev-llm-judge-secrets
+                  key: GOOGLE_CLOUD_LOCATION
+            - name: GOOGLE_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: dev-llm-judge-secrets
+                  key: GOOGLE_API_KEY
           resources:
             requests:
-              cpu: 250m
-              memory: 512Mi
-            limits:
               cpu: 500m
               memory: 1Gi
+            limits:
+              cpu: 1
+              memory: 2Gi
           ports:
             - containerPort: 8000
           securityContext:
@@ -95,4 +116,4 @@ spec:
         runAsNonRoot: true
         seccompProfile:
           type: RuntimeDefault
-      serviceAccountName: dev-lionguard-2
+      serviceAccountName: dev-llm-judge

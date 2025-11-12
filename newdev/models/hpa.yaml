@@ -3,12 +3,12 @@
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
-  name: dev-lionguard-2
+  name: dev-llm-judge
 spec:
   scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment
-    name: dev-lionguard-2
+    name: dev-llm-judge
   minReplicas: 1
   maxReplicas: 2
   metrics:

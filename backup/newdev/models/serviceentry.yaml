@@ -3,10 +3,10 @@
 apiVersion: networking.istio.io/v1beta1
 kind: ServiceEntry
 metadata:
-  name: dev-lionguard-2-lionguard-2
+  name: dev-llm-judge-llm-judge
 spec:
   hosts:
-  - "dev-lionguard-2.dev-lionguard-2.svc.cluster.local"
+  - "dev-llm-judge.dev-llm-judge.svc.cluster.local"
   ports:
   - name: http
     number: 8000
@@ -21,15 +21,16 @@ spec:
 apiVersion: networking.istio.io/v1beta1
 kind: ServiceEntry
 metadata:
-  name: dev-lionguard-2-external-whitelist
+  name: dev-llm-judge-external-whitelist
 spec:
   hosts:
-  - "ai-aiguardiannprodhub243940247067.openai.azure.com"
+  - "*.govtext.gov.sg"
+  - "generativelanguage.googleapis.com"
   ports:
   - name: https
     number: 443
     protocol: https
-  resolution: DNS
+  resolution: NONE
   location: MESH_EXTERNAL
   exportTo:
   - .

@@ -4,7 +4,7 @@
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: "dev-lionguard-2-from-kong"
+  name: "dev-llm-judge-from-kong"
 spec:
   ingress:
   - from:
@@ -21,7 +21,7 @@ spec:
 # apiVersion: networking.istio.io/v1beta1
 # kind: DestinationRule
 # metadata:
-#   name: "dev-lionguard-2-to-local-services"
+#   name: "dev-llm-judge-to-local-services"
 # spec:
 #   host: "*.svc.cluster.local"
 #   trafficPolicy:
@@ -32,7 +32,7 @@ spec:
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: "dev-lionguard-2-from-dev-moonshot"
+  name: "dev-llm-judge-from-dev-moonshot"
 spec:
   ingress:
   - from:
@@ -48,7 +48,7 @@ spec:
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: "dev-lionguard-2-from-dev-sentinel-api"
+  name: "dev-llm-judge-from-dev-sentinel-api"
 spec:
   ingress:
   - from:
@@ -64,11 +64,11 @@ spec:
 apiVersion: networking.istio.io/v1beta1
 kind: DestinationRule
 metadata:
-  name: "dev-lionguard-2-from-dev-moonshot"
+  name: "dev-llm-judge-from-dev-moonshot"
 spec:
   exportTo:
   - dev-moonshot
-  host: "dev-lionguard-2.dev-lionguard-2.svc.cluster.local"
+  host: "dev-llm-judge.dev-llm-judge.svc.cluster.local"
   trafficPolicy:
     loadBalancer:
       simple: LEAST_REQUEST
@@ -79,11 +79,11 @@ spec:
 apiVersion: networking.istio.io/v1beta1
 kind: DestinationRule
 metadata:
-  name: "dev-lionguard-2-from-dev-sentinel-api"
+  name: "dev-llm-judge-from-dev-sentinel-api"
 spec:
   exportTo:
   - dev-sentinel-api
-  host: "dev-lionguard-2.dev-lionguard-2.svc.cluster.local"
+  host: "dev-llm-judge.dev-llm-judge.svc.cluster.local"
   trafficPolicy:
     loadBalancer:
       simple: LEAST_REQUEST
