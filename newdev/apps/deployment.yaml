@@ -3,7 +3,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: dev-uam-api
+  name: dev-litmus-web
 spec:
   revisionHistoryLimit: 1
   strategy:
@@ -13,24 +13,26 @@ spec:
       maxSurge: 1
   selector:
     matchLabels:
-      app: dev-uam-api
+      app: dev-litmus-web
   template:
     metadata:
       labels:
-        app: dev-uam-api
+        app: dev-litmus-web
     spec:
       containers:
-        - name: dev-uam-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/uam/uam-api:b62b8529
+        - name: dev-litmus-web
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:b62b8529
           imagePullPolicy: IfNotPresent
           volumeMounts:
+            - name: efs
+              mountPath: /common-efs
           env:
             - name: ALLOWED_ORIGINS
-              value: "*.dev.aiguardian.gov.sg,*.sit.aiguardian.gov.sg,*.stg.aiguardian.gov.sg,*.aiguardian.gov.sg"
+              value: "*.dev.aiguardian.gov.sg,*.stg.aiguardian.gov.sg,*.aiguardian.gov.sg"
             - name: APP_NAME
-              value: "dev-uam-api"
+              value: "litmus-web"
             - name: APP_PORT
-              value: "8000"
+              value: "3000"
             - name: AUTH_ENABLE_LOGIN_PASSWORD
               value: "true"
             - name: AUTH_LOGIN_URL
@@ -39,62 +41,77 @@ spec:
               value: "/auth/techpass/callback"
             - name: AWS_REGION
               value: "ap-southeast-1"
+            - name: BASELINE_ALL_PROMPTS_TIMEOUT
+              value: "180"
+            - name: BASELINE_PLUS_ALL_PROMPTS_TIMEOUT
+              value: "420"
+            - name: BASELINE_PLUS_QUICK_TEST_TIMEOUT
+              value: "30"
+            - name: BASELINE_QUICK_TEST_TIMEOUT
+              value: "10"
+            - name: BASE_API_URL
+              value: "http://dev-litmus-api.dev-litmus-api.svc.cluster.local:8000"
             - name: BASE_PATH
-              value: "/api/v1"
+              value: "/"
             - name: BASE_URL
-              value: "https://uam.dev.aiguardian.gov.sg"
+              value: "https://litmus.dev.aiguardian.gov.sg"
             - name: ENV
               value: "dev"
+            - name: LITMUS_DB_SECRET
+              value: "/dsaid/aig/dev/litmus-web/db/litmus"
+            - name: LITMUS_ENDPOINT_PARAMETER_PREFIX
+              value: "/dsaid/aig/dev/litmus-web/endpoint/"
             - name: LOG_LEVEL
               value: "DEBUG"
+            - name: MOONSHOT_DATA_DIR
+              value: "/common-efs/moonshot/data"
+            - name: MOONSHOT_RESULTS_DIR
+              value: "/common-efs/moonshot/data/generated-outputs/results"
+            - name: MOONSHOT_RUN_TIMEOUT
+              value: "600"
+            - name: MOONSHOT_URL
+              value: "http://dev-moonshot.dev-moonshot.svc.cluster.local:5000"
             - name: NODE_ENV
               value: "production"
+            - name: RENEW_ACCESS_TOKEN_INTERVAL
+              value: "60000"
+            - name: SENTINEL_URL
+              value: "https://sentinel.dev.aiguardian.gov.sg"
+            - name: SERVICE
+              value: "litmus"
+            - name: UAM_API_URL
+              value: "http://dev-uam-api.dev-uam-api.svc.cluster.local:8000"
             - name: UAM_DB_SECRET
-              value: "/dsaid/aig/dev/uam-api/db/uam"
+              value: "/dsaid/aig/dev/litmus-web/db/uam"
             - name: AUTH_DIRECTORY_ID
               valueFrom:
                 secretKeyRef:
-                  name: dev-uam-api-secrets
+                  name: dev-litmus-web-secrets
                   key: AUTH_DIRECTORY_ID
             - name: AUTH_CLIENT_ID
               valueFrom:
                 secretKeyRef:
-                  name: dev-uam-api-secrets
+                  name: dev-litmus-web-secrets
                   key: AUTH_CLIENT_ID
             - name: AUTH_CLIENT_SECRET
               valueFrom:
                 secretKeyRef:
-                  name: dev-uam-api-secrets
+                  name: dev-litmus-web-secrets
                   key: AUTH_CLIENT_SECRET
             - name: JWT_SECRET_KEY
               valueFrom:
                 secretKeyRef:
-                  name: dev-uam-api-secrets
+                  name: dev-litmus-web-secrets
                   key: JWT_SECRET_KEY
-            - name: JWT_ACCESS_TOKEN_EXPIRE
-              valueFrom:
-                secretKeyRef:
-                  name: dev-uam-api-secrets
-                  key: JWT_ACCESS_TOKEN_EXPIRE
-            - name: JWT_REFRESH_TOKEN_EXPIRE
-              valueFrom:
-                secretKeyRef:
-                  name: dev-uam-api-secrets
-                  key: JWT_REFRESH_TOKEN_EXPIRE
-            - name: WEBHOOK_SECRET
-              valueFrom:
-                secretKeyRef:
-                  name: dev-uam-api-secrets
-                  key: WEBHOOK_SECRET
           resources:
             requests:
               cpu: 100m
-              memory: 200Mi
+              memory: 256Mi
             limits:
               cpu: 200m
-              memory: 400Mi
+              memory: 512Mi
           ports:
-            - containerPort: 8000
+            - containerPort: 3000
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
@@ -102,9 +119,29 @@ spec:
                 - ALL
             privileged: false
             readOnlyRootFilesystem: false
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 3000
+            initialDelaySeconds: 50
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 3000
+            initialDelaySeconds: 50
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
       securityContext:
         runAsUser: 1001 # Changed to 1001 as per request
         runAsNonRoot: true
         seccompProfile:
           type: RuntimeDefault
-      serviceAccountName: dev-uam-api
+      serviceAccountName: dev-litmus-web
+      volumes:
+        - name: efs
+          persistentVolumeClaim:
+            claimName: dev-litmus-web

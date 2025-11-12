@@ -3,11 +3,11 @@
 apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
-  name: dev-uam-api
+  name: dev-litmus-web
   labels:
-    app: dev-uam-api
+    app: dev-litmus-web
 spec:
   maxUnavailable: 0
   selector:
     matchLabels:
-      app: dev-uam-api
+      app: dev-litmus-web

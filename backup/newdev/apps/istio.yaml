@@ -4,7 +4,7 @@
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: "dev-uam-api-from-kong"
+  name: "dev-litmus-web-from-kong"
 spec:
   ingress:
   - from:
@@ -12,7 +12,7 @@ spec:
         matchLabels:
           kubernetes.io/metadata.name: kong
     ports:
-    - port: 8000
+    - port: 3000
       protocol: TCP
   podSelector: {}
 
@@ -21,7 +21,7 @@ spec:
 # apiVersion: networking.istio.io/v1beta1
 # kind: DestinationRule
 # metadata:
-#   name: "dev-uam-api-to-local-services"
+#   name: "dev-litmus-web-to-local-services"
 # spec:
 #   host: "*.svc.cluster.local"
 #   trafficPolicy:
@@ -32,31 +32,15 @@ spec:
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: "dev-uam-api-from-dev-litmus-web"
+  name: "dev-litmus-web-from-dev-moonshot"
 spec:
   ingress:
   - from:
     - namespaceSelector:
         matchLabels:
-          kubernetes.io/metadata.name: dev-litmus-web
+          kubernetes.io/metadata.name: dev-moonshot
     ports:
-    - port: 8000
-      protocol: TCP
-  podSelector: {}
----
-# Source: common-chart/templates/istio.yaml
-apiVersion: networking.k8s.io/v1
-kind: NetworkPolicy
-metadata:
-  name: "dev-uam-api-from-dev-sentinel-web"
-spec:
-  ingress:
-  - from:
-    - namespaceSelector:
-        matchLabels:
-          kubernetes.io/metadata.name: dev-sentinel-web
-    ports:
-    - port: 8000
+    - port: 3000
       protocol: TCP
   podSelector: {}
 ---
@@ -64,26 +48,11 @@ spec:
 apiVersion: networking.istio.io/v1beta1
 kind: DestinationRule
 metadata:
-  name: "dev-uam-api-from-dev-litmus-web"
+  name: "dev-litmus-web-from-dev-moonshot"
 spec:
   exportTo:
-  - dev-litmus-web
-  host: "dev-uam-api.dev-uam-api.svc.cluster.local"
-  trafficPolicy:
-    loadBalancer:
-      simple: LEAST_REQUEST
-    tls:
-      mode: ISTIO_MUTUAL
----
-# Source: common-chart/templates/istio.yaml
-apiVersion: networking.istio.io/v1beta1
-kind: DestinationRule
-metadata:
-  name: "dev-uam-api-from-dev-sentinel-web"
-spec:
-  exportTo:
-  - dev-sentinel-web
-  host: "dev-uam-api.dev-uam-api.svc.cluster.local"
+  - dev-moonshot
+  host: "dev-litmus-web.dev-litmus-web.svc.cluster.local"
   trafficPolicy:
     loadBalancer:
       simple: LEAST_REQUEST

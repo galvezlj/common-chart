@@ -3,7 +3,7 @@
 apiVersion: networking.istio.io/v1beta1
 kind: ServiceEntry
 metadata:
-  name: dev-uam-api-azuread
+  name: dev-litmus-web-azuread
 spec:
   hosts:
   - "login.microsoftonline.com"
@@ -20,7 +20,7 @@ spec:
 apiVersion: networking.istio.io/v1beta1
 kind: ServiceEntry
 metadata:
-  name: dev-uam-api-rds
+  name: dev-litmus-web-rds
 spec:
   hosts:
   - "*.cpacmmgwsybp.ap-southeast-1.rds.amazonaws.com"
@@ -39,16 +39,15 @@ spec:
 apiVersion: networking.istio.io/v1beta1
 kind: ServiceEntry
 metadata:
-  name: dev-uam-api-litmus-sentinel
+  name: dev-litmus-web-moonshot
 spec:
   hosts:
-  - "dev-uam-api.dev-uam-api.svc.cluster.local"
+  - "dev-litmus-web.dev-litmus-web.svc.cluster.local"
   ports:
   - name: http
-    number: 8000
+    number: 3000
     protocol: http
   resolution: DNS
   location: MESH_INTERNAL
   exportTo:
-  - dev-litmus-web
-  - dev-sentinel-web
+  - dev-moonshot
