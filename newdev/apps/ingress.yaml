@@ -3,38 +3,38 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: dev-sentinel-web
+  name: dev-uam-api
   annotations:
     konghq.com/strip-path: "true"
 spec:
   ingressClassName: kong-alb-default
   rules:
-  - host: sentinelalb.dev.aiguardian.gov.sg
+  - host: uamalb.dev.aiguardian.gov.sg
     http:
       paths:
-      - path: /
+      - path: /api/v1
         pathType: Prefix
         backend:
           service:
-            name: dev-sentinel-web
+            name: dev-uam-api
             port:
-              number: 3010
-  - host: sentinel.dev.aiguardian.gov.sg
+              number: 8000
+  - host: uam.dev.aiguardian.gov.sg
     http:
       paths:
-      - path: /
+      - path: /api/v1
         pathType: Prefix
         backend:
           service:
-            name: dev-sentinel-web
+            name: dev-uam-api
             port:
-              number: 3010
+              number: 8000
 ---
 # Source: common-chart/templates/ingress.yaml
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: dev-sentinel-web-internal-nlb
+  name: dev-uam-api-internal-nlb
   annotations:
     konghq.com/strip-path: "true"
 spec:
@@ -43,9 +43,9 @@ spec:
   - http:
       paths:
       - pathType: Prefix
-        path: /dev/sentinel-web
+        path: /dev/uam/api/v1
         backend:
           service:
-            name: dev-sentinel-web
+            name: dev-uam-api
             port:
-              number: 3010
+              number: 8000
