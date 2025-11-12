@@ -3,14 +3,14 @@
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
-  name: dev-llm-judge
+  name: dev-system-prompt-leakage
 spec:
   scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment
-    name: dev-llm-judge
+    name: dev-system-prompt-leakage
   minReplicas: 1
-  maxReplicas: 2
+  maxReplicas: 1
   metrics:
     - type: Resource
       resource:

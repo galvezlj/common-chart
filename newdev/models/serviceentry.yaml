@@ -3,10 +3,10 @@
 apiVersion: networking.istio.io/v1beta1
 kind: ServiceEntry
 metadata:
-  name: dev-llm-judge-llm-judge
+  name: dev-system-prompt-leakage-system-prompt-leakage
 spec:
   hosts:
-  - "dev-llm-judge.dev-llm-judge.svc.cluster.local"
+  - "dev-system-prompt-leakage.dev-system-prompt-leakage.svc.cluster.local"
   ports:
   - name: http
     number: 8000
@@ -21,16 +21,16 @@ spec:
 apiVersion: networking.istio.io/v1beta1
 kind: ServiceEntry
 metadata:
-  name: dev-llm-judge-external-whitelist
+  name: dev-system-prompt-leakage-external-whitelist
 spec:
   hosts:
-  - "*.govtext.gov.sg"
-  - "generativelanguage.googleapis.com"
+  - "ai-aiguardiannprodhub243940247067.openai.azure.com"
+  - "huggingface.co"
   ports:
   - name: https
     number: 443
-    protocol: https
-  resolution: NONE
+    protocol: HTTPS
+  resolution: DNS
   location: MESH_EXTERNAL
   exportTo:
   - .
