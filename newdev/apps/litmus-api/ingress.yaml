@@ -1,0 +1,51 @@
+---
+# Source: common-chart/templates/ingress.yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: dev-litmus-api
+  annotations:
+    konghq.com/strip-path: "true"
+spec:
+  ingressClassName: kong-alb-default
+  rules:
+  - host: litmusalb.dev.aiguardian.gov.sg
+    http:
+      paths:
+      - path: /api/v1
+        pathType: Prefix
+        backend:
+          service:
+            name: dev-litmus-api
+            port:
+              number: 8000
+  - host: litmus.dev.aiguardian.gov.sg
+    http:
+      paths:
+      - path: /api/v1
+        pathType: Prefix
+        backend:
+          service:
+            name: dev-litmus-api
+            port:
+              number: 8000
+---
+# Source: common-chart/templates/ingress.yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: dev-litmus-api-internal-nlb
+  annotations:
+    konghq.com/strip-path: "true"
+spec:
+  ingressClassName: kong-internal
+  rules:
+  - http:
+      paths:
+      - pathType: Prefix
+        path: /dev/litmus/api/v1
+        backend:
+          service:
+            name: dev-litmus-api
+            port:
+              number: 8000
