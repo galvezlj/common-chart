@@ -3,11 +3,11 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: dev-sentinel-api
+  name: dev-sentinel-core-api
 spec:
   selector:
-    app: dev-sentinel-api
+    app: dev-sentinel-core-api
   ports:
   - protocol: TCP
-    port: 8000
-    targetPort: 8000
+    port: 5070
+    targetPort: 5070

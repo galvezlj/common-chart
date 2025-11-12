@@ -3,11 +3,11 @@
 apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
-  name: dev-sentinel-api
+  name: dev-sentinel-core-api
   labels:
-    app: dev-sentinel-api
+    app: dev-sentinel-core-api
 spec:
   maxUnavailable: 0
   selector:
     matchLabels:
-      app: dev-sentinel-api
+      app: dev-sentinel-core-api

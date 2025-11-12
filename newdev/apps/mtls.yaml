@@ -3,7 +3,7 @@
 apiVersion: security.istio.io/v1
 kind: PeerAuthentication
 metadata:
-  name: dev-sentinel-api
+  name: dev-sentinel-core-api
   namespace: istio-system
 spec:
   mtls:
