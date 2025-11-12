@@ -1,0 +1,35 @@
+---
+# Source: common-chart/templates/serviceentry.yaml
+apiVersion: networking.istio.io/v1beta1
+kind: ServiceEntry
+metadata:
+  name: dev-drb-rejection-drb-rejection
+spec:
+  hosts:
+  - "dev-drb-rejection.dev-drb-rejection.svc.cluster.local"
+  ports:
+  - name: http
+    number: 8000
+    protocol: http
+  resolution: DNS
+  location: MESH_INTERNAL
+  exportTo:
+  - dev-moonshot
+  - dev-sentinel-api
+---
+# Source: common-chart/templates/serviceentry.yaml
+apiVersion: networking.istio.io/v1beta1
+kind: ServiceEntry
+metadata:
+  name: dev-drb-rejection-external-whitelist
+spec:
+  hosts:
+  - "huggingface.co"
+  ports:
+  - name: https
+    number: 443
+    protocol: HTTPS
+  resolution: DNS
+  location: MESH_EXTERNAL
+  exportTo:
+  - .
