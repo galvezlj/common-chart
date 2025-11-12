@@ -3,38 +3,38 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: dev-litmus-web
+  name: dev-sentinel-api
   annotations:
     konghq.com/strip-path: "true"
 spec:
   ingressClassName: kong-alb-default
   rules:
-  - host: litmusalb.dev.aiguardian.gov.sg
+  - host: sentinelalb.dev.aiguardian.gov.sg
     http:
       paths:
-      - path: /
+      - path: /api/v1
         pathType: Prefix
         backend:
           service:
-            name: dev-litmus-web
+            name: dev-sentinel-api
             port:
-              number: 3000
-  - host: litmus.dev.aiguardian.gov.sg
+              number: 8000
+  - host: sentinel.dev.aiguardian.gov.sg
     http:
       paths:
-      - path: /
+      - path: /api/v1
         pathType: Prefix
         backend:
           service:
-            name: dev-litmus-web
+            name: dev-sentinel-api
             port:
-              number: 3000
+              number: 8000
 ---
 # Source: common-chart/templates/ingress.yaml
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: dev-litmus-web-internal-nlb
+  name: dev-sentinel-api-internal-nlb
   annotations:
     konghq.com/strip-path: "true"
 spec:
@@ -43,9 +43,9 @@ spec:
   - http:
       paths:
       - pathType: Prefix
-        path: /dev/litmus
+        path: /dev/sentinel/api/v1
         backend:
           service:
-            name: dev-litmus-web
+            name: dev-sentinel-api
             port:
-              number: 3000
+              number: 8000
