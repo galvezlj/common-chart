@@ -3,10 +3,10 @@
 apiVersion: networking.istio.io/v1beta1
 kind: ServiceEntry
 metadata:
-  name: dev-system-prompt-leakage-system-prompt-leakage
+  name: dev-drb-rejection-drb-rejection
 spec:
   hosts:
-  - "dev-system-prompt-leakage.dev-system-prompt-leakage.svc.cluster.local"
+  - "dev-drb-rejection.dev-drb-rejection.svc.cluster.local"
   ports:
   - name: http
     number: 8000
@@ -21,10 +21,9 @@ spec:
 apiVersion: networking.istio.io/v1beta1
 kind: ServiceEntry
 metadata:
-  name: dev-system-prompt-leakage-external-whitelist
+  name: dev-drb-rejection-external-whitelist
 spec:
   hosts:
-  - "ai-aiguardiannprodhub243940247067.openai.azure.com"
   - "huggingface.co"
   ports:
   - name: https

@@ -3,10 +3,10 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: dev-system-prompt-leakage
+  name: dev-drb-rejection
 spec:
   selector:
-    app: dev-system-prompt-leakage
+    app: dev-drb-rejection
   ports:
   - protocol: TCP
     port: 8000

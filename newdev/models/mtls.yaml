@@ -3,7 +3,7 @@
 apiVersion: security.istio.io/v1
 kind: PeerAuthentication
 metadata:
-  name: dev-system-prompt-leakage
+  name: dev-drb-rejection
   namespace: istio-system
 spec:
   mtls:

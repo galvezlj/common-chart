@@ -3,11 +3,11 @@
 apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
-  name: dev-system-prompt-leakage
+  name: dev-drb-rejection
   labels:
-    app: dev-system-prompt-leakage
+    app: dev-drb-rejection
 spec:
   maxUnavailable: 0
   selector:
     matchLabels:
-      app: dev-system-prompt-leakage
+      app: dev-drb-rejection

@@ -3,7 +3,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: dev-system-prompt-leakage
+  name: dev-drb-rejection
 spec:
   revisionHistoryLimit: 1
   strategy:
@@ -13,48 +13,33 @@ spec:
       maxSurge: 1
   selector:
     matchLabels:
-      app: dev-system-prompt-leakage
+      app: dev-drb-rejection
   template:
     metadata:
       labels:
-        app: dev-system-prompt-leakage
+        app: dev-drb-rejection
     spec:
       containers:
-        - name: dev-system-prompt-leakage
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/system-prompt-leakage:b62b8529
+        - name: dev-drb-rejection
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/drb-rejection:b62b8529
           imagePullPolicy: Always
           volumeMounts:
           env:
             - name: APP_NAME
-              value: "dev-system-prompt-leakage"
+              value: "dev-drb-rejection"
             - name: APP_PORT
               value: "8000"
             - name: ENV
               value: "dev"
             - name: MAX_WORKERS
               value: "1"
-            - name: AZURE_OPENAI_API_KEY
-              valueFrom:
-                secretKeyRef:
-                  name: dev-system-prompt-leakage-secrets
-                  key: AZURE_OPENAI_API_KEY
-            - name: AZURE_OPENAI_ENDPOINT
-              valueFrom:
-                secretKeyRef:
-                  name: dev-system-prompt-leakage-secrets
-                  key: AZURE_OPENAI_ENDPOINT
-            - name: OPENAI_API_VERSION
-              valueFrom:
-                secretKeyRef:
-                  name: dev-system-prompt-leakage-secrets
-                  key: OPENAI_API_VERSION
           resources:
             requests:
-              cpu: 250m
-              memory: 2Gi
-            limits:
               cpu: 500m
-              memory: 3Gi
+              memory: 1Gi
+            limits:
+              cpu: 1
+              memory: 2Gi
           ports:
             - containerPort: 8000
           securityContext:
@@ -85,4 +70,4 @@ spec:
         runAsNonRoot: true
         seccompProfile:
           type: RuntimeDefault
-      serviceAccountName: dev-system-prompt-leakage
+      serviceAccountName: dev-drb-rejection
