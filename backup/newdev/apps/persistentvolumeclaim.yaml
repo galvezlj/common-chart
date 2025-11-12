@@ -3,12 +3,12 @@
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: dev-litmus-api
+  name: dev-sentinel-web
 spec:
   accessModes:
     - ReadWriteMany
   storageClassName: efs-sc
-  volumeName: dev-litmus-api
+  volumeName: dev-sentinel-web
   resources:
     requests:
       storage: 2Gi

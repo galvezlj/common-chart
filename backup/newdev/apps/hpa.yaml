@@ -3,12 +3,12 @@
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
-  name: dev-litmus-api
+  name: dev-sentinel-web
 spec:
   scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment
-    name: dev-litmus-api
+    name: dev-sentinel-web
   minReplicas: 1
   maxReplicas: 2
   metrics:

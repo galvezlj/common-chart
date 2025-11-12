@@ -3,11 +3,11 @@
 apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
-  name: dev-litmus-api
+  name: dev-sentinel-web
   labels:
-    app: dev-litmus-api
+    app: dev-sentinel-web
 spec:
   maxUnavailable: 0
   selector:
     matchLabels:
-      app: dev-litmus-api
+      app: dev-sentinel-web

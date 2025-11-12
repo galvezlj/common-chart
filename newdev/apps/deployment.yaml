@@ -3,7 +3,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: dev-litmus-api
+  name: dev-sentinel-web
 spec:
   revisionHistoryLimit: 1
   strategy:
@@ -13,83 +13,75 @@ spec:
       maxSurge: 1
   selector:
     matchLabels:
-      app: dev-litmus-api
+      app: dev-sentinel-web
   template:
     metadata:
       labels:
-        app: dev-litmus-api
+        app: dev-sentinel-web
     spec:
       containers:
-        - name: dev-litmus-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:b62b8529
+        - name: dev-sentinel-web
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-web:b62b8529
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - name: efs
               mountPath: /common-efs
           env:
             - name: ALLOWED_ORIGINS
-              value: "*.dev.aiguardian.gov.sg,*.stg.aiguardian.gov.sg,*.aiguardian.gov.sg,*.svc.cluster.local"
+              value: "*.dev.aiguardian.gov.sg,*.stg.aiguardian.gov.sg,*.aiguardian.gov.sg"
             - name: APP_NAME
-              value: "dev-litmus-api"
+              value: "sentinel-web"
             - name: APP_PORT
-              value: "8000"
+              value: "3010"
             - name: AUTH_LOGIN_URL
               value: "https://login.microsoftonline.com/{directoryId}/oauth2/v2.0/authorize?client_id={clientId}&response_type=code&scope=openid%20profile%20email%20offline_access&code_challenge_method=S256&redirect_uri={redirectUri}&code_challenge={codeChallenge}&state={state}"
             - name: AUTH_REDIRECT_PATH
               value: "/auth/techpass/callback"
-            - name: AWS_BUCKET
-              value: "dsaid-aig-dev-litmus-api-extract"
             - name: AWS_REGION
               value: "ap-southeast-1"
-            - name: AWS_SES_FROM_EMAIL
-              value: "no-reply@litmus.dev.aiguardian.gov.sg"
+            - name: BASE_API_URL
+              value: "http://dev-sentinel-core-api.dev-sentinel-core-api.svc.cluster.local:5070"
             - name: BASE_PATH
-              value: "/api/v1"
+              value: "/"
             - name: BASE_URL
-              value: "https://litmus.dev.aiguardian.gov.sg"
-            - name: DEFAULT_SECRET_PREFIX
-              value: "dsaid-aig"
+              value: "https://sentinel.dev.aiguardian.gov.sg"
             - name: ENV
               value: "dev"
-            - name: LITMUS_DB_SECRET
-              value: "/dsaid/aig/dev/litmus-api/db/litmus"
-            - name: LITMUS_ENDPOINT_PARAMETER_PREFIX
-              value: "/dsaid/aig/dev/litmus-web/endpoint/"
             - name: LOG_LEVEL
               value: "DEBUG"
-            - name: MOONSHOT_DATA_DIR
-              value: "/common-efs/moonshot/data"
-            - name: MOONSHOT_RESULTS_DIR
-              value: "/common-efs/moonshot/data/generated-outputs/results"
-            - name: MOONSHOT_RUN_TIMEOUT
-              value: "600"
-            - name: MOONSHOT_URL
-              value: "http://dev-moonshot.dev-moonshot.svc.cluster.local:5000"
             - name: NODE_ENV
               value: "production"
-            - name: RED_TEAMING_URL
-              value: "http://dev-art-api.dev-art-api.svc.cluster.local:8000"
-            - name: UAM_DB_SECRET
-              value: "/dsaid/aig/dev/litmus-api/db/uam"
+            - name: RENEW_ACCESS_TOKEN_INTERVAL
+              value: "60000"
+            - name: SENTINEL_DB_SECRET
+              value: "/dsaid/aig/dev/sentinel-web/db/sentinel"
+            - name: SENTINEL_UPTIME_KEY_LIST
+              value: "dev_sentinel--validate,dev_sentinel-root"
+            - name: SERVICE
+              value: "sentinel"
+            - name: UAM_API_URL
+              value: "http://dev-uam-api.dev-uam-api.svc.cluster.local:8000"
+            - name: UPTIME_API_URL
+              value: "http://dev-uptime-monitor.dev-uptime-monitor.svc.cluster.local:8080/api/v1"
             - name: AUTH_DIRECTORY_ID
               valueFrom:
                 secretKeyRef:
-                  name: dev-litmus-api-secrets
+                  name: dev-sentinel-web-secrets
                   key: AUTH_DIRECTORY_ID
             - name: AUTH_CLIENT_ID
               valueFrom:
                 secretKeyRef:
-                  name: dev-litmus-api-secrets
+                  name: dev-sentinel-web-secrets
                   key: AUTH_CLIENT_ID
             - name: AUTH_CLIENT_SECRET
               valueFrom:
                 secretKeyRef:
-                  name: dev-litmus-api-secrets
+                  name: dev-sentinel-web-secrets
                   key: AUTH_CLIENT_SECRET
             - name: JWT_SECRET_KEY
               valueFrom:
                 secretKeyRef:
-                  name: dev-litmus-api-secrets
+                  name: dev-sentinel-web-secrets
                   key: JWT_SECRET_KEY
           resources:
             requests:
@@ -99,7 +91,7 @@ spec:
               cpu: 200m
               memory: 512Mi
           ports:
-            - containerPort: 8000
+            - containerPort: 3010
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
@@ -110,7 +102,7 @@ spec:
           livenessProbe:
             httpGet:
               path: /
-              port: 8000
+              port: 3010
             initialDelaySeconds: 50
             periodSeconds: 10
             timeoutSeconds: 5
@@ -118,7 +110,7 @@ spec:
           readinessProbe:
             httpGet:
               path: /
-              port: 8000
+              port: 3010
             initialDelaySeconds: 50
             periodSeconds: 10
             timeoutSeconds: 5
@@ -128,8 +120,8 @@ spec:
         runAsNonRoot: true
         seccompProfile:
           type: RuntimeDefault
-      serviceAccountName: dev-litmus-api
+      serviceAccountName: dev-sentinel-web
       volumes:
         - name: efs
           persistentVolumeClaim:
-            claimName: dev-litmus-api
+            claimName: dev-sentinel-web
