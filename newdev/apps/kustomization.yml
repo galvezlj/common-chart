@@ -2,16 +2,9 @@
 # Source: common-chart/templates/kustomization.yml
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
-# namespace: "dev-dev-metabase"
-namespace: dev-metabase
+# namespace: "dev-dev-reporter"
+namespace: dev-reporter
 resources:
-  - deployment.yaml
-  - service.yaml
-  - pdb.yaml
+  - cron.yaml
   - serviceaccount.yaml
   - mtls.yaml
-  - ingress.yaml
-  - persistentvolume.yaml
-  - persistentvolumeclaim.yaml
-  - secrets.yaml
-  - serviceentry.yaml
