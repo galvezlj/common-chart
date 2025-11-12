@@ -1,0 +1,112 @@
+---
+# Source: common-chart/templates/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dev-sentinel-api
+spec:
+  revisionHistoryLimit: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  selector:
+    matchLabels:
+      app: dev-sentinel-api
+  template:
+    metadata:
+      labels:
+        app: dev-sentinel-api
+    spec:
+      containers:
+        - name: dev-sentinel-api
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:198af68b
+          imagePullPolicy: IfNotPresent
+          volumeMounts:
+          env:
+            - name: AIP_SENTINEL_ENDPOINT
+              value: "https://gso6ohg3ek.execute-api.ap-southeast-1.amazonaws.com/prod/invoke"
+            - name: APP_NAME
+              value: "dev-sentinel-api"
+            - name: APP_PORT
+              value: "8000"
+            - name: AWS_ACCOUNT_ID
+              value: "183295447653"
+            - name: AWS_BUCKET
+              value: "dsaid-aig-dev-sentinel-api-extract"
+            - name: AWS_GUARDRAILS
+              value: "{\n  \"__all__\": {\"id\": \"zyoiy8c0n4j1\", \"version\": \"1\"},\n  \"HATE\": { \"id\": \"abhs558kocmt\", \"version\": \"1\" },\n  \"INSULTS\": { \"id\": \"p2ma0i2qv3cn\", \"version\": \"1\" },\n  \"SEXUAL\": { \"id\": \"dae89b8h1p01\", \"version\": \"1\" },\n  \"VIOLENCE\": { \"id\": \"j2d2gwov48o1\", \"version\": \"1\" },\n  \"MISCONDUCT\": { \"id\": \"049nj3wqa79t\", \"version\": \"1\" },\n  \"PROMPT_ATTACK\": {\"id\": \"dl7lehlzb4p1\", \"version\": \"1\" },\n  \"PII\": {\"id\": \"4ikxhtgo1ov4\", \"version\": \"4\"}\n}\n"
+            - name: AWS_REGION
+              value: "ap-southeast-1"
+            - name: BASE_PATH
+              value: "/"
+            - name: DOCS_URL
+              value: "https://www.dev.aiguardian.gov.sg/docs/wiki/Sentinel-Guardrails"
+            - name: ENV
+              value: "dev"
+            - name: EXPORT_PREFIX
+              value: "exports/"
+            - name: GOVTECH_GUARDRAILS
+              value: "{\n  \"govtech/lionguard-1.1-cohere-multilingual-v3\": {\n    \"base_url\": \"http://dev-lionguard.dev-lionguard.svc.cluster.local:8000\", \"api_key\": \"dummy\"\n  },\n  \"govtech/lionguard-2-openai-te3l\": {\n    \"base_url\": \"http://dev-lionguard-2.dev-lionguard-2.svc.cluster.local:8000\", \"api_key\": \"dummy\"\n  },\n  \"govtech/stsb-roberta-base-off-topic\": {\n    \"base_url\": \"http://dev-off-topic.dev-off-topic.svc.cluster.local:8000\", \"api_key\": \"dummy\"\n  },\n  \"govtech/system-prompt-leakage\": {\n    \"base_url\": \"http://dev-system-prompt-leakage.dev-system-prompt-leakage.svc.cluster.local:8000\", \"api_key\": \"dummy\"\n  },\n  \"govtech/llm-judge\": {\n    \"base_url\": \"http://dev-llm-judge.dev-llm-judge.svc.cluster.local:8000\", \"api_key\": \"dummy\",\n    \"prompt-attack\": {\"judge_model\": \"gemini-2.0-flash-lite-001\"}\n  },\n  \"meta-llama/Prompt-Guard-86M\": {\n    \"base_url\": \"http://dev-prompt-guard.dev-prompt-guard.svc.cluster.local:8000\", \"api_key\": \"dummy\"\n  },\n  \"protectai/distilroberta-base-rejection-v1\": {\n    \"base_url\": \"http://dev-drb-rejection.dev-drb-rejection.svc.cluster.local:8000\", \"api_key\": \"dummy\"\n  },\n  \"protectai/deberta-v3-base-prompt-injection-v2\": {\n    \"base_url\": \"http://dev-prompt-injection.dev-prompt-injection.svc.cluster.local:8000\", \"api_key\": \"dummy\"\n  }\n}\n"
+            - name: LOG_LEVEL
+              value: "DEBUG"
+            - name: MAX_WORKERS
+              value: "1"
+            - name: PRODUCT
+              value: "sentinel-api"
+            - name: SENTINEL_DB_SECRET
+              value: "/dsaid/aig/dev/sentinel-api/db/sentinel"
+            - name: SENTINEL_ENDPOINT
+              value: "http://dev-promptguard.dev-promptguard.svc.cluster.local:8000"
+            - name: TIMEOUT_LONG
+              value: "60"
+            - name: TIMEOUT_MEDIUM
+              value: "30"
+            - name: TIMEOUT_SHORT
+              value: "1"
+            - name: UAM_DB_SECRET
+              value: "/dsaid/aig/dev/sentinel-api/db/uam"
+            - name: OPENAI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: dev-sentinel-api-secrets
+                  key: OPENAI_API_KEY
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              cpu: 500m
+              memory: 1Gi
+          ports:
+            - containerPort: 8000
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            privileged: false
+            readOnlyRootFilesystem: false
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 8000
+            initialDelaySeconds: 50
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8000
+            initialDelaySeconds: 50
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+      securityContext:
+        runAsUser: 1001 # Changed to 1001 as per request
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: dev-sentinel-api
