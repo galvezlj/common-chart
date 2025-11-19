@@ -1,0 +1,41 @@
+---
+# Source: common-chart/templates/ingress.yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: dev-metabase
+  annotations:
+    konghq.com/strip-path: "true"
+spec:
+  ingressClassName: kong-alb-default
+  rules:
+  - host: metabase.dev.aiguardian.gov.sg
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: dev-metabase
+            port:
+              number: 3000
+---
+# Source: common-chart/templates/ingress.yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: dev-metabase-internal-nlb
+  annotations:
+    konghq.com/strip-path: "true"
+spec:
+  ingressClassName: kong-internal
+  rules:
+  - http:
+      paths:
+      - pathType: Prefix
+        path: /dev/metabase
+        backend:
+          service:
+            name: dev-metabase
+            port:
+              number: 3000
