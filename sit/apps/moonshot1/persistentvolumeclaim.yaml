@@ -1,0 +1,14 @@
+---
+# Source: common-chart/templates/persistentvolumeclaim.yaml
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: sit-moonshot
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: efs-sc
+  volumeName: sit-moonshot
+  resources:
+    requests:
+      storage: 2Gi
