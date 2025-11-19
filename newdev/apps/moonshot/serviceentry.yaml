@@ -33,7 +33,6 @@ spec:
   - "*.sentosa.com.sg"
   - "aiguardian-testapp.azurewebsites.net"
   - "*.mol-vica.com"
-  - "*.execute-api.ap-southeast-1.amazonaws.com"
   ports:
   - name: https
     number: 443
