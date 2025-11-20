@@ -5,7 +5,7 @@ kind: CronJob
 metadata:
   name: sit-reporter
 spec:
-  schedule: "0 23 * * *"
+  schedule: "0 8 * * 1"
   jobTemplate:
     spec:
       template:
@@ -20,7 +20,7 @@ spec:
             - name: sit-reporter
               image: alpine/curl
               command: ["/bin/sh", "-c"]
-              args: ["curl http://sit-sentinel-api.sit-sentinel-api.svc.cluster.local:8000"]
+              args: ["curl http://sit-sentinel-api.sit-sentinel-api.svc.cluster.local:8000/stats/weekly-email"]
               imagePullPolicy: IfNotPresent
               volumeMounts:
               env:
