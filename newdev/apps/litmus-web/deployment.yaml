@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: dev-litmus-web
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:a13b1de3
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:68bdccdd
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - name: efs
@@ -71,6 +71,8 @@ spec:
               value: "600"
             - name: MOONSHOT_URL
               value: "http://dev-moonshot.dev-moonshot.svc.cluster.local:5000"
+            - name: NEXT_PUBLIC_APP_VERSION
+              value: "0.1.0-dev"
             - name: NODE_ENV
               value: "production"
             - name: RENEW_ACCESS_TOKEN_INTERVAL
