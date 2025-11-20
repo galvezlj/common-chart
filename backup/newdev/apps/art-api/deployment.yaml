@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: dev-art-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiguardian/art-api:cd14e86b
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiguardian/art-api:a13b1de3
           imagePullPolicy: Always
           volumeMounts:
             - name: efs

@@ -16,22 +16,6 @@ spec:
   exportTo:
   - dev-litmus-api
 ---
-apiVersion: networking.istio.io/v1beta1
-kind: ServiceEntry
-metadata:
-  name: dev-art-api-art-api
-spec:
-  hosts:
-  - "istiod.istio-system.svc"
-  ports:
-  - name: https
-    number: 443
-    protocol: https
-  resolution: DNS
-  location: MESH_INTERNAL
-  exportTo:
-  - dev-litmus-api
----
 # Source: common-chart/templates/serviceentry.yaml
 apiVersion: networking.istio.io/v1beta1
 kind: ServiceEntry
