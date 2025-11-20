@@ -19,8 +19,8 @@ spec:
       labels:
         app: dev-art-api
     spec:
-      nodeSelector:
-        kubernetes.io/arch: arm64
+      # nodeSelector:
+      #   kubernetes.io/arch: arm64
       containers:
         - name: dev-art-api
           image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiguardian/art-api:cd14e86b
