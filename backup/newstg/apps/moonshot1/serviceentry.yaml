@@ -1,0 +1,44 @@
+---
+# Source: common-chart/templates/serviceentry.yaml
+apiVersion: networking.istio.io/v1beta1
+kind: ServiceEntry
+metadata:
+  name: stg-moonshot-moonshot
+spec:
+  hosts:
+  - "stg-moonshot.stg-moonshot.svc.cluster.local"
+  ports:
+  - name: http
+    number: 5000
+    protocol: http
+  resolution: DNS
+  location: MESH_INTERNAL
+  exportTo:
+  - stg-litmus-web
+  - stg-litmus-api
+---
+# Source: common-chart/templates/serviceentry.yaml
+apiVersion: networking.istio.io/v1beta1
+kind: ServiceEntry
+metadata:
+  name: stg-moonshot-endpoints
+spec:
+  hosts:
+  - "*.gov.sg"
+  - "*.openai.azure.com"
+  - "*.cognitiveservices.azure.com"
+  - "*.services.ai.azure.com"
+  - "*.inference.ml.azure.com"
+  - "digiwork-lta.net"
+  - "*.sentosa.com.sg"
+  - "aiguardian-testapp.azurewebsites.net"
+  - "*.mol-vica.com"
+  - "*.execute-api.ap-southeast-1.amazonaws.com"
+  ports:
+  - name: https
+    number: 443
+    protocol: https
+  resolution: NONE
+  location: MESH_EXTERNAL
+  exportTo:
+  - "."
