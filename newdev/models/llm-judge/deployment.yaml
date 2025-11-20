@@ -19,11 +19,9 @@ spec:
       labels:
         app: dev-llm-judge
     spec:
-      # nodeSelector:
-      #   kubernetes.io/arch: arm64
       containers:
         - name: dev-llm-judge
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/llm-judge:cd14e86b
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/llm-judge:a13b1de3
           imagePullPolicy: Always
           volumeMounts:
           env:
