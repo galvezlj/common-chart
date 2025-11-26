@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: dev-sentinel-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:cf1c7d84
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:764f5f1a
           imagePullPolicy: IfNotPresent
           volumeMounts:
           env:
