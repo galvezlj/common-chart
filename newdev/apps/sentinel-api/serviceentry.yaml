@@ -69,3 +69,4 @@ spec:
   exportTo:
   - dev-moonshot
   - dev-reporter
+  - dev-simple-crons
