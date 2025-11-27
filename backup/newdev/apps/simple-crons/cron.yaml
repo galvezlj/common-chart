@@ -13,9 +13,9 @@ spec:
           labels:
             app: dev-simple-crons-15min-ping
           annotations:
-            sidecar.istio.io/inject: "false"
+            sidecar.istio.io/inject: false
         spec:
-          restartPolicy: OnFailure
+          restartPolicy: Never
           backoffLimit: 5
           containers:
             - name: dev-simple-crons-15min-ping
@@ -59,9 +59,9 @@ spec:
           labels:
             app: dev-simple-crons-daily-tester
           annotations:
-            sidecar.istio.io/inject: "false"
+            sidecar.istio.io/inject: false
         spec:
-          restartPolicy: OnFailure
+          restartPolicy: Never
           backoffLimit: 5
           containers:
             - name: dev-simple-crons-daily-tester
