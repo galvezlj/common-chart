@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: dev-litmus-web
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:e36a57d7
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:74cad6b0
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - name: efs
@@ -71,8 +71,6 @@ spec:
               value: "600"
             - name: MOONSHOT_URL
               value: "http://dev-moonshot.dev-moonshot.svc.cluster.local:5000"
-            - name: NEXT_PUBLIC_APP_VERSION
-              value: "0.1.0-dev"
             - name: NODE_ENV
               value: "production"
             - name: RENEW_ACCESS_TOKEN_INTERVAL
@@ -81,6 +79,8 @@ spec:
               value: "https://sentinel.dev.aiguardian.gov.sg"
             - name: SERVICE
               value: "litmus"
+            - name: TEST_CONNECTION_FUNCTION_NAME
+              value: "dsaid-aig-dev-ep-tester"
             - name: UAM_API_URL
               value: "http://dev-uam-api.dev-uam-api.svc.cluster.local:8000"
             - name: UAM_DB_SECRET
