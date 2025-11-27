@@ -1,4 +1,6 @@
 {{- if eq .Values.type "cron" }}
+{{- if .Values.schedule }}
+---
 apiVersion: batch/v1
 kind: CronJob
 metadata:
@@ -11,10 +13,13 @@ spec:
         metadata:
           labels:
             app: {{ .Values.name }}
+          {{- if not (eq (.Values.mtls | toString) "true") }}
           annotations:
             sidecar.istio.io/inject: "false"
+          {{- end }}
         spec:
           restartPolicy: OnFailure
+          backoffLimit: 5
           {{- if .Values.cacerts }}
           initContainers:
             - name: cert-merge
@@ -43,10 +48,8 @@ spec:
           {{- end }}
           containers:
             - name: {{ .Values.name }}
-              {{- if .Values.image }}
-              image: {{ .Values.image }}
-              {{- else if .Values.command }}
-              image: alpine/curl
+              image: {{ .Values.image | default "alpine/curl" }}
+              {{- if .Values.command }}
               command: ["/bin/sh", "-c"]
               args: ["{{ .Values.command }}"]
               {{- end }}
@@ -82,13 +85,19 @@ spec:
                       name: {{ $.Values.name }}-secrets
                       key: {{ $entry.name }}
                 {{- end }}
+              {{- if $.Values.resources }}
               resources:
+                {{- if $.Values.resources.requests }}
                 requests:
-                  cpu: {{ .Values.resources.requests.cpu }}
-                  memory: {{ .Values.resources.requests.memory }}
+                  cpu: {{ $.Values.resources.requests.cpu | default "100m"}}
+                  memory: {{ $.Values.resources.requests.memory | default "200Mi"}}
+                {{- end }}
+                {{- if $.Values.resources.limits }}
                 limits:
-                  cpu: {{ .Values.resources.limits.cpu }}
-                  memory: {{ .Values.resources.limits.memory }}
+                  cpu: {{ $.Values.resources.limits.cpu | default "100m"}}
+                  memory: {{ $.Values.resources.limits.memory | default "200Mi"}}
+                {{- end }}
+              {{- end }}
               securityContext:
                 allowPrivilegeEscalation: false
                 runAsNonRoot: true
@@ -124,4 +133,74 @@ spec:
                     path: {{ .filename }}
             {{- end }}
           {{- end }}
+{{- end }}
+{{- range $index, $scheduleItem := .Values.schedules }}
+
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: {{ $.Values.name }}-{{ $scheduleItem.name }}
+spec:
+  schedule: "{{ $scheduleItem.schedule }}"
+  jobTemplate:
+    spec:
+      template:
+        metadata:
+          labels:
+            app: {{ $.Values.name }}-{{ $scheduleItem.name }}
+          {{- if not (eq ($scheduleItem.mtls | toString) "true") }}
+          annotations:
+            sidecar.istio.io/inject: "false"
+          {{- end }}
+        spec:
+          restartPolicy: OnFailure
+          backoffLimit: 5
+          containers:
+            - name: {{ $.Values.name }}-{{ $scheduleItem.name }}
+              image: {{ $scheduleItem.image | default "alpine/curl" }}
+              {{- if $scheduleItem.command }}
+              command: ["/bin/sh", "-c"]
+              args: ["{{ $scheduleItem.command }}"]
+              {{- end }}
+              imagePullPolicy: {{ $.Values.imagePullPolicy | default "IfNotPresent" }}
+              {{- $defaultEnvs := dict 
+                  "APP_NAME" $.Values.name 
+                  "ENV" $.Values.env 
+              }}
+              {{- $envs := $defaultEnvs }}
+              {{- if $scheduleItem.envs }}
+              {{- $envs = merge $scheduleItem.envs $defaultEnvs }}
+              {{- end }}
+              env:
+                {{- range $key, $value := $envs }}
+                - name: {{ $key }}
+                  value: {{ quote $value }}
+                {{- end }}
+              {{- if $.Values.resources }}
+              resources:
+                {{- if $.Values.resources.requests }}
+                requests:
+                  cpu: {{ $.Values.resources.requests.cpu | default "100m"}}
+                  memory: {{ $.Values.resources.requests.memory | default "200Mi"}}
+                {{- end }}
+                {{- if $.Values.resources.limits }}
+                limits:
+                  cpu: {{ $.Values.resources.limits.cpu | default "100m"}}
+                  memory: {{ $.Values.resources.limits.memory | default "200Mi"}}
+                {{- end }}
+              {{- end }}
+              securityContext:
+                allowPrivilegeEscalation: false
+                runAsNonRoot: true
+                runAsUser: 1001
+                capabilities:
+                  drop:
+                    - ALL
+                seccompProfile:
+                  type: RuntimeDefault
+                privileged: false
+                readOnlyRootFilesystem: false
+          serviceAccountName: {{ $.Values.name }}
+{{- end }}
 {{- end }}
