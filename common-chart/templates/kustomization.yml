@@ -7,11 +7,12 @@ resources:
   - deployment.yaml
   - service.yaml
   - pdb.yaml
+  - mtls.yaml
+  - istio.yaml
 {{- else if eq .Values.type "cron" }}
   - cron.yaml
 {{- end }}
   - serviceaccount.yaml
-  - mtls.yaml
 {{- if .Values.mappedfiles }}
   - configmap.yaml
 {{- end }}
@@ -33,7 +34,4 @@ resources:
 {{- end }}
 {{- if .Values.discovery }}
   - serviceentry.yaml
-{{- end }}
-{{- if .Values.callers }}
-  - istio.yaml
 {{- end }}

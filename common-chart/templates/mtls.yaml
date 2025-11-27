@@ -1,3 +1,4 @@
+{{- if eq (.Values.type | default "deployment") "deployment" }}
 apiVersion: security.istio.io/v1
 kind: PeerAuthentication
 metadata:
@@ -6,3 +7,4 @@ metadata:
 spec:
   mtls:
     mode: {{ (.Values.mtls).server | default "PERMISSIVE" }}
+{{- end }}
