@@ -13,9 +13,10 @@ spec:
           labels:
             app: sit-reporter
           annotations:
-            sidecar.istio.io/inject: "false"
+            sidecar.istio.io/inject: false
         spec:
-          restartPolicy: OnFailure
+          restartPolicy: Never
+          backoffLimit: 5
           containers:
             - name: sit-reporter
               image: alpine/curl

@@ -7,4 +7,3 @@ namespace: sit-reporter
 resources:
   - cron.yaml
   - serviceaccount.yaml
-  - mtls.yaml
