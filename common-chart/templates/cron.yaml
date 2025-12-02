@@ -143,6 +143,7 @@ metadata:
   name: {{ $.Values.name }}-{{ $scheduleItem.name }}
 spec:
   schedule: "{{ $scheduleItem.schedule }}"
+  timeZone: "Asia/Singapore"
   jobTemplate:
     spec:
       template:
