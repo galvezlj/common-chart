@@ -21,6 +21,15 @@ spec:
       labels:
         app: {{ .Values.name }}
     spec:
+      {{- if eq (.Values.platform | default "amd64") "arm64" }}
+      nodeSelector:
+        kubernetes.io/arch: arm64
+      tolerations:
+        - key: "kubernetes.io/arch"
+          operator: "Equal"
+          value: "arm64"
+          effect: "NoSchedule"
+      {{- end }}
       {{- if .Values.resources.limits.gpu }}
       nodeSelector:
         type: tenant_gpu
