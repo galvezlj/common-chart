@@ -69,3 +69,4 @@ spec:
   exportTo:
   - sit-moonshot
   - sit-reporter
+  - sit-simple-crons
