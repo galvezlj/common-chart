@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: sit-off-topic
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/off-topic:main_f79fb0ef-gpu
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/off-topic:main_c4a6d2fe-gpu
           imagePullPolicy: Always
           volumeMounts:
           env:
