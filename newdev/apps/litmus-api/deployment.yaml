@@ -19,16 +19,9 @@ spec:
       labels:
         app: dev-litmus-api
     spec:
-      nodeSelector:
-        kubernetes.io/arch: arm64
-      tolerations:
-        - key: "kubernetes.io/arch"
-          operator: "Equal"
-          value: "arm64"
-          effect: "NoSchedule"
       containers:
         - name: dev-litmus-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:1edea91c
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:d6264301
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - name: efs
