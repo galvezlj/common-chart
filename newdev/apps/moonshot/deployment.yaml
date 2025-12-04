@@ -19,6 +19,13 @@ spec:
       labels:
         app: dev-moonshot
     spec:
+      nodeSelector:
+        kubernetes.io/arch: arm64
+      tolerations:
+        - key: "kubernetes.io/arch"
+          operator: "Equal"
+          value: "arm64"
+          effect: "NoSchedule"
       initContainers:
         - name: cert-merge
           image: alpine:3.20
