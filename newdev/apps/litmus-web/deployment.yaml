@@ -19,16 +19,9 @@ spec:
       labels:
         app: dev-litmus-web
     spec:
-      nodeSelector:
-        kubernetes.io/arch: arm64
-      tolerations:
-        - key: "kubernetes.io/arch"
-          operator: "Equal"
-          value: "arm64"
-          effect: "NoSchedule"
       containers:
         - name: dev-litmus-web
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:a5db1448
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:ebcd1efa
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - name: efs
@@ -86,6 +79,8 @@ spec:
               value: "https://sentinel.dev.aiguardian.gov.sg"
             - name: SERVICE
               value: "litmus"
+            - name: TEST_CONNECTION_FUNCTION_NAME
+              value: "dsaid-aig-dev-ep-tester"
             - name: UAM_API_URL
               value: "http://dev-uam-api.dev-uam-api.svc.cluster.local:8000"
             - name: UAM_DB_SECRET
