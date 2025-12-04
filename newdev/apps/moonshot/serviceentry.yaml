@@ -34,6 +34,7 @@ spec:
   - "aiguardian-testapp.azurewebsites.net"
   - "*.mol-vica.com"
   - "*.execute-api.ap-southeast-1.amazonaws.com"
+  - "*.in.imda.gov.sg"
   ports:
   - name: https
     number: 443
