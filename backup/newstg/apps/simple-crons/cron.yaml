@@ -1,0 +1,94 @@
+---
+# Source: common-chart/templates/cron.yaml
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: stg-simple-crons-daily-ping
+spec:
+  schedule: "0 0 * * *"
+  timeZone: "Asia/Singapore"
+  jobTemplate:
+    spec:
+      template:
+        metadata:
+          labels:
+            app: stg-simple-crons-daily-ping
+          annotations:
+            sidecar.istio.io/inject: false
+        spec:
+          restartPolicy: Never
+          backoffLimit: 5
+          containers:
+            - name: stg-simple-crons-daily-ping
+              image: alpine/curl
+              command: ["/bin/sh", "-c"]
+              args: ["curl http://stg-sentinel-api.stg-sentinel-api.svc.cluster.local:8000"]
+              imagePullPolicy: IfNotPresent
+              env:
+                - name: APP_NAME
+                  value: "stg-simple-crons"
+                - name: ENV
+                  value: "stg"
+              resources:
+                requests:
+                  cpu: 100m
+                  memory: 200Mi
+              securityContext:
+                allowPrivilegeEscalation: false
+                runAsNonRoot: true
+                runAsUser: 1001
+                capabilities:
+                  drop:
+                    - ALL
+                seccompProfile:
+                  type: RuntimeDefault
+                privileged: false
+                readOnlyRootFilesystem: false
+          serviceAccountName: stg-simple-crons
+---
+# Source: common-chart/templates/cron.yaml
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: stg-simple-crons-weekly-tester
+spec:
+  schedule: "0 23 * * 1"
+  timeZone: "Asia/Singapore"
+  jobTemplate:
+    spec:
+      template:
+        metadata:
+          labels:
+            app: stg-simple-crons-weekly-tester
+          annotations:
+            sidecar.istio.io/inject: false
+        spec:
+          restartPolicy: Never
+          backoffLimit: 5
+          containers:
+            - name: stg-simple-crons-weekly-tester
+              image: alpine/curl
+              command: ["/bin/sh", "-c"]
+              args: ["curl http://stg-sentinel-api.stg-sentinel-api.svc.cluster.local:8000"]
+              imagePullPolicy: IfNotPresent
+              env:
+                - name: APP_NAME
+                  value: "stg-simple-crons"
+                - name: ENV
+                  value: "stg"
+              resources:
+                requests:
+                  cpu: 100m
+                  memory: 200Mi
+              securityContext:
+                allowPrivilegeEscalation: false
+                runAsNonRoot: true
+                runAsUser: 1001
+                capabilities:
+                  drop:
+                    - ALL
+                seccompProfile:
+                  type: RuntimeDefault
+                privileged: false
+                readOnlyRootFilesystem: false
+          serviceAccountName: stg-simple-crons
