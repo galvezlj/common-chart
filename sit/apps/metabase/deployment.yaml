@@ -19,6 +19,13 @@ spec:
       labels:
         app: sit-metabase
     spec:
+      nodeSelector:
+        kubernetes.io/arch: arm64
+      tolerations:
+        - key: "kubernetes.io/arch"
+          operator: "Equal"
+          value: "arm64"
+          effect: "NoSchedule"
       containers:
         - name: sit-metabase
           image: metabase/metabase
