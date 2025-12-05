@@ -69,3 +69,4 @@ spec:
   exportTo:
   - stg-moonshot
   - stg-reporter
+  - stg-simple-crons

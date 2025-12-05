@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: stg-sentinel-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:v0.25.0rc1
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-api:v0.26.0rc1
           imagePullPolicy: IfNotPresent
           volumeMounts:
           env:
@@ -59,6 +59,8 @@ spec:
               value: "/dsaid/aig/stg/sentinel-api/db/sentinel"
             - name: SENTINEL_ENDPOINT
               value: "http://stg-promptguard.stg-promptguard.svc.cluster.local:8000"
+            - name: SENTINEL_LLM_JUDGE_MODEL_URL
+              value: "http://stg-llm-judge.stg-llm-judge.svc.cluster.local:8000"
             - name: TIMEOUT_LONG
               value: "60"
             - name: TIMEOUT_MEDIUM
