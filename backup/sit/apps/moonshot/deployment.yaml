@@ -19,6 +19,13 @@ spec:
       labels:
         app: sit-moonshot
     spec:
+      nodeSelector:
+        kubernetes.io/arch: arm64
+      tolerations:
+        - key: "kubernetes.io/arch"
+          operator: "Equal"
+          value: "arm64"
+          effect: "NoSchedule"
       initContainers:
         - name: cert-merge
           image: alpine:3.20
@@ -45,7 +52,7 @@ spec:
               subPath: ca.crt
       containers:
         - name: sit-moonshot
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiverify/moonshot:main_b2af4b05
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiverify/moonshot:main_c77190d0
           imagePullPolicy: Always
           volumeMounts:
             - name: efs
