@@ -20,8 +20,12 @@ spec:
         app: dev-off-topic
     spec:
       nodeSelector:
-        type: tenant_gpu
+        kubernetes.io/arch: arm64
       tolerations:
+        - key: "kubernetes.io/arch"
+          operator: "Equal"
+          value: "arm64"
+          effect: "NoSchedule"
         - key: nvidia.com/gpu
           operator: Exists
           effect: NoSchedule
