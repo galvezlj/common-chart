@@ -50,23 +50,23 @@ spec:
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: dev-simple-crons-daily-tester
+  name: dev-simple-crons-weekly-tester
 spec:
-  schedule: "0 23 * * *"
+  schedule: "0 23 * * 1"
   timeZone: "Asia/Singapore"
   jobTemplate:
     spec:
       template:
         metadata:
           labels:
-            app: dev-simple-crons-daily-tester
+            app: dev-simple-crons-weekly-tester
           annotations:
             sidecar.istio.io/inject: false
         spec:
           restartPolicy: Never
           backoffLimit: 5
           containers:
-            - name: dev-simple-crons-daily-tester
+            - name: dev-simple-crons-weekly-tester
               image: alpine/curl
               command: ["/bin/sh", "-c"]
               args: ["curl http://dev-sentinel-api.dev-sentinel-api.svc.cluster.local:8000"]
@@ -144,26 +144,26 @@ spec:
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: dev-simple-crons-weekly-tester
+  name: dev-simple-crons-weekly-tenant-stats-email
 spec:
-  schedule: "0 23 * * 1"
+  schedule: "0 * * * *"
   timeZone: "Asia/Singapore"
   jobTemplate:
     spec:
       template:
         metadata:
           labels:
-            app: dev-simple-crons-weekly-tester
+            app: dev-simple-crons-weekly-tenant-stats-email
           annotations:
             sidecar.istio.io/inject: false
         spec:
           restartPolicy: Never
           backoffLimit: 5
           containers:
-            - name: dev-simple-crons-weekly-tester
+            - name: dev-simple-crons-weekly-tenant-stats-email
               image: alpine/curl
               command: ["/bin/sh", "-c"]
-              args: ["curl http://dev-sentinel-api.dev-sentinel-api.svc.cluster.local:8000"]
+              args: ["curl http://dev-sentinel-core-api.dev-sentinel-core-api.svc.cluster.local:5070/stats/weekly-email"]
               imagePullPolicy: IfNotPresent
               env:
                 - name: APP_NAME
