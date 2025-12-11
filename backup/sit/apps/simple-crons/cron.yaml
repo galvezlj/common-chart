@@ -14,7 +14,7 @@ spec:
           labels:
             app: sit-simple-crons-daily-ping
           annotations:
-            sidecar.istio.io/inject: false
+            sidecar.istio.io/inject: "false"
         spec:
           restartPolicy: Never
           backoffLimit: 5
@@ -61,7 +61,7 @@ spec:
           labels:
             app: sit-simple-crons-weekly-tester
           annotations:
-            sidecar.istio.io/inject: false
+            sidecar.istio.io/inject: "false"
         spec:
           restartPolicy: Never
           backoffLimit: 5
