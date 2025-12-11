@@ -3,7 +3,7 @@
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: dev-simple-crons-daily-ping
+  name: dev-simple-crons-daily-evaluate-guardrails
 spec:
   schedule: "*/15 * * * *"
   timeZone: "Asia/Singapore"
@@ -12,103 +12,9 @@ spec:
       template:
         metadata:
           labels:
-            app: dev-simple-crons-daily-ping
-          annotations:
-            sidecar.istio.io/inject: false
-        spec:
-          restartPolicy: Never
-          backoffLimit: 5
-          containers:
-            - name: dev-simple-crons-daily-ping
-              image: alpine/curl
-              command: ["/bin/sh", "-c"]
-              args: ["curl http://dev-sentinel-api.dev-sentinel-api.svc.cluster.local:8000"]
-              imagePullPolicy: IfNotPresent
-              env:
-                - name: APP_NAME
-                  value: "dev-simple-crons"
-                - name: ENV
-                  value: "dev"
-              resources:
-                requests:
-                  cpu: 100m
-                  memory: 200Mi
-              securityContext:
-                allowPrivilegeEscalation: false
-                runAsNonRoot: true
-                runAsUser: 1001
-                capabilities:
-                  drop:
-                    - ALL
-                seccompProfile:
-                  type: RuntimeDefault
-                privileged: false
-                readOnlyRootFilesystem: false
-          serviceAccountName: dev-simple-crons
----
-# Source: common-chart/templates/cron.yaml
-apiVersion: batch/v1
-kind: CronJob
-metadata:
-  name: dev-simple-crons-weekly-tester
-spec:
-  schedule: "0 23 * * 1"
-  timeZone: "Asia/Singapore"
-  jobTemplate:
-    spec:
-      template:
-        metadata:
-          labels:
-            app: dev-simple-crons-weekly-tester
-          annotations:
-            sidecar.istio.io/inject: false
-        spec:
-          restartPolicy: Never
-          backoffLimit: 5
-          containers:
-            - name: dev-simple-crons-weekly-tester
-              image: alpine/curl
-              command: ["/bin/sh", "-c"]
-              args: ["curl http://dev-sentinel-api.dev-sentinel-api.svc.cluster.local:8000"]
-              imagePullPolicy: IfNotPresent
-              env:
-                - name: APP_NAME
-                  value: "dev-simple-crons"
-                - name: ENV
-                  value: "dev"
-              resources:
-                requests:
-                  cpu: 100m
-                  memory: 200Mi
-              securityContext:
-                allowPrivilegeEscalation: false
-                runAsNonRoot: true
-                runAsUser: 1001
-                capabilities:
-                  drop:
-                    - ALL
-                seccompProfile:
-                  type: RuntimeDefault
-                privileged: false
-                readOnlyRootFilesystem: false
-          serviceAccountName: dev-simple-crons
----
-# Source: common-chart/templates/cron.yaml
-apiVersion: batch/v1
-kind: CronJob
-metadata:
-  name: dev-simple-crons-daily-evaluate-guardrails
-spec:
-  schedule: "0 0 * * *"
-  timeZone: "Asia/Singapore"
-  jobTemplate:
-    spec:
-      template:
-        metadata:
-          labels:
             app: dev-simple-crons-daily-evaluate-guardrails
           annotations:
-            sidecar.istio.io/inject: false
+            sidecar.istio.io/inject: "false"
         spec:
           restartPolicy: Never
           backoffLimit: 5
@@ -146,7 +52,7 @@ kind: CronJob
 metadata:
   name: dev-simple-crons-weekly-tenant-stats-email
 spec:
-  schedule: "0 * * * *"
+  schedule: "*/15 * * * *"
   timeZone: "Asia/Singapore"
   jobTemplate:
     spec:
@@ -155,7 +61,7 @@ spec:
           labels:
             app: dev-simple-crons-weekly-tenant-stats-email
           annotations:
-            sidecar.istio.io/inject: false
+            sidecar.istio.io/inject: "false"
         spec:
           restartPolicy: Never
           backoffLimit: 5
