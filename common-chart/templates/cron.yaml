@@ -9,17 +9,17 @@ spec:
   schedule: "{{ .Values.schedule }}"
   jobTemplate:
     spec:
+      backoffLimit: 5
       template:
         metadata:
           labels:
             app: {{ .Values.name }}
           {{- if not (eq (.Values.mtls | toString) "true") }}
           annotations:
-            sidecar.istio.io/inject: false
+            sidecar.istio.io/inject: "false"
           {{- end }}
         spec:
           restartPolicy: Never
-          backoffLimit: 5
           {{- if .Values.cacerts }}
           initContainers:
             - name: cert-merge
@@ -152,7 +152,7 @@ spec:
             app: {{ $.Values.name }}-{{ $scheduleItem.name }}
           {{- if not (eq ($scheduleItem.mtls | toString) "true") }}
           annotations:
-            sidecar.istio.io/inject: false
+            sidecar.istio.io/inject: "false"
           {{- end }}
         spec:
           restartPolicy: Never
