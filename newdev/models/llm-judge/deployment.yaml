@@ -28,7 +28,7 @@ spec:
           effect: "NoSchedule"
       containers:
         - name: dev-llm-judge
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/llm-judge:dd6580e5
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/llm-judge:999d627a
           imagePullPolicy: Always
           volumeMounts:
           env:
