@@ -9,15 +9,15 @@ spec:
   timeZone: "Asia/Singapore"
   jobTemplate:
     spec:
+      backoffLimit: 5
       template:
         metadata:
           labels:
             app: dev-simple-crons-daily-ping
           annotations:
-            sidecar.istio.io/inject: false
+            sidecar.istio.io/inject: "false"
         spec:
           restartPolicy: Never
-          backoffLimit: 5
           containers:
             - name: dev-simple-crons-daily-ping
               image: alpine/curl
@@ -52,19 +52,19 @@ kind: CronJob
 metadata:
   name: dev-simple-crons-weekly-tester
 spec:
-  schedule: "0 23 * * 1"
+  schedule: "*/15 * * * *"
   timeZone: "Asia/Singapore"
   jobTemplate:
     spec:
+      backoffLimit: 5
       template:
         metadata:
           labels:
             app: dev-simple-crons-weekly-tester
           annotations:
-            sidecar.istio.io/inject: false
+            sidecar.istio.io/inject: "false"
         spec:
           restartPolicy: Never
-          backoffLimit: 5
           containers:
             - name: dev-simple-crons-weekly-tester
               image: alpine/curl
@@ -99,19 +99,19 @@ kind: CronJob
 metadata:
   name: dev-simple-crons-daily-evaluate-guardrails
 spec:
-  schedule: "0 0 * * *"
+  schedule: "*/15 * * * *"
   timeZone: "Asia/Singapore"
   jobTemplate:
     spec:
+      backoffLimit: 5
       template:
         metadata:
           labels:
             app: dev-simple-crons-daily-evaluate-guardrails
           annotations:
-            sidecar.istio.io/inject: false
+            sidecar.istio.io/inject: "false"
         spec:
           restartPolicy: Never
-          backoffLimit: 5
           containers:
             - name: dev-simple-crons-daily-evaluate-guardrails
               image: alpine/curl
@@ -146,19 +146,19 @@ kind: CronJob
 metadata:
   name: dev-simple-crons-weekly-tenant-stats-email
 spec:
-  schedule: "0 * * * *"
+  schedule: "*/15 * * * *"
   timeZone: "Asia/Singapore"
   jobTemplate:
     spec:
+      backoffLimit: 5
       template:
         metadata:
           labels:
             app: dev-simple-crons-weekly-tenant-stats-email
           annotations:
-            sidecar.istio.io/inject: false
+            sidecar.istio.io/inject: "false"
         spec:
           restartPolicy: Never
-          backoffLimit: 5
           containers:
             - name: dev-simple-crons-weekly-tenant-stats-email
               image: alpine/curl
