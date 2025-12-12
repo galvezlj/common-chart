@@ -22,7 +22,54 @@ spec:
             - name: dev-simple-crons-daily-evaluate-guardrails
               image: alpine/curl
               command: ["/bin/sh", "-c"]
-              args: ["curl -X POST http://dev-sentinel-api.dev-sentinel-api.svc.cluster.local:8000/evaluate-guardrail-cronjob"]
+              args: ["curl http://dev-sentinel-api.dev-sentinel-api.svc.cluster.local:8000/evaluate-guardrail-cronjob"]
+              imagePullPolicy: IfNotPresent
+              env:
+                - name: APP_NAME
+                  value: "dev-simple-crons"
+                - name: ENV
+                  value: "dev"
+              resources:
+                requests:
+                  cpu: 100m
+                  memory: 200Mi
+              securityContext:
+                allowPrivilegeEscalation: false
+                runAsNonRoot: true
+                runAsUser: 1001
+                capabilities:
+                  drop:
+                    - ALL
+                seccompProfile:
+                  type: RuntimeDefault
+                privileged: false
+                readOnlyRootFilesystem: false
+          serviceAccountName: dev-simple-crons
+---
+# Source: common-chart/templates/cron.yaml
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: dev-simple-crons-weekly-tenant-stats-email
+spec:
+  schedule: "0 22 * * 1"
+  timeZone: "Asia/Singapore"
+  jobTemplate:
+    spec:
+      template:
+        metadata:
+          labels:
+            app: dev-simple-crons-weekly-tenant-stats-email
+          annotations:
+            sidecar.istio.io/inject: "false"
+        spec:
+          restartPolicy: Never
+          backoffLimit: 5
+          containers:
+            - name: dev-simple-crons-weekly-tenant-stats-email
+              image: alpine/curl
+              command: ["/bin/sh", "-c"]
+              args: ["curl http://dev-sentinel-core-api.dev-sentinel-core-api.svc.cluster.local:5070/stats/weekly-email"]
               imagePullPolicy: IfNotPresent
               env:
                 - name: APP_NAME
