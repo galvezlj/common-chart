@@ -28,7 +28,7 @@ spec:
           effect: "NoSchedule"
       containers:
         - name: dev-sentinel-core-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-core-api:3dc376f8
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-core-api:235a939c
           imagePullPolicy: IfNotPresent
           volumeMounts:
           env:
@@ -57,7 +57,7 @@ spec:
             - name: SENTINEL_DB_SECRET
               value: "/dsaid/aig/dev/sentinel-core-api/db/sentinel"
             - name: SENTINEL_REPORT_BCC
-              value: "vincent.pham@gt.tech.gov.sg,megan.pham@gt.tech.gov.sg"
+              value: "vincent.pham@gt.tech.gov.sg,megan.pham@gt.tech.gov.sg,megan_pham_from.FPT@tech.gov.sg"
             - name: UAM_DB_SECRET
               value: "/dsaid/aig/dev/sentinel-core-api/db/uam"
             - name: JWT_SECRET_KEY
