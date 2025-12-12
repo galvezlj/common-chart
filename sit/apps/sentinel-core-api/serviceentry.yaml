@@ -51,3 +51,4 @@ spec:
   location: MESH_INTERNAL
   exportTo:
   - sit-sentinel-web
+  - sit-simple-crons
