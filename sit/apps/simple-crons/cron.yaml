@@ -3,7 +3,7 @@
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: sit-simple-crons-daily-ping
+  name: sit-simple-crons-daily-evaluate-guardrails
 spec:
   schedule: "0 0 * * *"
   timeZone: "Asia/Singapore"
@@ -12,17 +12,17 @@ spec:
       template:
         metadata:
           labels:
-            app: sit-simple-crons-daily-ping
+            app: sit-simple-crons-daily-evaluate-guardrails
           annotations:
             sidecar.istio.io/inject: "false"
         spec:
           restartPolicy: Never
           backoffLimit: 5
           containers:
-            - name: sit-simple-crons-daily-ping
+            - name: sit-simple-crons-daily-evaluate-guardrails
               image: alpine/curl
               command: ["/bin/sh", "-c"]
-              args: ["curl http://sit-sentinel-api.sit-sentinel-api.svc.cluster.local:8000"]
+              args: ["curl http://sit-sentinel-api.sit-sentinel-api.svc.cluster.local:8000/evaluate-guardrail-cronjob"]
               imagePullPolicy: IfNotPresent
               env:
                 - name: APP_NAME
@@ -50,26 +50,26 @@ spec:
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: sit-simple-crons-weekly-tester
+  name: sit-simple-crons-weekly-tenant-stats-email
 spec:
-  schedule: "0 23 * * 1"
+  schedule: "0 22 * * 1"
   timeZone: "Asia/Singapore"
   jobTemplate:
     spec:
       template:
         metadata:
           labels:
-            app: sit-simple-crons-weekly-tester
+            app: sit-simple-crons-weekly-tenant-stats-email
           annotations:
             sidecar.istio.io/inject: "false"
         spec:
           restartPolicy: Never
           backoffLimit: 5
           containers:
-            - name: sit-simple-crons-weekly-tester
+            - name: sit-simple-crons-weekly-tenant-stats-email
               image: alpine/curl
               command: ["/bin/sh", "-c"]
-              args: ["curl http://sit-sentinel-api.sit-sentinel-api.svc.cluster.local:8000"]
+              args: ["curl http://sit-sentinel-core-api.sit-sentinel-core-api.svc.cluster.local:5070/stats/weekly-email"]
               imagePullPolicy: IfNotPresent
               env:
                 - name: APP_NAME
