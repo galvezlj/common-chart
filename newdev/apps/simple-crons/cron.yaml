@@ -5,7 +5,7 @@ kind: CronJob
 metadata:
   name: dev-simple-crons-daily-evaluate-guardrails
 spec:
-  schedule: "*/15 * * * *"
+  schedule: "0 0 * * *"
   timeZone: "Asia/Singapore"
   jobTemplate:
     spec:
@@ -52,7 +52,7 @@ kind: CronJob
 metadata:
   name: dev-simple-crons-weekly-tenant-stats-email
 spec:
-  schedule: "*/15 * * * *"
+  schedule: "0 22 * * 1"
   timeZone: "Asia/Singapore"
   jobTemplate:
     spec:
