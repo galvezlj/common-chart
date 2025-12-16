@@ -22,7 +22,7 @@ spec:
             - name: sit-simple-crons-daily-evaluate-guardrails
               image: alpine/curl
               command: ["/bin/sh", "-c"]
-              args: ["curl http://sit-sentinel-api.sit-sentinel-api.svc.cluster.local:8000/evaluate-guardrail-cronjob"]
+              args: ["curl -X POST http://sit-sentinel-api.sit-sentinel-api.svc.cluster.local:8000/evaluate-guardrail-cronjob"]
               imagePullPolicy: IfNotPresent
               env:
                 - name: APP_NAME
@@ -52,7 +52,7 @@ kind: CronJob
 metadata:
   name: sit-simple-crons-weekly-tenant-stats-email
 spec:
-  schedule: "0 22 * * 1"
+  schedule: "0 9 * * 1"
   timeZone: "Asia/Singapore"
   jobTemplate:
     spec:
