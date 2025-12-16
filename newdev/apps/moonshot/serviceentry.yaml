@@ -35,7 +35,7 @@ spec:
   - "*.mol-vica.com"
   - "*.execute-api.ap-southeast-1.amazonaws.com"
   - "*.in.imda.gov.sg"
-  - "*.azuredatabricks.net"
+  - "test-domain.gov.com"
   ports:
   - name: https
     number: 443
