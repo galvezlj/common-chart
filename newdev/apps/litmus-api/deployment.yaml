@@ -19,9 +19,16 @@ spec:
       labels:
         app: dev-litmus-api
     spec:
+      nodeSelector:
+        kubernetes.io/arch: arm64
+      tolerations:
+        - key: "kubernetes.io/arch"
+          operator: "Equal"
+          value: "arm64"
+          effect: "NoSchedule"
       containers:
         - name: dev-litmus-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:d6264301
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:7cbbd504
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - name: efs
@@ -71,6 +78,8 @@ spec:
               value: "http://dev-art-api.dev-art-api.svc.cluster.local:8000"
             - name: UAM_DB_SECRET
               value: "/dsaid/aig/dev/litmus-api/db/uam"
+            - name: WHITELISTED_DOMAINS_PARAMETER
+              value: "/dsaid/aig/dev/litmus-api/whitelisted-domains"
             - name: AUTH_DIRECTORY_ID
               valueFrom:
                 secretKeyRef:
