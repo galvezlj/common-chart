@@ -35,6 +35,7 @@ spec:
   - "*.execute-api.ap-southeast-1.amazonaws.com"
   - "*.in.imda.gov.sg"
   - "*.azuredatabricks.net"
+  - "osp-uat.sentosa.com.sg"
   ports:
   - name: https
     number: 443
