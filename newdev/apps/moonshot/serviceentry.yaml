@@ -38,6 +38,7 @@ spec:
   - "osp-uat.sentosa.com.sg"
   - "dev-bot.lta.gov.sg"
   - "aibot.gov.sg"
+  - "dev-ai.com.sg"
   ports:
   - name: https
     number: 443
