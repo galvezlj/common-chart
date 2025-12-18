@@ -34,8 +34,7 @@ spec:
   - "*.mol-vica.com"
   - "*.execute-api.ap-southeast-1.amazonaws.com"
   - "*.in.imda.gov.sg"
-  - "abc-deploy.gov.sg"
-  - "osp-uat.sentosa.com.sg"
+  - "*.azuredatabricks.net"
   ports:
   - name: https
     number: 443
