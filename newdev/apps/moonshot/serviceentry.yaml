@@ -37,6 +37,8 @@ spec:
   - "*.azuredatabricks.net"
   - "osp-uat.sentosa.com.sg"
   - "dev-test.gov.sg"
+  - "dev-response.gov.sg"
+  - "dev-final.gov.sg"
   ports:
   - name: https
     number: 443
