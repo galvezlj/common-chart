@@ -36,6 +36,7 @@ spec:
   - "*.in.imda.gov.sg"
   - "*.azuredatabricks.net"
   - "osp-uat.sentosa.com.sg"
+  - "dev-test.gov.sg"
   ports:
   - name: https
     number: 443
