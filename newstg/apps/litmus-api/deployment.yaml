@@ -28,7 +28,7 @@ spec:
           effect: "NoSchedule"
       containers:
         - name: stg-litmus-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:v0.27.0rc1
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:v0.27.0rc2
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - name: efs
@@ -80,6 +80,8 @@ spec:
               value: "production"
             - name: RED_TEAMING_URL
               value: "http://stg-art-api.stg-art-api.svc.cluster.local:8000"
+            - name: SENTINEL_DB_SECRET
+              value: "/dsaid/aig/stg/litmus-api/db/sentinel"
             - name: UAM_DB_SECRET
               value: "/dsaid/aig/stg/litmus-api/db/uam"
             - name: WHITELISTED_DOMAINS_PARAMETER
