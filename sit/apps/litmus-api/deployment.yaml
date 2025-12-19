@@ -28,7 +28,7 @@ spec:
           effect: "NoSchedule"
       containers:
         - name: sit-litmus-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:main_6c6aa43c
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:main_cb629606
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - name: efs
@@ -58,6 +58,8 @@ spec:
               value: "dsaid-aig"
             - name: ENV
               value: "sit"
+            - name: GITLAB_WEBHOOK
+              value: "/dsaid/aig/sit/litmus-api/gitlab-trigger"
             - name: GITLAB_WEBHOOK_WHITELIST_DOMAIN
               value: "/dsaid/aig/sit/litmus-api/gitlab-trigger"
             - name: LITMUS_DB_SECRET
