@@ -19,16 +19,9 @@ spec:
       labels:
         app: stg-litmus-api
     spec:
-      nodeSelector:
-        kubernetes.io/arch: arm64
-      tolerations:
-        - key: "kubernetes.io/arch"
-          operator: "Equal"
-          value: "arm64"
-          effect: "NoSchedule"
       containers:
         - name: stg-litmus-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:v0.27.0rc2
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:v0.26.0rc1
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - name: efs
@@ -58,10 +51,6 @@ spec:
               value: "dsaid-aig"
             - name: ENV
               value: "stg"
-            - name: GITLAB_WEBHOOK
-              value: "/dsaid/aig/stg/litmus-api/gitlab-trigger"
-            - name: GITLAB_WEBHOOK_WHITELIST_DOMAIN
-              value: "/dsaid/aig/stg/litmus-api/gitlab-trigger"
             - name: LITMUS_DB_SECRET
               value: "/dsaid/aig/stg/litmus-api/db/litmus"
             - name: LITMUS_ENDPOINT_PARAMETER_PREFIX
@@ -80,12 +69,8 @@ spec:
               value: "production"
             - name: RED_TEAMING_URL
               value: "http://stg-art-api.stg-art-api.svc.cluster.local:8000"
-            - name: SENTINEL_DB_SECRET
-              value: "/dsaid/aig/stg/litmus-api/db/sentinel"
             - name: UAM_DB_SECRET
               value: "/dsaid/aig/stg/litmus-api/db/uam"
-            - name: WHITELISTED_DOMAINS_PARAMETER
-              value: "/dsaid/aig/stg/litmus-api/whitelisted-domains"
             - name: AUTH_DIRECTORY_ID
               valueFrom:
                 secretKeyRef:
