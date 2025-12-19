@@ -28,7 +28,7 @@ spec:
           effect: "NoSchedule"
       containers:
         - name: dev-litmus-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:6c6aa43c
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:0c6bc289
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - name: efs
@@ -58,6 +58,8 @@ spec:
               value: "dsaid-aig"
             - name: ENV
               value: "dev"
+            - name: GITLAB_WEBHOOK
+              value: "/dsaid/aig/dev/litmus-api/gitlab-trigger"
             - name: GITLAB_WEBHOOK_WHITELIST_DOMAIN
               value: "/dsaid/aig/dev/litmus-api/gitlab-trigger"
             - name: LITMUS_DB_SECRET
@@ -78,6 +80,8 @@ spec:
               value: "production"
             - name: RED_TEAMING_URL
               value: "http://dev-art-api.dev-art-api.svc.cluster.local:8000"
+            - name: SENTINEL_DB_SECRET
+              value: "/dsaid/aig/dev/sentinel-api/db/sentinel"
             - name: UAM_DB_SECRET
               value: "/dsaid/aig/dev/litmus-api/db/uam"
             - name: WHITELISTED_DOMAINS_PARAMETER
