@@ -5,9 +5,10 @@ kind: CronJob
 metadata:
   name: stg-reporter
 spec:
-  schedule: "*/10 * * * *"
+  schedule: "0 8 * * 1"
   jobTemplate:
     spec:
+      backoffLimit: 5
       template:
         metadata:
           labels:
@@ -15,12 +16,12 @@ spec:
           annotations:
             sidecar.istio.io/inject: "false"
         spec:
-          restartPolicy: OnFailure
+          restartPolicy: Never
           containers:
             - name: stg-reporter
               image: alpine/curl
               command: ["/bin/sh", "-c"]
-              args: ["curl http://stg-sentinel-api.stg-sentinel-api.svc.cluster.local:8000"]
+              args: ["curl http://stg-sentinel-api.stg-sentinel-api.svc.cluster.local:8000/stats/weekly-email"]
               imagePullPolicy: IfNotPresent
               volumeMounts:
               env:
