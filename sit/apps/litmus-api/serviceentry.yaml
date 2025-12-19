@@ -53,3 +53,20 @@ spec:
   - sit-litmus-web
   - sit-moonshot
   - sit-reporter
+---
+# Source: common-chart/templates/serviceentry.yaml
+apiVersion: networking.istio.io/v1beta1
+kind: ServiceEntry
+metadata:
+  name: sit-litmus-api-gitlab
+spec:
+  hosts:
+  - "sgts.gitlab-dedicated.com"
+  ports:
+  - name: https-443
+    number: 443
+    protocol: https
+  resolution: NONE
+  location: MESH_EXTERNAL
+  exportTo:
+  - "."

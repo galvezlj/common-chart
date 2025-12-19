@@ -28,7 +28,7 @@ spec:
           effect: "NoSchedule"
       containers:
         - name: sit-litmus-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:main_c9c4e8c1
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:main_6c6aa43c
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - name: efs
@@ -58,6 +58,8 @@ spec:
               value: "dsaid-aig"
             - name: ENV
               value: "sit"
+            - name: GITLAB_WEBHOOK_WHITELIST_DOMAIN
+              value: "/dsaid/aig/sit/litmus-api/gitlab-trigger"
             - name: LITMUS_DB_SECRET
               value: "/dsaid/aig/sit/litmus-api/db/litmus"
             - name: LITMUS_ENDPOINT_PARAMETER_PREFIX
@@ -78,6 +80,8 @@ spec:
               value: "http://sit-art-api.sit-art-api.svc.cluster.local:8000"
             - name: UAM_DB_SECRET
               value: "/dsaid/aig/sit/litmus-api/db/uam"
+            - name: WHITELISTED_DOMAINS_PARAMETER
+              value: "/dsaid/aig/sit/litmus-api/whitelisted-domains"
             - name: AUTH_DIRECTORY_ID
               valueFrom:
                 secretKeyRef:
