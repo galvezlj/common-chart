@@ -3,7 +3,7 @@
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: stg-simple-crons-daily-ping
+  name: stg-simple-crons-daily-evaluate-guardrails
 spec:
   schedule: "0 0 * * *"
   timeZone: "Asia/Singapore"
@@ -12,17 +12,17 @@ spec:
       template:
         metadata:
           labels:
-            app: stg-simple-crons-daily-ping
+            app: stg-simple-crons-daily-evaluate-guardrails
           annotations:
-            sidecar.istio.io/inject: false
+            sidecar.istio.io/inject: "false"
         spec:
           restartPolicy: Never
           backoffLimit: 5
           containers:
-            - name: stg-simple-crons-daily-ping
+            - name: stg-simple-crons-daily-evaluate-guardrails
               image: alpine/curl
               command: ["/bin/sh", "-c"]
-              args: ["curl http://stg-sentinel-api.stg-sentinel-api.svc.cluster.local:8000"]
+              args: ["curl -X POST http://stg-sentinel-api.stg-sentinel-api.svc.cluster.local:8000/evaluate-guardrail-cronjob"]
               imagePullPolicy: IfNotPresent
               env:
                 - name: APP_NAME
@@ -50,26 +50,26 @@ spec:
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: stg-simple-crons-weekly-tester
+  name: stg-simple-crons-weekly-tenant-stats-email
 spec:
-  schedule: "0 23 * * 1"
+  schedule: "0 9 * * 1"
   timeZone: "Asia/Singapore"
   jobTemplate:
     spec:
       template:
         metadata:
           labels:
-            app: stg-simple-crons-weekly-tester
+            app: stg-simple-crons-weekly-tenant-stats-email
           annotations:
-            sidecar.istio.io/inject: false
+            sidecar.istio.io/inject: "false"
         spec:
           restartPolicy: Never
           backoffLimit: 5
           containers:
-            - name: stg-simple-crons-weekly-tester
+            - name: stg-simple-crons-weekly-tenant-stats-email
               image: alpine/curl
               command: ["/bin/sh", "-c"]
-              args: ["curl http://stg-sentinel-api.stg-sentinel-api.svc.cluster.local:8000"]
+              args: ["curl http://stg-sentinel-core-api.stg-sentinel-core-api.svc.cluster.local:5070/stats/weekly-email"]
               imagePullPolicy: IfNotPresent
               env:
                 - name: APP_NAME
