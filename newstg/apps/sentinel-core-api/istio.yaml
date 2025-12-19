@@ -45,22 +45,6 @@ spec:
   podSelector: {}
 ---
 # Source: common-chart/templates/istio.yaml
-apiVersion: networking.k8s.io/v1
-kind: NetworkPolicy
-metadata:
-  name: "stg-sentinel-core-api-from-stg-simple-crons"
-spec:
-  ingress:
-  - from:
-    - namespaceSelector:
-        matchLabels:
-          kubernetes.io/metadata.name: stg-simple-crons
-    ports:
-    - port: 5070
-      protocol: TCP
-  podSelector: {}
----
-# Source: common-chart/templates/istio.yaml
 apiVersion: networking.istio.io/v1beta1
 kind: DestinationRule
 metadata:
@@ -68,21 +52,6 @@ metadata:
 spec:
   exportTo:
   - stg-sentinel-web
-  host: "stg-sentinel-core-api.stg-sentinel-core-api.svc.cluster.local"
-  trafficPolicy:
-    loadBalancer:
-      simple: LEAST_REQUEST
-    tls:
-      mode: ISTIO_MUTUAL
----
-# Source: common-chart/templates/istio.yaml
-apiVersion: networking.istio.io/v1beta1
-kind: DestinationRule
-metadata:
-  name: "stg-sentinel-core-api-from-stg-simple-crons"
-spec:
-  exportTo:
-  - stg-simple-crons
   host: "stg-sentinel-core-api.stg-sentinel-core-api.svc.cluster.local"
   trafficPolicy:
     loadBalancer:
