@@ -19,16 +19,9 @@ spec:
       labels:
         app: stg-art-api
     spec:
-      nodeSelector:
-        kubernetes.io/arch: arm64
-      tolerations:
-        - key: "kubernetes.io/arch"
-          operator: "Equal"
-          value: "arm64"
-          effect: "NoSchedule"
       containers:
         - name: stg-art-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiguardian/art-api:v0.27.0rc2
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiguardian/art-api:v0.27.0rc3
           imagePullPolicy: Always
           volumeMounts:
             - name: efs
