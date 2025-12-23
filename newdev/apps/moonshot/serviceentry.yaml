@@ -30,12 +30,18 @@ spec:
   - "*.services.ai.azure.com"
   - "*.inference.ml.azure.com"
   - "digiwork-lta.net"
-  - "*.sentosa.com.sg"
   - "aiguardian-testapp.azurewebsites.net"
   - "*.mol-vica.com"
   - "*.execute-api.ap-southeast-1.amazonaws.com"
   - "*.in.imda.gov.sg"
   - "*.azuredatabricks.net"
+  - "osp-uat.sentosa.com.sg"
+  - "test-domain1.gov.sg"
+  - "dev-domain1.gov.sg"
+  - "dev-test.gov.sg"
+  - "devploy-test.gov.sg"
+  - "devploy-dev.gov.sg"
+  - "devploy-stg.gov.sg"
   ports:
   - name: https
     number: 443
