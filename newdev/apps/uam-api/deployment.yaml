@@ -19,9 +19,16 @@ spec:
       labels:
         app: dev-uam-api
     spec:
+      nodeSelector:
+        kubernetes.io/arch: arm64
+      tolerations:
+        - key: "kubernetes.io/arch"
+          operator: "Equal"
+          value: "arm64"
+          effect: "NoSchedule"
       containers:
         - name: dev-uam-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/uam/uam-api:d6264301
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/uam/uam-api:7075e770
           imagePullPolicy: IfNotPresent
           volumeMounts:
           env:
