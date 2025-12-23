@@ -36,8 +36,6 @@ spec:
   - "*.execute-api.ap-southeast-1.amazonaws.com"
   - "*.in.imda.gov.sg"
   - "*.azuredatabricks.net"
-  - "final-dev-test-1.gov.sg"
-  - "final-dev-test-4.gov.sg"
   ports:
   - name: https
     number: 443
