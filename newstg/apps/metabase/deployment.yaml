@@ -19,13 +19,6 @@ spec:
       labels:
         app: stg-metabase
     spec:
-      nodeSelector:
-        kubernetes.io/arch: arm64
-      tolerations:
-        - key: "kubernetes.io/arch"
-          operator: "Equal"
-          value: "arm64"
-          effect: "NoSchedule"
       containers:
         - name: stg-metabase
           image: metabase/metabase
