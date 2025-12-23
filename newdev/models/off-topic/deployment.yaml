@@ -20,18 +20,14 @@ spec:
         app: dev-off-topic
     spec:
       nodeSelector:
-        kubernetes.io/arch: amd64
+        type: tenant_gpu
       tolerations:
-        - key: "kubernetes.io/arch"
-          operator: "Equal"
-          value: "arm64"
-          effect: "NoSchedule"
         - key: nvidia.com/gpu
           operator: Exists
           effect: NoSchedule
       containers:
         - name: dev-off-topic
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/off-topic:gpu-multiarch-1
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/off-topic:7075e770-gpu
           imagePullPolicy: Always
           volumeMounts:
           env:
