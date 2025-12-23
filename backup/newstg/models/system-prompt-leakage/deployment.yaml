@@ -19,16 +19,9 @@ spec:
       labels:
         app: stg-system-prompt-leakage
     spec:
-      nodeSelector:
-        kubernetes.io/arch: arm64
-      tolerations:
-        - key: "kubernetes.io/arch"
-          operator: "Equal"
-          value: "arm64"
-          effect: "NoSchedule"
       containers:
         - name: stg-system-prompt-leakage
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/system-prompt-leakage:v0.27.0rc2
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/system-prompt-leakage:v0.27.0rc3
           imagePullPolicy: Always
           volumeMounts:
           env:
