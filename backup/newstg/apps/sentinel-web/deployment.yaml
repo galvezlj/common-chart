@@ -19,9 +19,16 @@ spec:
       labels:
         app: stg-sentinel-web
     spec:
+      nodeSelector:
+        kubernetes.io/arch: arm64
+      tolerations:
+        - key: "kubernetes.io/arch"
+          operator: "Equal"
+          value: "arm64"
+          effect: "NoSchedule"
       containers:
         - name: stg-sentinel-web
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-web:v0.26.0rc1
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-web:v0.27.0rc2
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - name: efs
