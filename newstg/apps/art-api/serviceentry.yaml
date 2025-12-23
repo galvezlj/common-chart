@@ -23,9 +23,15 @@ metadata:
   name: stg-art-api-external-whitelist
 spec:
   hosts:
-  - "*.govtext.gov.sg"
+  - "*.gov.sg"
   - "*.openai.azure.com"
   - "*.cognitiveservices.azure.com"
+  - "*.services.ai.azure.com"
+  - "*.inference.ml.azure.com"
+  - "digiwork-lta.net"
+  - "*.sentosa.com.sg"
+  - "aiguardian-testapp.azurewebsites.net"
+  - "*.mol-vica.com"
   ports:
   - name: https
     number: 443
