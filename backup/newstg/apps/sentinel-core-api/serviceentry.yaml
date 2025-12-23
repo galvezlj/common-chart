@@ -51,3 +51,4 @@ spec:
   location: MESH_INTERNAL
   exportTo:
   - stg-sentinel-web
+  - stg-simple-crons
