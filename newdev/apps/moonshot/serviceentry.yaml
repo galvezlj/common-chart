@@ -42,6 +42,9 @@ spec:
   - "devploy-test.gov.sg"
   - "devploy-dev.gov.sg"
   - "devploy-stg.gov.sg"
+  - "devdeploy-1.gov.sg"
+  - "devdeploy-2.gov.sg"
+  - "devdeploy-3.gov.sg"
   ports:
   - name: https
     number: 443
