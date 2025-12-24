@@ -41,6 +41,7 @@ spec:
   - "final-dev-test-4.gov.sg"
   - "final-dev-test-5.gov.sg"
   - "final-dev-test-6.gov.sg"
+  - "final-dev-test-7.gov.sg"
   ports:
   - name: https
     number: 443
