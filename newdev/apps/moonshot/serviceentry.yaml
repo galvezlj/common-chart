@@ -25,6 +25,7 @@ metadata:
 spec:
   hosts:
   - "*.services.ai.azure.com"
+  - "adev.com.sg"
   - "aiguardian-testapp.azurewebsites.net"
   - "digiwork-lta.net"
   - "final-dev-1.gov.sg"
