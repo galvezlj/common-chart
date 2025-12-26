@@ -27,6 +27,7 @@ spec:
   - "*.services.ai.azure.com"
   - "adev.com.sg"
   - "aiguardian-testapp.azurewebsites.net"
+  - "dev.com.sg"
   - "digiwork-lta.net"
   - "final-dev-1.gov.sg"
   - "pmdev.com.sg"
