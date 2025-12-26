@@ -31,6 +31,7 @@ spec:
   - "dev.com.sg"
   - "digiwork-lta.net"
   - "final-dev-1.gov.sg"
+  - "mytest-dev.com.sg"
   - "pmdev.com.sg"
   - "testamg.gov.sg"
   - "ymd-dev.com.sg"
