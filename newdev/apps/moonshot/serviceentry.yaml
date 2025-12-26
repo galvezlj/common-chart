@@ -29,6 +29,7 @@ spec:
   - "aiguardian-testapp.azurewebsites.net"
   - "digiwork-lta.net"
   - "final-dev-1.gov.sg"
+  - "pmdev.com.sg"
   - "testamg.gov.sg"
   - "zxdev.com.sg"
   - "*.azuredatabricks.net"
