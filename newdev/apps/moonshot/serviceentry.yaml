@@ -28,6 +28,7 @@ spec:
   - "aiguardian-testapp.azurewebsites.net"
   - "digiwork-lta.net"
   - "final-dev-1.gov.sg"
+  - "testamg.gov.sg"
   - "*.azuredatabricks.net"
   - "*.cognitiveservices.azure.com"
   - "*.execute-api.ap-southeast-1.amazonaws.com"
