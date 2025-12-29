@@ -26,8 +26,9 @@ spec:
   hosts:
   - "*.services.ai.azure.com"
   - "aiguardian-testapp.azurewebsites.net"
-  - "dev-test-2.com.sg"
+  - "completed-dev.com.sg"
   - "dev-test-1.com.sg"
+  - "dev-test-2.com.sg"
   - "digiwork-lta.net"
   - "*.azuredatabricks.net"
   - "*.cognitiveservices.azure.com"
