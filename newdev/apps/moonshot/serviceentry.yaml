@@ -30,6 +30,7 @@ spec:
   - "dev-test-1.com.sg"
   - "dev-test-2.com.sg"
   - "digiwork-lta.net"
+  - "final-dev.com.sg"
   - "*.azuredatabricks.net"
   - "*.cognitiveservices.azure.com"
   - "*.execute-api.ap-southeast-1.amazonaws.com"
