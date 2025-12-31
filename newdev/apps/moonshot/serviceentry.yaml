@@ -36,6 +36,9 @@ spec:
   - "*.mol-vica.com"
   - "*.openai.azure.com"
   - "*.sentosa.com.sg"
+  - "*.ta.gov.sg"
+  - "yta.gov.sg"
+  - "zsma.com.sg"
   ports:
   - name: https
     number: 443
