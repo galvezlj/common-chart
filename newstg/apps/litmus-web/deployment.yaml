@@ -19,9 +19,16 @@ spec:
       labels:
         app: stg-litmus-web
     spec:
+      nodeSelector:
+        kubernetes.io/arch: arm64
+      tolerations:
+        - key: "kubernetes.io/arch"
+          operator: "Equal"
+          value: "arm64"
+          effect: "NoSchedule"
       containers:
         - name: stg-litmus-web
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:v0.27.0rc3
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:v0.28.0rc1
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - name: efs
