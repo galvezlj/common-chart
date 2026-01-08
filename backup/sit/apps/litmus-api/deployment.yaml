@@ -28,7 +28,7 @@ spec:
           effect: "NoSchedule"
       containers:
         - name: sit-litmus-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:main_4a314df0
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:main_863ad046
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - name: efs
@@ -82,6 +82,8 @@ spec:
               value: "http://sit-art-api.sit-art-api.svc.cluster.local:8000"
             - name: SENTINEL_DB_SECRET
               value: "/dsaid/aig/sit/litmus-api/db/sentinel"
+            - name: TEST_CONNECTION_FUNCTION_NAME
+              value: "dsaid-aig-sit-ep-tester"
             - name: UAM_DB_SECRET
               value: "/dsaid/aig/sit/litmus-api/db/uam"
             - name: WHITELISTED_DOMAINS_PARAMETER
