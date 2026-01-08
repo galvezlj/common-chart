@@ -30,7 +30,6 @@ spec:
   - "osp-uat.sentosa.com.sg"
   - "*.azuredatabricks.net"
   - "*.cognitiveservices.azure.com"
-  - "*.execute-api.ap-southeast-1.amazonaws.com"
   - "*.gov.sg"
   - "*.in.imda.gov.sg"
   - "*.inference.ml.azure.com"
