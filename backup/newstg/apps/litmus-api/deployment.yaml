@@ -19,9 +19,16 @@ spec:
       labels:
         app: stg-litmus-api
     spec:
+      nodeSelector:
+        kubernetes.io/arch: arm64
+      tolerations:
+        - key: "kubernetes.io/arch"
+          operator: "Equal"
+          value: "arm64"
+          effect: "NoSchedule"
       containers:
         - name: stg-litmus-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:v0.27.0rc3
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:v0.28.0rc1
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - name: efs
@@ -75,6 +82,8 @@ spec:
               value: "http://stg-art-api.stg-art-api.svc.cluster.local:8000"
             - name: SENTINEL_DB_SECRET
               value: "/dsaid/aig/stg/litmus-api/db/sentinel"
+            - name: TEST_CONNECTION_FUNCTION_NAME
+              value: "dsaid-aig-stg-ep-tester"
             - name: UAM_DB_SECRET
               value: "/dsaid/aig/stg/litmus-api/db/uam"
             - name: WHITELISTED_DOMAINS_PARAMETER
