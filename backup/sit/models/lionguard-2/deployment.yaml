@@ -28,7 +28,7 @@ spec:
           effect: "NoSchedule"
       containers:
         - name: sit-lionguard-2
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/lionguard-2:main_e99124d4
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/lionguard-2:main_a14b9237
           imagePullPolicy: Always
           volumeMounts:
           env:
