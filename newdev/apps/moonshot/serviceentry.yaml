@@ -26,6 +26,7 @@ spec:
   hosts:
   - "api.openai.com"
   - "dev-temp-1.com.sg"
+  - "dev-temp-3.com.sg"
   - "dev-temp.com.sg"
   - "digiwork-lta.net"
   - "justin.test.com"
