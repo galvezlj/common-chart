@@ -28,7 +28,7 @@ spec:
           effect: "NoSchedule"
       containers:
         - name: dev-litmus-web
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:9dd6fe0d
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-web:2a2b87df
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - name: efs
