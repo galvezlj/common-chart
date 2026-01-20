@@ -27,7 +27,6 @@ spec:
   - "*.services.ai.azure.com"
   - "aiguardian-testapp.azurewebsites.net"
   - "api.openai.com"
-  - "dev-temp-3.com.sg"
   - "dev-temp.com.sg"
   - "digiwork-lta.net"
   - "justin.test.com"
