@@ -24,8 +24,10 @@ metadata:
   name: dev-moonshot-endpoints
 spec:
   hosts:
+  - "*.services.ai.azure.com"
+  - "aiguardian-testapp.azurewebsites.net"
   - "api.openai.com"
-  - "dev-temp-1.com.sg"
+  - "dev-temp-3.com.sg"
   - "dev-temp.com.sg"
   - "digiwork-lta.net"
   - "justin.test.com"
@@ -33,13 +35,13 @@ spec:
   - "ysq0di1ld9.execute-api.ap-southeast-1.amazonaws.com"
   - "*.azuredatabricks.net"
   - "*.cognitiveservices.azure.com"
+  - "*.execute-api.ap-southeast-1.amazonaws.com"
   - "*.gov.sg"
   - "*.in.imda.gov.sg"
   - "*.inference.ml.azure.com"
   - "*.mol-vica.com"
   - "*.openai.azure.com"
-  - "*.services.ai.azure.com"
-  - "aiguardian-testapp.azurewebsites.net"
+  - "*.sentosa.com.sg"
   ports:
   - name: https
     number: 443
