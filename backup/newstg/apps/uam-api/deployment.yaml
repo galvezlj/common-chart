@@ -28,7 +28,7 @@ spec:
           effect: "NoSchedule"
       containers:
         - name: stg-uam-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/uam/uam-api:v0.28.0rc1
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/uam/uam-api:v0.29.0rc1
           imagePullPolicy: IfNotPresent
           volumeMounts:
           env:
