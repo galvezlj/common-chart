@@ -28,7 +28,6 @@ spec:
   - "digiwork-lta.net"
   - "justin.test.com"
   - "osp-uat.sentosa.com.sg"
-  - "ysq0di1ld9.execute-api.ap-southeast-1.amazonaws.com"
   - "*.azuredatabricks.net"
   - "*.cognitiveservices.azure.com"
   - "*.gov.sg"
