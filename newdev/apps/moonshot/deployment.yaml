@@ -52,7 +52,7 @@ spec:
               subPath: ca.crt
       containers:
         - name: dev-moonshot
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiverify/moonshot:baed53b1
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiverify/moonshot:6f98cf81
           imagePullPolicy: Always
           volumeMounts:
             - name: efs
