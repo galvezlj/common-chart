@@ -27,6 +27,7 @@ spec:
   - "*.services.ai.azure.com"
   - "aiguardian-testapp.azurewebsites.net"
   - "digiwork-lta.net"
+  - "test2.com"
   - "*.azuredatabricks.net"
   - "*.cognitiveservices.azure.com"
   - "*.execute-api.ap-southeast-1.amazonaws.com"
