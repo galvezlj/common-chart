@@ -27,6 +27,7 @@ spec:
   - "api.openai.com"
   - "digiwork-lta.net"
   - "justin.test.com"
+  - "justin.test.edit.2.com"
   - "osp-uat.sentosa.com.sg"
   - "ysq0di1ld9.execute-api.ap-southeast-1.amazonaws.com"
   - "*.azuredatabricks.net"
