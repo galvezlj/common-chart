@@ -28,7 +28,7 @@ spec:
           effect: "NoSchedule"
       containers:
         - name: stg-art-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiguardian/art-api:v0.29.0rc1
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/aiguardian/art-api:v0.29.0rc3
           imagePullPolicy: Always
           volumeMounts:
             - name: efs
