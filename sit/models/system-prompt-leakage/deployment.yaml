@@ -28,7 +28,7 @@ spec:
           effect: "NoSchedule"
       containers:
         - name: sit-system-prompt-leakage
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/system-prompt-leakage:main_15bb376f
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/system-prompt-leakage:main_cf2bdeca
           imagePullPolicy: Always
           volumeMounts:
           env:
