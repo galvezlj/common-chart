@@ -25,9 +25,10 @@ metadata:
 spec:
   hosts:
   - "*.services.ai.azure.com"
+  - "7mm0dkuwmh.execute-api.ap-southeast-1.amazonaws.com"
   - "aiguardian-testapp.azurewebsites.net"
   - "digiwork-lta.net"
-  - "7mm0dkuwmh.execute-api.ap-southeast-1.amazonaws.com"
+  - "megan3.com.sg"
   - "*.azuredatabricks.net"
   - "*.cognitiveservices.azure.com"
   - "*.execute-api.ap-southeast-1.amazonaws.com"
