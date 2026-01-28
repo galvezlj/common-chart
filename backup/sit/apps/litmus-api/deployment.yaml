@@ -28,7 +28,7 @@ spec:
           effect: "NoSchedule"
       containers:
         - name: sit-litmus-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:main_487bc8a8
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/litmus/litmus-api:main_7699b224
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - name: efs
@@ -56,6 +56,8 @@ spec:
               value: "https://litmus.sit.aiguardian.gov.sg"
             - name: DEFAULT_SECRET_PREFIX
               value: "dsaid-aig"
+            - name: ENABLE_MOCK_PROVIDER
+              value: "true"
             - name: ENV
               value: "sit"
             - name: ENVIRONMENT
