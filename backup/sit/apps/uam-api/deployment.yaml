@@ -28,7 +28,7 @@ spec:
           effect: "NoSchedule"
       containers:
         - name: sit-uam-api
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/uam/uam-api:main_30fc899f
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/uam/uam-api:main_e97c759d
           imagePullPolicy: IfNotPresent
           volumeMounts:
           env:
