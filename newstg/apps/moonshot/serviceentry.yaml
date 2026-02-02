@@ -30,6 +30,7 @@ spec:
   - "digiwork-lta.net"
   - "megan3.com.sg"
   - "megan7.com.sg"
+  - "stgtest1234.com.sg"
   - "*.azuredatabricks.net"
   - "*.cognitiveservices.azure.com"
   - "*.execute-api.ap-southeast-1.amazonaws.com"
