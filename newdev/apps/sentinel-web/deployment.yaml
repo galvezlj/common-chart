@@ -28,7 +28,7 @@ spec:
           effect: "NoSchedule"
       containers:
         - name: dev-sentinel-web
-          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-web:ca2578af
+          image: 183295447653.dkr.ecr.ap-southeast-1.amazonaws.com/sentinel/sentinel-web:e25f1204
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - name: efs
